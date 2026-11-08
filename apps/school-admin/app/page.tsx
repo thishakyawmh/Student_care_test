@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { StatCard, StatusChip, AlertBanner } from '@student-care/shared-ui';
+import { StatCard, StatusChip } from '@student-care/shared-ui';
 import {
   mockStudents,
   mockClassStreams,
@@ -23,7 +23,7 @@ export default function SchoolDashboardPage() {
       {/* Page Header */}
       <div className="pb-2 border-b border-[#cac4d0]/60">
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-bold text-[#1d1b20]">Daily School Overview</h1>
+          <h1 className="text-2xl font-bold text-[#1d1b20]">Dashboard</h1>
           <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#eaddff] text-[#21005d]">
             COL-ANANDA-01
           </span>
@@ -33,58 +33,49 @@ export default function SchoolDashboardPage() {
         </p>
       </div>
 
-      {/* Emergency Alert Banner */}
-      <AlertBanner
-        severity="warning"
-        title="Adverse Weather Advisory — Early Dismissal Protocol Active"
-        description="Western Province education directorate advisory: Primary classes (Grades 1-5) close at 12:30 PM today. Guardian transport circular dispatched."
-        actionLabel="View Circular"
-        actionHref="/notices"
-      />
-
       {/* Metric Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
-          title="Attendance Today"
-          value="95.1%"
-          subtitle="3,280 of 3,450 students present"
-          trend={{ value: '+0.5% vs yesterday', isPositive: true }}
+          title="Total Students"
+          value="3,450"
+          subtitle="3,280 present today (95.1%)"
+          trend={{ value: '+42 this academic year', isPositive: true }}
           icon={
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
             </svg>
           }
         />
         <StatCard
-          title="Roll Call Progress"
-          value="74 / 78"
-          subtitle="4 classrooms pending submission"
-          trend={{ value: '94.8% completed', isPositive: true }}
+          title="Total Staff"
+          value="142"
+          subtitle="128 academic, 14 administrative"
+          trend={{ value: '100% on active duty', isPositive: true }}
           icon={
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
           }
         />
         <StatCard
-          title="Unexcused Absences"
-          value="18"
-          subtitle="14 guardian SMS sent"
-          trend={{ value: '4 pending alert', isPositive: false }}
+          title="Total Classes"
+          value="78"
+          subtitle="Grades 1-13 across 4 mediums"
+          trend={{ value: '74 roll calls submitted', isPositive: true }}
           icon={
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
           }
         />
         <StatCard
-          title="Term 1 Exams Published"
-          value="2 / 4"
-          subtitle="Science & Math ready"
-          trend={{ value: 'English pending', isPositive: true }}
+          title="Parental Accounts Linked"
+          value="3,180"
+          subtitle="92.2% guardian coverage"
+          trend={{ value: '+14 linked this week', isPositive: true }}
           icon={
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
           }
         />

@@ -19,7 +19,7 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
   const navItems = [
     {
       id: 'dashboard',
-      label: 'School Dashboard',
+      label: 'Dashboard',
       href: '/',
       icon: (
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -128,7 +128,7 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
   };
 
   const getBreadcrumbs = () => {
-    if (pathname === '/') return ['Ananda College', 'Overview'];
+    if (pathname === '/') return ['Ananda College', 'Dashboard'];
     if (pathname?.startsWith('/students/')) return ['Ananda College', 'Students Roster', 'Student Profile'];
     if (pathname?.startsWith('/students')) return ['Ananda College', 'Students Roster'];
     if (pathname?.startsWith('/attendance/teacher')) return ['Ananda College', 'Daily Attendance', 'Teacher Roll Call'];
