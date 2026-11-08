@@ -1,6 +1,6 @@
-import { colors } from './colors.js';
-import { typography } from './typography.js';
-import { radii } from './spacing.js';
+import { colors } from './colors';
+import { typography } from './typography';
+import { radii } from './spacing';
 
 export const studentCareTailwindPreset = {
   theme: {

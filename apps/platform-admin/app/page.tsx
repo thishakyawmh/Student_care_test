@@ -24,22 +24,8 @@ export default function PlatformDashboardPage() {
         </p>
       </div>
 
-      {/* Alert Banners */}
-      <div className="space-y-3">
-        {mockAlerts.map((alert) => (
-          <AlertBanner
-            key={alert.id}
-            severity={alert.severity}
-            title={alert.title}
-            description={alert.description}
-            actionLabel={alert.actionLabel}
-            actionHref={alert.actionHref}
-          />
-        ))}
-      </div>
-
-      {/* KPI Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* 3 Top KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <StatCard
           title="Total Schools"
           value={mockKPIs.totalSchools}
@@ -52,7 +38,7 @@ export default function PlatformDashboardPage() {
           }
         />
         <StatCard
-          title="Enrolled Students"
+          title="Total Students"
           value={mockKPIs.totalStudents.toLocaleString()}
           subtitle={`${mockKPIs.activeStudents.toLocaleString()} currently active`}
           trend={{ value: '+4.2% YoY', isPositive: true }}
@@ -63,7 +49,7 @@ export default function PlatformDashboardPage() {
           }
         />
         <StatCard
-          title="Parent Accounts"
+          title="Total Parent Accounts"
           value={mockKPIs.totalParents.toLocaleString()}
           subtitle={`${mockKPIs.linkedParentsPercentage}% linked to students`}
           trend={{ value: '+850 this week', isPositive: true }}
@@ -73,17 +59,20 @@ export default function PlatformDashboardPage() {
             </svg>
           }
         />
-        <StatCard
-          title="Avg Daily Attendance"
-          value={`${mockKPIs.averageAttendanceToday}%`}
-          subtitle="Target threshold: > 92.0%"
-          trend={{ value: '+0.8% vs last week', isPositive: true }}
-          icon={
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          }
-        />
+      </div>
+
+      {/* Alert Banners */}
+      <div className="space-y-3">
+        {mockAlerts.map((alert) => (
+          <AlertBanner
+            key={alert.id}
+            severity={alert.severity}
+            title={alert.title}
+            description={alert.description}
+            actionLabel={alert.actionLabel}
+            actionHref={alert.actionHref}
+          />
+        ))}
       </div>
 
       {/* Main Section: Province Distribution & Recent Activity */}
