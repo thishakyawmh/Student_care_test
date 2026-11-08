@@ -173,7 +173,7 @@ export default function RegisterSchoolPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto space-y-8">
+    <div className="max-w-6xl mx-auto space-y-8">
       {/* Header */}
       <div>
         <Link
@@ -195,7 +195,7 @@ export default function RegisterSchoolPage() {
       <Stepper steps={steps} currentStep={currentStep} />
 
       {/* Wizard Form Cards */}
-      <div className="bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#cac4d0] p-6 md:p-8 shadow-xs">
         {/* Step 1: Institutional Info */}
         {currentStep === 1 && (
           <div className="space-y-4">
