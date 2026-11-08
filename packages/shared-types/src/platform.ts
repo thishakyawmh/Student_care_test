@@ -7,6 +7,17 @@ export interface ProvinceDistribution {
   barWidthPct?: number;
 }
 
+export interface DistrictDistribution {
+  district: string;
+  province: string;
+  schoolCount: number;
+  studentCount: number;
+  attendanceRate: number;
+  topSchools: string[];
+  x: number;
+  y: number;
+}
+
 export interface PlatformKPIs {
   totalSchools: number;
   activeSchools: number;

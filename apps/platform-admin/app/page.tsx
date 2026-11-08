@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { StatCard, AlertBanner, StatusChip } from '@student-care/shared-ui';
+import { SriLankaMapDistribution } from '@/components/SriLankaMapDistribution';
 import {
   mockKPIs,
   mockProvinces,
@@ -74,6 +75,9 @@ export default function PlatformDashboardPage() {
           />
         ))}
       </div>
+
+      {/* Sri Lanka Geographic Distribution Map Section */}
+      <SriLankaMapDistribution />
 
       {/* Main Section: Province Distribution & Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
