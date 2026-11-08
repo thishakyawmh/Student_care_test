@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Student Care Parent",
+    "slug": "student-care-parent",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#6750a4"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.studentcare.parent"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#6750a4"
+      },
+      "package": "com.studentcare.parent"
+    }
+  }
+}

@@ -4,17 +4,25 @@ import { ApiResponse, School } from '@student-care/shared-types';
 export const schoolRouter: Router = Router();
 
 const mockSchool: School = {
-  id: 'sch_01',
-  name: 'Oakridge Demonstration Academy',
-  code: 'ODA-001',
-  address: '123 Education Boulevard',
-  city: 'Metro City',
-  state: 'CA',
-  phone: '+1 (555) 019-2834',
-  principalName: 'Dr. Evelyn Reed',
-  activeAcademicYear: '2026-2027',
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
+  id: 'SC-SCH-001',
+  code: 'COL-ANANDA-01',
+  name: 'Ananda College',
+  type: 'Public',
+  category: 'National School (Boys)',
+  province: 'Western',
+  district: 'Colombo',
+  zone: 'Colombo Central',
+  division: 'Maradana',
+  address: 'Kottawa Road, Colombo 10, Western Province',
+  contactEmail: 'info@anandacollege.edu.lk',
+  contactPhone: '+94 11 269 5503',
+  principalName: 'Mr. Lal Dissanayake',
+  status: 'Active',
+  totalStudents: 3450,
+  totalTeachers: 142,
+  totalClassrooms: 78,
+  createdAt: '2025-01-15T08:00:00Z',
+  updatedAt: '2026-02-10T11:20:00Z',
 };
 
 schoolRouter.get('/', (_req: Request, res: Response) => {
@@ -26,7 +34,7 @@ schoolRouter.get('/', (_req: Request, res: Response) => {
 });
 
 schoolRouter.get('/:id', (req: Request, res: Response) => {
-  if (req.params.id !== mockSchool.id) {
+  if (req.params.id !== mockSchool.id && req.params.id !== 'sch_01') {
     const errorResponse: ApiResponse<null> = {
       success: false,
       error: {
@@ -44,4 +52,3 @@ schoolRouter.get('/:id', (req: Request, res: Response) => {
   };
   res.json(response);
 });
-

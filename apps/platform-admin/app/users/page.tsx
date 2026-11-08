@@ -1,0 +1,318 @@
+'use client';
+
+import React, { useState } from 'react';
+import { DataTable, Column, StatusChip, ConfirmationModal, InputField } from '@student-care/shared-ui';
+import { mockPlatformUsers, PlatformUserItem } from '@/lib/mock-data/platform-data';
+
+export default function PlatformUsersPage() {
+  const [users, setUsers] = useState<PlatformUserItem[]>(mockPlatformUsers);
+  const [search, setSearch] = useState('');
+  const [selectedRole, setSelectedRole] = useState('ALL');
+  const [showInviteModal, setShowInviteModal] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Invite Form State
+  const [inviteName, setInviteName] = useState('');
+  const [inviteEmail, setInviteEmail] = useState('');
+  const [inviteRole, setInviteRole] = useState<'SUPER_ADMIN' | 'PLATFORM_ADMIN' | 'SUPPORT_AGENT' | 'AUDITOR'>('PLATFORM_ADMIN');
+  const [inviteDept, setInviteDept] = useState('');
+  const [invitePhone, setInvitePhone] = useState('');
+  const [inviteError, setInviteError] = useState('');
+
+  const filteredUsers = users.filter((u) => {
+    const matchesSearch =
+      search === '' ||
+      u.name.toLowerCase().includes(search.toLowerCase()) ||
+      u.email.toLowerCase().includes(search.toLowerCase()) ||
+      u.department.toLowerCase().includes(search.toLowerCase());
+
+    const matchesRole = selectedRole === 'ALL' || u.role === selectedRole;
+    return matchesSearch && matchesRole;
+  });
+
+  const handleSendInvite = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!inviteName.trim() || !inviteEmail.trim() || !inviteEmail.includes('@')) {
+      setInviteError('Please provide a valid full name and work email address.');
+      return;
+    }
+
+    const newUser: PlatformUserItem = {
+      id: `usr-00${users.length + 1}`,
+      name: inviteName.trim(),
+      email: inviteEmail.trim(),
+      role: inviteRole,
+      status: 'INVITED',
+      phone: invitePhone.trim() || '+94 77 000 0000',
+      department: inviteDept.trim() || 'Platform Administration',
+      lastActive: 'Invitation sent just now',
+    };
+
+    setUsers([newUser, ...users]);
+    setShowInviteModal(false);
+    setInviteName('');
+    setInviteEmail('');
+    setInviteDept('');
+    setInvitePhone('');
+    setInviteError('');
+    setToastMessage(`Invitation successfully dispatched to ${newUser.email}`);
+    setTimeout(() => setToastMessage(null), 4000);
+  };
+
+  const getRoleBadge = (role: string) => {
+    switch (role) {
+      case 'SUPER_ADMIN':
+        return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#ffd8e4] text-[#31111d] border border-[#f2b8b5]">Super Admin</span>;
+      case 'PLATFORM_ADMIN':
+        return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#eaddff] text-[#21005d] border border-[#d0bcff]">Platform Admin</span>;
+      case 'AUDITOR':
+        return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#e8def8] text-[#1d192b] border border-[#cac4d0]">Auditor</span>;
+      case 'SUPPORT_AGENT':
+        return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#f3edf7] text-[#49454f] border border-[#cac4d0]">Support Specialist</span>;
+      default:
+        return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#f7f2fa] text-[#49454f]">{role}</span>;
+    }
+  };
+
+  const columns: Column<PlatformUserItem>[] = [
+    {
+      key: 'name',
+      header: 'Administrator & Email',
+      render: (u) => (
+        <div className="flex flex-col">
+          <span className="font-semibold text-sm text-[#1d1b20]">{u.name}</span>
+          <span className="text-xs text-[#79747e]">{u.email}</span>
+        </div>
+      ),
+    },
+    {
+      key: 'role',
+      header: 'System Role',
+      render: (u) => getRoleBadge(u.role),
+    },
+    {
+      key: 'department',
+      header: 'Department / Authority',
+      render: (u) => <span className="text-xs text-[#49454f]">{u.department}</span>,
+    },
+    {
+      key: 'status',
+      header: 'Account Status',
+      align: 'center',
+      render: (u) => (
+        <StatusChip
+          status={u.status === 'ACTIVE' ? 'Active' : u.status === 'INVITED' ? 'Pending' : 'Suspended'}
+        />
+      ),
+    },
+    {
+      key: 'lastActive',
+      header: 'Last Active',
+      align: 'right',
+      render: (u) => <span className="text-xs text-[#79747e]">{u.lastActive}</span>,
+    },
+    {
+      key: 'actions',
+      header: 'Action',
+      align: 'right',
+      render: (u) => (
+        <button
+          onClick={() => alert(`Permissions modal for ${u.name} opened.`)}
+          className="px-2.5 py-1 text-xs font-semibold text-[#6750a4] bg-[#f3edf7] hover:bg-[#eaddff] rounded-lg transition-colors"
+        >
+          Manage
+        </button>
+      ),
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#cac4d0]/60">
+        <div>
+          <h1 className="text-2xl font-bold text-[#1d1b20]">Platform Users & Permissions</h1>
+          <p className="text-sm text-[#49454f]">
+            Manage platform-level staff, ministry auditors, and assign role-based access controls.
+          </p>
+        </div>
+        <button
+          onClick={() => setShowInviteModal(true)}
+          className="inline-flex items-center gap-2 px-4 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
+        >
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+          <span>Invite New Administrator</span>
+        </button>
+      </div>
+
+      {toastMessage && (
+        <div className="p-3 bg-[#e8def8] text-[#21005d] text-xs font-semibold rounded-xl border border-[#6750a4]/30 flex items-center justify-between">
+          <span>{toastMessage}</span>
+          <button onClick={() => setToastMessage(null)} className="text-[#6750a4]">✕</button>
+        </div>
+      )}
+
+      {/* Role explanation cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="p-3.5 bg-white border border-[#cac4d0] rounded-xl text-xs space-y-1">
+          <span className="font-bold text-[#b3261e]">Super Administrator</span>
+          <p className="text-[#49454f] text-[11px]">
+            Unrestricted governance, security policies, and access to all ministry audit logs.
+          </p>
+        </div>
+        <div className="p-3.5 bg-white border border-[#cac4d0] rounded-xl text-xs space-y-1">
+          <span className="font-bold text-[#6750a4]">Platform Administrator</span>
+          <p className="text-[#49454f] text-[11px]">
+            School provisioning, approval of registrations, and operational oversight.
+          </p>
+        </div>
+        <div className="p-3.5 bg-white border border-[#cac4d0] rounded-xl text-xs space-y-1">
+          <span className="font-bold text-[#1d1b20]">Quality Auditor</span>
+          <p className="text-[#49454f] text-[11px]">
+            Read-only access across national attendance records and exam publications.
+          </p>
+        </div>
+        <div className="p-3.5 bg-white border border-[#cac4d0] rounded-xl text-xs space-y-1">
+          <span className="font-bold text-[#49454f]">Support Specialist</span>
+          <p className="text-[#49454f] text-[11px]">
+            School administrator invitation troubleshooting and parent link verification.
+          </p>
+        </div>
+      </div>
+
+      {/* Search and Filter */}
+      <div className="bg-white p-4 rounded-xl border border-[#cac4d0] flex flex-col md:flex-row items-center justify-between gap-3">
+        <div className="relative w-full md:w-80">
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search administrator name, email, department..."
+            className="w-full pl-9 pr-3 py-2 text-sm bg-[#f7f2fa] border border-[#cac4d0] rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+          />
+          <svg
+            className="w-4 h-4 text-[#49454f] absolute left-3 top-3"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+
+        <div className="flex items-center gap-2 w-full md:w-auto">
+          <span className="text-xs font-semibold text-[#49454f]">Role:</span>
+          {['ALL', 'SUPER_ADMIN', 'PLATFORM_ADMIN', 'AUDITOR', 'SUPPORT_AGENT'].map((role) => (
+            <button
+              key={role}
+              onClick={() => setSelectedRole(role)}
+              className={`px-2.5 py-1 text-xs font-medium rounded-full transition-colors ${
+                selectedRole === role
+                  ? 'bg-[#6750a4] text-white'
+                  : 'bg-[#f3edf7] text-[#49454f] hover:bg-[#eaddff]'
+              }`}
+            >
+              {role === 'ALL' ? 'All Roles' : role.replace('_', ' ')}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Users DataTable */}
+      <DataTable
+        columns={columns}
+        data={filteredUsers}
+        keyExtractor={(u) => u.id}
+        emptyMessage="No administrators match the search criteria."
+      />
+
+      {/* Invite Modal */}
+      {showInviteModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl border border-[#cac4d0] w-full max-w-lg p-6 shadow-xl space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-[#cac4d0]/60">
+              <h2 className="text-base font-bold text-[#1d1b20]">Invite Platform Administrator</h2>
+              <button
+                onClick={() => setShowInviteModal(false)}
+                className="text-[#79747e] hover:text-[#1d1b20]"
+              >
+                ✕
+              </button>
+            </div>
+
+            {inviteError && (
+              <p className="text-xs text-[#b3261e] bg-[#f9dedc]/40 p-2 rounded-lg border border-[#f9dedc]">
+                {inviteError}
+              </p>
+            )}
+
+            <form onSubmit={handleSendInvite} className="space-y-3">
+              <InputField
+                label="Full Name *"
+                value={inviteName}
+                onChange={(e) => setInviteName(e.target.value)}
+                placeholder="e.g., Dilini Wickramasinghe"
+              />
+
+              <InputField
+                label="Official Work Email *"
+                type="email"
+                value={inviteEmail}
+                onChange={(e) => setInviteEmail(e.target.value)}
+                placeholder="dilini.w@studentcare.lk"
+              />
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-[#49454f]">Assigned Role</label>
+                  <select
+                    value={inviteRole}
+                    onChange={(e) => setInviteRole(e.target.value as any)}
+                    className="px-3 py-2 text-xs bg-[#f7f2fa] border border-[#cac4d0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+                  >
+                    <option value="PLATFORM_ADMIN">Platform Administrator</option>
+                    <option value="AUDITOR">System Auditor</option>
+                    <option value="SUPPORT_AGENT">Support Specialist</option>
+                    <option value="SUPER_ADMIN">Super Administrator</option>
+                  </select>
+                </div>
+
+                <InputField
+                  label="Contact Phone"
+                  value={invitePhone}
+                  onChange={(e) => setInvitePhone(e.target.value)}
+                  placeholder="+94 77 123 4567"
+                />
+              </div>
+
+              <InputField
+                label="Department / Ministry Unit"
+                value={inviteDept}
+                onChange={(e) => setInviteDept(e.target.value)}
+                placeholder="e.g., Ministry of Education ICT Unit"
+              />
+
+              <div className="pt-4 border-t border-[#cac4d0]/60 flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowInviteModal(false)}
+                  className="px-4 py-2 border border-[#cac4d0] text-[#1d1b20] text-xs font-semibold rounded-lg hover:bg-[#f3edf7]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 bg-[#6750a4] text-white text-xs font-semibold rounded-lg hover:bg-[#533f85]"
+                >
+                  Send Invitation
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
