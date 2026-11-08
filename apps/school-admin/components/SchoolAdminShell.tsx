@@ -158,15 +158,15 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
           <div className="h-[72px] px-4 border-b border-[#cac4d0]/60 flex items-center justify-between flex-shrink-0">
             <Link href="/" className="flex items-center gap-3 overflow-hidden group">
               <div className="w-10 h-10 rounded-xl bg-[#6750a4] flex items-center justify-center text-white font-bold text-base shadow-sm group-hover:bg-[#533f85] transition-colors flex-shrink-0">
-                AC
+                SC
               </div>
               {!isCollapsed && (
                 <div className="flex flex-col truncate">
                   <span className="font-bold text-sm text-[#1d1b20] leading-tight truncate">
-                    Ananda College
+                    Student Care
                   </span>
                   <span className="text-[10px] font-semibold text-[#6750a4] tracking-wider uppercase">
-                    School Admin Portal
+                    School Admin
                   </span>
                 </div>
               )}
@@ -295,16 +295,20 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
               </svg>
             </form>
 
-            {/* Quick Roll Call Link */}
-            <Link
-              href="/attendance"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#6750a4] hover:bg-[#533f85] text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-              </svg>
-              <span>Take Attendance</span>
-            </Link>
+            {/* School Name Badge */}
+            <div className="flex items-center gap-2.5 px-3 py-1.5 bg-[#f7f2fa] border border-[#cac4d0] rounded-xl flex-shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-[#6750a4] text-white flex items-center justify-center font-bold text-xs shadow-xs">
+                AC
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-[#1d1b20] leading-tight">
+                  Ananda College
+                </span>
+                <span className="text-[10px] text-[#6750a4] font-medium leading-tight">
+                  COL-ANANDA-01
+                </span>
+              </div>
+            </div>
           </div>
         </header>
 

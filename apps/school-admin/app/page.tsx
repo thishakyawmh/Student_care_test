@@ -21,39 +21,16 @@ export default function SchoolDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#cac4d0]/60">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-[#1d1b20]">Daily School Overview</h1>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#eaddff] text-[#21005d]">
-              COL-ANANDA-01
-            </span>
-          </div>
-          <p className="text-sm text-[#49454f]">
-            Ananda College, Colombo 10 • Today: {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-          </p>
+      <div className="pb-2 border-b border-[#cac4d0]/60">
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-[#1d1b20]">Daily School Overview</h1>
+          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#eaddff] text-[#21005d]">
+            COL-ANANDA-01
+          </span>
         </div>
-
-        <div className="flex items-center gap-3">
-          <Link
-            href="/attendance"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-            </svg>
-            <span>Class Roll Call</span>
-          </Link>
-          <Link
-            href="/notices"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#cac4d0] text-[#1d1b20] text-sm font-semibold rounded-lg hover:bg-[#f3edf7] transition-colors"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
-            </svg>
-            <span>Broadcast Circular</span>
-          </Link>
-        </div>
+        <p className="text-sm text-[#49454f]">
+          Ananda College, Colombo 10 • Today: {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+        </p>
       </div>
 
       {/* Emergency Alert Banner */}
