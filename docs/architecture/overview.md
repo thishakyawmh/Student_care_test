@@ -39,3 +39,4 @@ graph TD
    - `services/api`: Express.js service providing REST endpoints, middleware for logging, authentication headers, error standardization, and database interactions.
 4. **Data Tier**:
    - Local PostgreSQL container initialized via Docker Compose.
+

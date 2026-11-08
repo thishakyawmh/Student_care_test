@@ -8,3 +8,4 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "`nType checking encountered errors. Please review above." -ForegroundColor Red
     exit 1
 }
+

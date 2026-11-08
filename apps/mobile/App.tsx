@@ -29,3 +29,4 @@ const styles = StyleSheet.create({
     paddingTop: StatusBar.currentHeight || 0,
   },
 });
+

@@ -12,3 +12,4 @@ export const colors = {
   warning: '#f59e0b',
   danger: '#ef4444',
 };
+

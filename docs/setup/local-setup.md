@@ -65,3 +65,4 @@ Run static type checking across all workspaces:
 ```bash
 pnpm run type-check
 ```
+

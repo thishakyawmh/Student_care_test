@@ -53,3 +53,4 @@ VALUES
     ('usr_01', 'admin@studentcare.local', 'Sarah', 'Connor', 'ADMIN', 'sch_01', TRUE),
     ('usr_02', 'teacher@studentcare.local', 'John', 'Keating', 'TEACHER', 'sch_01', TRUE)
 ON CONFLICT (id) DO NOTHING;
+

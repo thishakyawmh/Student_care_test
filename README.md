@@ -88,3 +88,4 @@ pnpm run type-check
 - [MVP Scope & Requirements](docs/requirements/mvp-scope.md)
 - [Architecture Overview](docs/architecture/overview.md)
 - [Local Setup Guide](docs/setup/local-setup.md)
+

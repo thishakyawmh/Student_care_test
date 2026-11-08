@@ -2,7 +2,7 @@ import { Router, Request, Response } from 'express';
 import { ApiResponse, HealthCheckResponse } from '@student-care/shared-types';
 import { config } from '../config/index.js';
 
-export const healthRouter = Router();
+export const healthRouter: Router = Router();
 
 const startTime = Date.now();
 
@@ -23,3 +23,4 @@ healthRouter.get('/', (_req: Request, res: Response) => {
 
   res.status(200).json(response);
 });
+

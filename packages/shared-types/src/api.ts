@@ -27,3 +27,4 @@ export interface HealthCheckResponse {
   version: string;
   service: string;
 }
+

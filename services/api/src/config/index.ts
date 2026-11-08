@@ -29,3 +29,4 @@ export const config: AppConfig = {
     database: process.env.DB_NAME || 'studentcare_dev',
   },
 };
+

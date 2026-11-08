@@ -27,3 +27,4 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, label }) => {
     </span>
   );
 };
+

@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { ApiResponse, User } from '@student-care/shared-types';
 
-export const userRouter = Router();
+export const userRouter: Router = Router();
 
 // Placeholder in-memory mock data for initial MVP validation
 const mockUsers: User[] = [
@@ -63,3 +63,4 @@ userRouter.get('/:id', (req: Request, res: Response) => {
   };
   res.json(response);
 });
+

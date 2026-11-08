@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { ApiResponse, School } from '@student-care/shared-types';
 
-export const schoolRouter = Router();
+export const schoolRouter: Router = Router();
 
 const mockSchool: School = {
   id: 'sch_01',
@@ -44,3 +44,4 @@ schoolRouter.get('/:id', (req: Request, res: Response) => {
   };
   res.json(response);
 });
+

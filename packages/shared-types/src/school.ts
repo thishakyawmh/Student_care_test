@@ -34,3 +34,4 @@ export interface AttendanceRecord {
   recordedByUserId: string;
   recordedAt: string;
 }
+
