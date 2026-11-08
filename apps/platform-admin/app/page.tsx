@@ -17,33 +17,11 @@ export default function PlatformDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#cac4d0]/60">
-        <div>
-          <h1 className="text-2xl font-bold text-[#1d1b20]">Dashboard</h1>
-          <p className="text-sm text-[#49454f]">
-            National Student Care operational metrics across Sri Lankan provincial education authorities.
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link
-            href="/schools/register"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-            <span>Register School</span>
-          </Link>
-          <Link
-            href="/users"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#cac4d0] text-[#1d1b20] text-sm font-semibold rounded-lg hover:bg-[#f3edf7] transition-colors"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-            </svg>
-            <span>Invite Admin</span>
-          </Link>
-        </div>
+      <div className="pb-2 border-b border-[#cac4d0]/60">
+        <h1 className="text-2xl font-bold text-[#1d1b20]">Dashboard</h1>
+        <p className="text-sm text-[#49454f]">
+          National Student Care operational metrics across Sri Lankan provincial education authorities.
+        </p>
       </div>
 
       {/* Alert Banners */}
