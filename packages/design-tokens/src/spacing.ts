@@ -10,3 +10,4 @@ export const spacing = {
   sidebarWidth: '240px',
   headerHeight: '72px',
 } as const;
+

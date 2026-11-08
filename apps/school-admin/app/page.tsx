@@ -223,3 +223,4 @@ export default function SchoolDashboardPage() {
     </div>
   );
 }
+

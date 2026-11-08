@@ -12,3 +12,4 @@ export interface SchoolNotice {
   publishedBy: string;
   requiresAcknowledgement?: boolean;
 }
+

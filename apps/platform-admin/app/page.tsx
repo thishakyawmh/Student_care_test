@@ -19,7 +19,7 @@ export default function PlatformDashboardPage() {
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#cac4d0]/60">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d1b20]">Platform Overview</h1>
+          <h1 className="text-2xl font-bold text-[#1d1b20]">Dashboard</h1>
           <p className="text-sm text-[#49454f]">
             National Student Care operational metrics across Sri Lankan provincial education authorities.
           </p>

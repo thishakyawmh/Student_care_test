@@ -220,3 +220,4 @@ export default function SchoolNoticesPage() {
     </div>
   );
 }
+

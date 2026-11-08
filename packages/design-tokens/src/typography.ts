@@ -15,3 +15,4 @@ export const typography = {
     badge: ['11px', { lineHeight: '14px', fontWeight: '600', letterSpacing: '0.04em' }],
   },
 } as const;
+

@@ -25,7 +25,7 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
   const navItems = [
     {
       id: 'dashboard',
-      label: 'Executive Dashboard',
+      label: 'Dashboard',
       href: '/',
       icon: (
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -94,7 +94,7 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
   };
 
   const getBreadcrumbs = () => {
-    if (pathname === '/') return ['Platform Admin', 'Executive Dashboard'];
+    if (pathname === '/') return ['Platform Admin', 'Dashboard'];
     if (pathname?.startsWith('/schools/register')) return ['Platform Admin', 'Schools Directory', 'Register New School'];
     if (pathname?.startsWith('/schools/')) return ['Platform Admin', 'Schools Directory', 'School Profile'];
     if (pathname?.startsWith('/schools')) return ['Platform Admin', 'Schools Directory'];
@@ -107,16 +107,16 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
   const breadcrumbs = getBreadcrumbs();
 
   return (
-    <div className="min-h-screen flex bg-[#fffbfe] text-[#1d1b20]">
-      {/* Sidebar */}
+    <div className="h-screen w-full flex overflow-hidden bg-[#fffbfe] text-[#1d1b20]">
+      {/* Fixed Left Sidebar */}
       <aside
-        className={`bg-[#f7f2fa] border-r border-[#cac4d0] flex flex-col justify-between transition-all duration-200 z-30 select-none ${
+        className={`h-screen sticky top-0 flex-shrink-0 bg-[#f7f2fa] border-r border-[#cac4d0] flex flex-col justify-between transition-all duration-200 z-30 select-none ${
           isCollapsed ? 'w-20' : 'w-64'
         }`}
       >
-        <div className="flex flex-col">
+        <div className="flex flex-col flex-1 min-h-0 overflow-y-auto">
           {/* Brand header */}
-          <div className="h-[72px] px-4 border-b border-[#cac4d0]/60 flex items-center justify-between">
+          <div className="h-[72px] px-4 border-b border-[#cac4d0]/60 flex items-center justify-between flex-shrink-0">
             <Link href="/" className="flex items-center gap-3 overflow-hidden group">
               <div className="w-10 h-10 rounded-xl bg-[#6750a4] flex items-center justify-center text-white font-bold text-base shadow-sm group-hover:bg-[#533f85] transition-colors flex-shrink-0">
                 SC
@@ -177,7 +177,7 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
         </div>
 
         {/* User Card at bottom */}
-        <div className="p-3 border-t border-[#cac4d0]/60">
+        <div className="p-3 border-t border-[#cac4d0]/60 flex-shrink-0">
           <div
             className={`p-2 rounded-xl bg-white border border-[#cac4d0]/80 flex items-center ${
               isCollapsed ? 'justify-center' : 'justify-between'
@@ -215,9 +215,9 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
         {/* Header */}
-        <header className="h-[72px] bg-white border-b border-[#cac4d0] px-6 flex items-center justify-between sticky top-0 z-20">
+        <header className="h-[72px] bg-white border-b border-[#cac4d0] px-6 flex items-center justify-between sticky top-0 z-20 flex-shrink-0">
           {/* Breadcrumbs */}
           <div className="flex items-center gap-2 text-sm text-[#49454f]">
             {breadcrumbs.map((crumb, idx) => (
@@ -325,3 +325,4 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
     </div>
   );
 };
+

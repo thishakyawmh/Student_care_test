@@ -47,16 +47,16 @@ export const AppShell: React.FC<AppShellProps> = ({
   };
 
   return (
-    <div className="min-h-screen flex bg-[#fffbfe] text-[#1d1b20] font-sans antialiased">
+    <div className="h-screen w-full flex overflow-hidden bg-[#fffbfe] text-[#1d1b20] font-sans antialiased">
       {/* Fixed Left Sidebar */}
       <aside
-        className={`bg-[#f7f2fa] border-r border-[#cac4d0] flex flex-col justify-between transition-all duration-200 z-30 select-none ${
+        className={`h-screen sticky top-0 flex-shrink-0 bg-[#f7f2fa] border-r border-[#cac4d0] flex flex-col justify-between transition-all duration-200 z-30 select-none ${
           collapsed ? 'w-20' : 'w-60'
         }`}
       >
         {/* Top: Brand Header */}
-        <div className="flex flex-col">
-          <div className="h-[72px] px-4 border-b border-[#cac4d0]/60 flex items-center justify-between">
+        <div className="flex flex-col flex-1 min-h-0 overflow-y-auto">
+          <div className="h-[72px] px-4 border-b border-[#cac4d0]/60 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-3 overflow-hidden">
               <div className="w-9 h-9 rounded-lg bg-[#6750a4] flex items-center justify-center text-white font-bold text-sm shadow-sm flex-shrink-0">
                 SC
@@ -120,7 +120,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
 
         {/* Bottom Section: User context & Account actions */}
-        <div className="p-3 border-t border-[#cac4d0]/60 space-y-3">
+        <div className="p-3 border-t border-[#cac4d0]/60 space-y-3 flex-shrink-0">
           {/* User Context Card */}
           {!collapsed && (
             <div className="bg-[#f3edf7] rounded-xl p-3 border border-[#cac4d0]/40">
@@ -166,9 +166,9 @@ export const AppShell: React.FC<AppShellProps> = ({
       </aside>
 
       {/* Main Workspace Frame */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
         {/* Top Utility Bar (72px) */}
-        <header className="h-[72px] px-8 border-b border-[#cac4d0] bg-white flex items-center justify-between sticky top-0 z-20">
+        <header className="h-[72px] px-8 border-b border-[#cac4d0] bg-white flex items-center justify-between sticky top-0 z-20 flex-shrink-0">
           {/* Breadcrumb Location */}
           <nav className="flex items-center gap-2 text-sm text-[#49454f]">
             {breadcrumbs.map((b, idx) => {
@@ -216,3 +216,4 @@ export const AppShell: React.FC<AppShellProps> = ({
     </div>
   );
 };
+

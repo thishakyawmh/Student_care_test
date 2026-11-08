@@ -47,3 +47,4 @@ export interface ReportCard {
     classAverage: number;
   }>;
 }
+
