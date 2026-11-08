@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Student Care Test",
+    "slug": "student-care-test",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#185cee"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.studentcare.test"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#185cee"
+      },
+      "package": "com.studentcare.test"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

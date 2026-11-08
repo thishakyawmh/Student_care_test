@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: studentcare_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-studentcare}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-studentcare_local_dev}
+      POSTGRES_DB: ${DB_NAME:-studentcare_dev}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-studentcare} -d ${DB_NAME:-studentcare_dev}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    driver: local
