@@ -15,10 +15,10 @@ export default function SchoolReportsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#cac4d0]/60">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#dadce0]">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d1b20]">Reports & Analytics</h1>
-          <p className="text-sm text-[#49454f]">
+          <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Reports and Analytics</h1>
+          <p className="text-sm text-[#5f6368] mt-1">
             Consolidated attendance audits, term marks summary, and Ministry of Education compliance exports.
           </p>
         </div>
@@ -26,7 +26,7 @@ export default function SchoolReportsPage() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => handleExport('Term 1 National Attendance Report')}
-            className="px-4 py-2 bg-[#6750a4] text-white text-xs font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
+            className="px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
           >
             Export National Report (CSV)
           </button>
@@ -34,9 +34,9 @@ export default function SchoolReportsPage() {
       </div>
 
       {toastMessage && (
-        <div className="p-3 bg-[#e8def8] text-[#21005d] text-xs font-semibold rounded-xl border border-[#6750a4]/30 flex items-center justify-between">
+        <div className="p-3 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#6750a4]">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8] hover:opacity-75">✕</button>
         </div>
       )}
 
@@ -63,12 +63,12 @@ export default function SchoolReportsPage() {
       </div>
 
       {/* Reports Available for Download */}
-      <div className="bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-bold text-[#1d1b20] pb-2 border-b border-[#cac4d0]/50">
+      <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
+        <h2 className="text-base font-medium text-[#202124] pb-3 border-b border-[#dadce0]">
           Standard Institutional Export Reports
         </h2>
 
-        <div className="divide-y divide-[#cac4d0]/40 text-xs">
+        <div className="divide-y divide-[#f1f3f4] text-xs">
           {[
             {
               title: 'Monthly Roll Call Register (February 2026)',
@@ -82,7 +82,7 @@ export default function SchoolReportsPage() {
             },
             {
               title: 'Chronic Absence & Caregiver Follow-Up Audit',
-              desc: 'List of students with attendance below 80% with logged SMS notifications and parent meeting records.',
+              desc: 'List of students with attendance below 80% with logged parent push notifications and guardian meeting records.',
               type: 'PDF Format',
             },
             {
@@ -92,16 +92,16 @@ export default function SchoolReportsPage() {
             },
           ].map((rep) => (
             <div key={rep.title} className="py-3.5 flex items-center justify-between gap-4">
-              <div className="space-y-0.5">
-                <span className="font-bold text-sm text-[#1d1b20] block">{rep.title}</span>
-                <p className="text-[#49454f]">{rep.desc}</p>
-                <span className="text-[11px] font-mono text-[#79747e] bg-[#f7f2fa] px-2 py-0.5 rounded border border-[#cac4d0]/50 inline-block mt-1">
+              <div className="space-y-1">
+                <span className="font-medium text-sm text-[#202124] block">{rep.title}</span>
+                <p className="text-[#5f6368]">{rep.desc}</p>
+                <span className="text-[11px] font-mono text-[#5f6368] bg-[#f1f3f4] px-2.5 py-0.5 rounded-full inline-block mt-1">
                   {rep.type}
                 </span>
               </div>
               <button
                 onClick={() => handleExport(rep.title)}
-                className="px-3.5 py-1.5 bg-[#f3edf7] text-[#6750a4] hover:bg-[#eaddff] text-xs font-semibold rounded-lg transition-colors flex-shrink-0"
+                className="px-4 py-1.5 bg-[#e8f0fe] text-[#1a73e8] hover:bg-[#d2e3fc] text-xs font-medium rounded-full transition-colors flex-shrink-0"
               >
                 Download ↓
               </button>

@@ -12,25 +12,24 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
 
     return (
       <div className="flex flex-col gap-1.5 w-full">
-        <label htmlFor={inputId} className="text-sm font-semibold text-[#1d1b20]">
+        <label htmlFor={inputId} className="text-xs font-medium text-[#202124] font-sans">
           {label}
         </label>
         <input
           id={inputId}
           ref={ref}
-          className={`h-11 px-3.5 bg-[#f7f2fa] border border-[#cac4d0] rounded-lg text-sm text-[#1d1b20] placeholder-[#79747e] focus:bg-white focus:outline-none focus:border-[#6750a4] focus:ring-1 focus:ring-[#6750a4] transition-all disabled:opacity-50 ${
-            error ? 'border-[#b3261e] focus:ring-[#b3261e]' : ''
+          className={`h-11 px-3.5 bg-white border border-[#dadce0] rounded-lg text-sm text-[#202124] placeholder-[#5f6368] focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 focus:outline-none transition-all disabled:opacity-50 disabled:bg-[#f1f3f4] font-sans ${
+            error ? 'border-[#d93025] focus:border-[#d93025] focus:ring-[#d93025]/20' : ''
           } ${className}`}
           {...props}
         />
         {helperText && !error && (
-          <span className="text-xs text-[#49454f]">{helperText}</span>
+          <span className="text-xs text-[#5f6368]">{helperText}</span>
         )}
-        {error && <span className="text-xs text-[#b3261e] font-medium">{error}</span>}
+        {error && <span className="text-xs text-[#d93025] font-medium">{error}</span>}
       </div>
     );
   }
 );
 
 InputField.displayName = 'InputField';
-

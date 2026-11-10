@@ -120,39 +120,39 @@ export default function RegisterSchoolPage() {
   if (isSuccess) {
     return (
       <div className="max-w-2xl mx-auto py-8">
-        <div className="bg-white rounded-2xl border border-[#cac4d0] p-8 text-center space-y-6 shadow-sm">
-          <div className="w-16 h-16 bg-[#146c43]/10 text-[#146c43] rounded-full flex items-center justify-center mx-auto border border-[#146c43]/30">
+        <div className="bg-white rounded-2xl border border-[#dadce0] p-8 text-center space-y-6 shadow-none">
+          <div className="w-16 h-16 bg-[#e6f4ea] text-[#137333] rounded-full flex items-center justify-center mx-auto border border-[#34a853]/20">
             <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold text-[#1d1b20]">School Successfully Registered!</h1>
-            <p className="text-sm text-[#49454f]">
-              <span className="font-semibold text-[#1d1b20]">{formData.name}</span> has been provisioned on the Student Care platform.
+            <h1 className="text-2xl font-normal text-[#202124]">School Successfully Registered!</h1>
+            <p className="text-sm text-[#5f6368]">
+              <span className="font-medium text-[#202124]">{formData.name}</span> has been provisioned on the Student Care platform.
             </p>
           </div>
 
-          <div className="p-4 bg-[#f7f2fa] rounded-xl border border-[#cac4d0]/80 text-left space-y-2 text-xs">
+          <div className="p-4 bg-[#f8f9fa] rounded-2xl border border-[#dadce0] text-left space-y-2 text-xs">
             <div className="flex justify-between">
-              <span className="text-[#49454f]">School System ID:</span>
-              <span className="font-mono font-bold text-[#1d1b20]">{createdSchoolId}</span>
+              <span className="text-[#5f6368]">School System ID:</span>
+              <span className="font-mono font-medium text-[#202124]">{createdSchoolId}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#49454f]">Initial Status:</span>
-              <span className="font-semibold text-[#8a5300]">Pending Verification</span>
+              <span className="text-[#5f6368]">Initial Status:</span>
+              <span className="font-medium text-[#b06000] bg-[#fef7e0] px-2.5 py-0.5 rounded-full">Pending Verification</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#49454f]">Admin Invitation Email:</span>
-              <span className="font-semibold text-[#1d1b20]">{formData.adminEmail}</span>
+              <span className="text-[#5f6368]">Admin Invitation Email:</span>
+              <span className="font-medium text-[#202124]">{formData.adminEmail}</span>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
               href={`/schools/${createdSchoolId}`}
-              className="w-full sm:w-auto px-5 py-2.5 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors"
+              className="w-full sm:w-auto px-6 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors"
             >
               View School Profile
             </Link>
@@ -162,7 +162,7 @@ export default function RegisterSchoolPage() {
                 setCurrentStep(1);
                 setIsSuccess(false);
               }}
-              className="w-full sm:w-auto px-5 py-2.5 bg-white border border-[#cac4d0] text-[#1d1b20] text-sm font-semibold rounded-lg hover:bg-[#f3edf7] transition-colors"
+              className="w-full sm:w-auto px-6 py-2.5 bg-white border border-[#dadce0] text-[#202124] text-sm font-medium rounded-full hover:bg-[#f1f3f4] transition-colors"
             >
               Register Another School
             </button>
@@ -178,15 +178,15 @@ export default function RegisterSchoolPage() {
       <div>
         <Link
           href="/schools"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6750a4] hover:underline mb-2"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1a73e8] hover:underline mb-2"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
           <span>Back to Schools</span>
         </Link>
-        <h1 className="text-2xl font-bold text-[#1d1b20]">Register New School</h1>
-        <p className="text-sm text-[#49454f]">
+        <h1 className="text-2xl font-normal text-[#202124]">Register New School</h1>
+        <p className="text-sm text-[#5f6368]">
           Onboard a school onto the national platform and invite its primary school administrator.
         </p>
       </div>
@@ -195,11 +195,11 @@ export default function RegisterSchoolPage() {
       <Stepper steps={steps} currentStep={currentStep} />
 
       {/* Wizard Form Cards */}
-      <div className="bg-white rounded-2xl border border-[#cac4d0] p-6 md:p-8 shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#dadce0] p-6 md:p-8 shadow-none">
         {/* Step 1: Institutional Info */}
         {currentStep === 1 && (
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-[#1d1b20] pb-2 border-b border-[#cac4d0]/50">
+            <h2 className="text-base font-medium text-[#202124] pb-2 border-b border-[#dadce0]">
               Step 1: School Identity & Location
             </h2>
 
@@ -220,11 +220,11 @@ export default function RegisterSchoolPage() {
               />
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-[#49454f]">Institution Type</label>
+                <label className="text-xs font-medium text-[#5f6368]">Institution Type</label>
                 <select
                   value={formData.type}
                   onChange={(e) => updateField('type', e.target.value)}
-                  className="px-3.5 py-2.5 rounded-lg bg-[#f7f2fa] border border-[#cac4d0] text-sm text-[#1d1b20] focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+                  className="px-3.5 py-2.5 rounded-lg bg-white border border-[#dadce0] text-sm text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
                 >
                   <option value="Public">Public / Government</option>
                   <option value="Semi-Government">Semi-Government / Assisted</option>
@@ -234,11 +234,11 @@ export default function RegisterSchoolPage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-[#49454f]">Category / Gender</label>
+                <label className="text-xs font-medium text-[#5f6368]">Category / Gender</label>
                 <select
                   value={formData.category}
                   onChange={(e) => updateField('category', e.target.value)}
-                  className="px-3.5 py-2.5 rounded-lg bg-[#f7f2fa] border border-[#cac4d0] text-sm text-[#1d1b20] focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+                  className="px-3.5 py-2.5 rounded-lg bg-white border border-[#dadce0] text-sm text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
                 >
                   <option value="National School (Co-ed)">National School (Co-ed)</option>
                   <option value="National School (Boys)">National School (Boys)</option>
@@ -248,11 +248,11 @@ export default function RegisterSchoolPage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-[#49454f]">Province</label>
+                <label className="text-xs font-medium text-[#5f6368]">Province</label>
                 <select
                   value={formData.province}
                   onChange={(e) => updateField('province', e.target.value)}
-                  className="px-3.5 py-2.5 rounded-lg bg-[#f7f2fa] border border-[#cac4d0] text-sm text-[#1d1b20] focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+                  className="px-3.5 py-2.5 rounded-lg bg-white border border-[#dadce0] text-sm text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
                 >
                   <option value="Western">Western Province</option>
                   <option value="Central">Central Province</option>
@@ -303,7 +303,7 @@ export default function RegisterSchoolPage() {
         {/* Step 2: Administrative Info */}
         {currentStep === 2 && (
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-[#1d1b20] pb-2 border-b border-[#cac4d0]/50">
+            <h2 className="text-base font-medium text-[#202124] pb-2 border-b border-[#dadce0]">
               Step 2: Leadership & Administrator Contact
             </h2>
 
@@ -334,8 +334,8 @@ export default function RegisterSchoolPage() {
                 />
               </div>
 
-              <div className="md:col-span-2 pt-2 border-t border-[#cac4d0]/40">
-                <h3 className="text-xs font-bold text-[#6750a4] uppercase tracking-wider mb-2">
+              <div className="md:col-span-2 pt-2 border-t border-[#f1f3f4]">
+                <h3 className="text-xs font-medium text-[#1a73e8] uppercase tracking-wider mb-2">
                   Primary Portal Administrator (Invitee)
                 </h3>
               </div>
@@ -362,39 +362,39 @@ export default function RegisterSchoolPage() {
         {/* Step 3: Review & Submit */}
         {currentStep === 3 && (
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-[#1d1b20] pb-2 border-b border-[#cac4d0]/50">
+            <h2 className="text-base font-medium text-[#202124] pb-2 border-b border-[#dadce0]">
               Step 3: Verification & Accreditation Review
             </h2>
 
-            <div className="bg-[#f7f2fa] rounded-xl p-4 border border-[#cac4d0] space-y-3 text-xs">
+            <div className="bg-[#f8f9fa] rounded-2xl p-5 border border-[#dadce0] space-y-3 text-xs">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <span className="text-[#79747e] block">School Name</span>
-                  <span className="font-semibold text-[#1d1b20]">{formData.name}</span>
+                  <span className="text-[#5f6368] block">School Name</span>
+                  <span className="font-medium text-[#202124]">{formData.name}</span>
                 </div>
                 <div>
-                  <span className="text-[#79747e] block">Code</span>
-                  <span className="font-semibold text-[#1d1b20] font-mono">{formData.code}</span>
+                  <span className="text-[#5f6368] block">Code</span>
+                  <span className="font-medium text-[#202124] font-mono">{formData.code}</span>
                 </div>
                 <div>
-                  <span className="text-[#79747e] block">Type & Category</span>
-                  <span className="font-semibold text-[#1d1b20]">
+                  <span className="text-[#5f6368] block">Type & Category</span>
+                  <span className="font-medium text-[#202124]">
                     {formData.type} • {formData.category}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#79747e] block">Jurisdiction</span>
-                  <span className="font-semibold text-[#1d1b20]">
+                  <span className="text-[#5f6368] block">Jurisdiction</span>
+                  <span className="font-medium text-[#202124]">
                     {formData.province} Prov. / {formData.district}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#79747e] block">Principal</span>
-                  <span className="font-semibold text-[#1d1b20]">{formData.principalName}</span>
+                  <span className="text-[#5f6368] block">Principal</span>
+                  <span className="font-medium text-[#202124]">{formData.principalName}</span>
                 </div>
                 <div>
-                  <span className="text-[#79747e] block">Portal Invitee</span>
-                  <span className="font-semibold text-[#1d1b20]">
+                  <span className="text-[#5f6368] block">Portal Invitee</span>
+                  <span className="font-medium text-[#202124]">
                     {formData.adminName} ({formData.adminEmail})
                   </span>
                 </div>
@@ -402,31 +402,31 @@ export default function RegisterSchoolPage() {
             </div>
 
             <div className="pt-2">
-              <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#1d1b20]">
+              <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#202124]">
                 <input
                   type="checkbox"
                   checked={formData.agreedToTerms}
                   onChange={(e) => updateField('agreedToTerms', e.target.checked)}
-                  className="mt-0.5 rounded border-[#cac4d0] text-[#6750a4] focus:ring-[#6750a4]"
+                  className="mt-0.5 rounded border-[#dadce0] text-[#1a73e8] focus:ring-[#1a73e8]"
                 />
                 <span>
                   I confirm this institution holds valid Ministry of Education Sri Lanka registration and agree to adhere to the National Student Care data privacy standards.
                 </span>
               </label>
               {errors.agreedToTerms && (
-                <p className="text-xs text-[#b3261e] mt-1">{errors.agreedToTerms}</p>
+                <p className="text-xs text-[#c5221f] mt-1">{errors.agreedToTerms}</p>
               )}
             </div>
           </div>
         )}
 
         {/* Wizard Controls */}
-        <div className="mt-8 pt-4 border-t border-[#cac4d0]/60 flex items-center justify-between">
+        <div className="mt-8 pt-4 border-t border-[#dadce0] flex items-center justify-between">
           {currentStep > 1 ? (
             <button
               type="button"
               onClick={() => setCurrentStep((prev) => prev - 1)}
-              className="px-4 py-2 border border-[#cac4d0] text-[#1d1b20] text-sm font-semibold rounded-lg hover:bg-[#f3edf7] transition-colors"
+              className="px-5 py-2.5 border border-[#dadce0] text-[#202124] text-sm font-medium rounded-full hover:bg-[#f1f3f4] transition-colors"
             >
               Previous
             </button>
@@ -438,7 +438,7 @@ export default function RegisterSchoolPage() {
             <button
               type="button"
               onClick={handleNext}
-              className="px-5 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
+              className="px-6 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
             >
               Next Step →
             </button>
@@ -446,7 +446,7 @@ export default function RegisterSchoolPage() {
             <button
               type="button"
               onClick={handleSubmit}
-              className="px-5 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
+              className="px-6 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
             >
               Confirm & Register School
             </button>

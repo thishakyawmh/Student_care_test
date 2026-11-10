@@ -39,8 +39,8 @@ export default function GuardiansDirectoryPage() {
       header: 'Guardian & Relationship',
       render: (g) => (
         <div className="flex flex-col">
-          <span className="font-semibold text-sm text-[#1d1b20]">{g.guardianName}</span>
-          <span className="text-xs text-[#79747e]">{g.guardianRelation}</span>
+          <span className="font-medium text-sm text-[#202124]">{g.guardianName}</span>
+          <span className="text-xs text-[#5f6368]">{g.guardianRelation}</span>
         </div>
       ),
     },
@@ -49,11 +49,11 @@ export default function GuardiansDirectoryPage() {
       header: 'Linked Student & Stream',
       render: (g) => (
         <div className="flex flex-col">
-          <span className="font-semibold text-xs text-[#1d1b20]">{g.studentName}</span>
-          <div className="flex items-center gap-1.5 text-[11px] text-[#79747e]">
+          <span className="font-medium text-xs text-[#202124]">{g.studentName}</span>
+          <div className="flex items-center gap-1.5 text-[11px] text-[#5f6368] mt-0.5">
             <span className="font-mono">{g.admissionNo}</span>
             <span>•</span>
-            <span className="text-[#6750a4] font-medium">{g.section}</span>
+            <span className="bg-[#e8f0fe] text-[#1a73e8] px-2 py-0.5 rounded-full font-medium">{g.section}</span>
           </div>
         </div>
       ),
@@ -61,18 +61,18 @@ export default function GuardiansDirectoryPage() {
     {
       key: 'guardianPhone',
       header: 'Contact Phone Number',
-      render: (g) => <span className="font-mono text-xs text-[#1d1b20]">{g.guardianPhone}</span>,
+      render: (g) => <span className="font-mono text-xs text-[#202124]">{g.guardianPhone}</span>,
     },
     {
       key: 'address',
       header: 'Residential Address',
-      render: (g) => <span className="text-xs text-[#49454f] truncate max-w-xs block">{g.address}</span>,
+      render: (g) => <span className="text-xs text-[#5f6368] truncate max-w-xs block">{g.address}</span>,
     },
     {
       key: 'status',
       header: 'App Link Status',
       align: 'center',
-      render: (g) => <StatusChip status="Active" label="Verified" />,
+      render: () => <StatusChip status="Active" label="Verified" />,
     },
     {
       key: 'actions',
@@ -81,7 +81,7 @@ export default function GuardiansDirectoryPage() {
       render: (g) => (
         <button
           onClick={() => handleResendAppInvite(g.guardianName, g.guardianPhone)}
-          className="px-2.5 py-1 text-xs font-semibold text-[#6750a4] bg-[#f3edf7] hover:bg-[#eaddff] rounded-lg transition-colors"
+          className="px-3.5 py-1 text-xs font-medium text-[#1a73e8] bg-[#e8f0fe] hover:bg-[#d2e3fc] rounded-full transition-colors"
         >
           Resend App Link
         </button>
@@ -92,34 +92,34 @@ export default function GuardiansDirectoryPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#cac4d0]/60">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#dadce0]">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d1b20]">Parent & Guardian Directory</h1>
-          <p className="text-sm text-[#49454f]">
+          <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Parent & Guardian Directory</h1>
+          <p className="text-sm text-[#5f6368] mt-1">
             Emergency contact directory and verified mobile app caregiver links for Ananda College students.
           </p>
         </div>
       </div>
 
       {toastMessage && (
-        <div className="p-3 bg-[#e8def8] text-[#21005d] text-xs font-semibold rounded-xl border border-[#6750a4]/30 flex items-center justify-between">
+        <div className="p-3 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#6750a4]">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8] hover:opacity-75">✕</button>
         </div>
       )}
 
       {/* Search Bar */}
-      <div className="bg-white p-4 rounded-xl border border-[#cac4d0]">
+      <div className="bg-white p-4 rounded-2xl border border-[#dadce0]">
         <div className="relative max-w-md">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search guardian name, phone, or student name..."
-            className="w-full pl-9 pr-3 py-2 text-sm bg-[#f7f2fa] border border-[#cac4d0] rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-[#f1f3f4] border border-transparent rounded-full focus:bg-white focus:border-[#1a73e8] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/20 transition-all text-[#202124]"
           />
           <svg
-            className="w-4 h-4 text-[#49454f] absolute left-3 top-3"
+            className="w-4 h-4 text-[#5f6368] absolute left-3 top-2.5"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"

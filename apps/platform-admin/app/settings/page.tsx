@@ -20,7 +20,7 @@ export default function PlatformSettingsPage() {
   const [passwordError, setPasswordError] = useState('');
 
   // Gateway state
-  const [smsGateway, setSmsGateway] = useState('Dialog Axiata National Gateway');
+  const [pushGateway, setPushGateway] = useState('Google Firebase Cloud Messaging (FCM)');
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [autoVerifyGovNIC, setAutoVerifyGovNIC] = useState(true);
 
@@ -53,29 +53,29 @@ export default function PlatformSettingsPage() {
   };
 
   const handleGatewaySave = () => {
-    setToastMessage('System configurations and SMS Gateway saved.');
+    setToastMessage('System configurations and Push Notification Service saved.');
     setTimeout(() => setToastMessage(null), 3000);
   };
 
   return (
     <div className="max-w-4xl space-y-6">
       {/* Header */}
-      <div className="pb-2 border-b border-[#cac4d0]/60">
-        <h1 className="text-2xl font-bold text-[#1d1b20]">System Settings & Profile</h1>
-        <p className="text-sm text-[#49454f]">
+      <div className="pb-3 border-b border-[#dadce0]">
+        <h1 className="text-2xl font-normal text-[#202124]">System Settings & Profile</h1>
+        <p className="text-sm text-[#5f6368]">
           Manage your platform administrator profile, access credentials, and national gateway preferences.
         </p>
       </div>
 
       {toastMessage && (
-        <div className="p-3 bg-[#e8def8] text-[#21005d] text-xs font-semibold rounded-xl border border-[#6750a4]/30 flex items-center justify-between">
+        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#6750a4]">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8]">✕</button>
         </div>
       )}
 
       {/* Tabs */}
-      <div className="flex border-b border-[#cac4d0] gap-4">
+      <div className="flex border-b border-[#dadce0] gap-4">
         {[
           { key: 'profile', label: 'Admin Profile' },
           { key: 'security', label: 'Security & Password' },
@@ -85,10 +85,10 @@ export default function PlatformSettingsPage() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key as any)}
-            className={`pb-3 text-sm font-semibold transition-colors border-b-2 -mb-[2px] ${
+            className={`pb-3 text-sm font-medium transition-colors border-b-2 -mb-[2px] ${
               activeTab === tab.key
-                ? 'border-[#6750a4] text-[#6750a4]'
-                : 'border-transparent text-[#49454f] hover:text-[#1d1b20]'
+                ? 'border-[#1a73e8] text-[#1a73e8]'
+                : 'border-transparent text-[#5f6368] hover:text-[#202124]'
             }`}
           >
             {tab.label}
@@ -98,8 +98,8 @@ export default function PlatformSettingsPage() {
 
       {/* Tab 1: Profile */}
       {activeTab === 'profile' && (
-        <div className="bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs space-y-4">
-          <h2 className="text-base font-bold text-[#1d1b20] pb-2 border-b border-[#cac4d0]/50">
+        <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
+          <h2 className="text-base font-medium text-[#202124] pb-2 border-b border-[#dadce0]">
             Personal Information
           </h2>
           <form onSubmit={handleProfileSave} className="space-y-4">
@@ -129,7 +129,7 @@ export default function PlatformSettingsPage() {
             <div className="pt-2 flex justify-end">
               <button
                 type="submit"
-                className="px-5 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
+                className="px-6 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
               >
                 Save Changes
               </button>
@@ -140,12 +140,12 @@ export default function PlatformSettingsPage() {
 
       {/* Tab 2: Security */}
       {activeTab === 'security' && (
-        <div className="bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs space-y-4">
-          <h2 className="text-base font-bold text-[#1d1b20] pb-2 border-b border-[#cac4d0]/50">
+        <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
+          <h2 className="text-base font-medium text-[#202124] pb-2 border-b border-[#dadce0]">
             Change Administrator Password
           </h2>
           {passwordError && (
-            <p className="text-xs text-[#b3261e] bg-[#f9dedc]/50 p-2.5 rounded-lg border border-[#f9dedc]">
+            <p className="text-xs text-[#c5221f] bg-[#fce8e6] p-2.5 rounded-xl border border-[#fce8e6]">
               {passwordError}
             </p>
           )}
@@ -174,7 +174,7 @@ export default function PlatformSettingsPage() {
             <div className="pt-2">
               <button
                 type="submit"
-                className="px-5 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
+                className="px-6 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
               >
                 Update Password
               </button>
@@ -185,39 +185,39 @@ export default function PlatformSettingsPage() {
 
       {/* Tab 3: Gateways & Policies */}
       {activeTab === 'gateway' && (
-        <div className="bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs space-y-6">
+        <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-6">
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-[#1d1b20] pb-2 border-b border-[#cac4d0]/50">
-              National Communications & Verification
+            <h2 className="text-base font-medium text-[#202124] pb-2 border-b border-[#dadce0]">
+              National Communications & Push Notifications
             </h2>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-[#49454f]">Active SMS Provider</label>
+              <label className="text-xs font-medium text-[#5f6368]">Active Push Notification Gateway</label>
               <select
-                value={smsGateway}
-                onChange={(e) => setSmsGateway(e.target.value)}
-                className="w-full max-w-md px-3.5 py-2 rounded-lg bg-[#f7f2fa] border border-[#cac4d0] text-sm text-[#1d1b20] focus:ring-2 focus:ring-[#6750a4]"
+                value={pushGateway}
+                onChange={(e) => setPushGateway(e.target.value)}
+                className="w-full max-w-md px-3.5 py-2.5 rounded-lg bg-white border border-[#dadce0] text-sm text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
               >
-                <option value="Dialog Axiata National Gateway">Dialog Axiata National Gateway (Bulk SMS API)</option>
-                <option value="Mobitel National Enterprise SMS">Mobitel Enterprise SMS Gateway</option>
-                <option value="SLT-MOBITEL Unified Gov SMS">SLT-MOBITEL Unified Gov SMS Gateway</option>
+                <option value="Google Firebase Cloud Messaging (FCM)">Google Firebase Cloud Messaging (FCM High-Priority)</option>
+                <option value="Apple Push Notification Service (APNs)">Apple Push Notification Service (APNs Production)</option>
+                <option value="SLT-MOBITEL Unified Gov Push Gateway">SLT-MOBITEL Unified Gov Push Notification Gateway</option>
               </select>
-              <p className="text-[11px] text-[#79747e]">
-                Primary gateway used to send parent OTP tokens and emergency school broadcast SMS.
+              <p className="text-[11px] text-[#5f6368]">
+                Primary gateway used to deliver instant push notifications and security alerts to connected parental accounts.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-[#cac4d0]/40 space-y-3">
+            <div className="pt-4 border-t border-[#f1f3f4] space-y-3">
               <label className="flex items-center gap-3 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={autoVerifyGovNIC}
                   onChange={(e) => setAutoVerifyGovNIC(e.target.checked)}
-                  className="rounded border-[#cac4d0] text-[#6750a4] focus:ring-[#6750a4]"
+                  className="rounded border-[#dadce0] text-[#1a73e8] focus:ring-[#1a73e8]"
                 />
                 <div className="text-xs">
-                  <span className="font-semibold text-[#1d1b20] block">Automated NIC Check</span>
-                  <span className="text-[#49454f]">
+                  <span className="font-medium text-[#202124] block">Automated NIC Check</span>
+                  <span className="text-[#5f6368]">
                     Validate Sri Lankan 10-digit (Old) and 12-digit (New) NIC formats before generating parent accounts.
                   </span>
                 </div>
@@ -228,11 +228,11 @@ export default function PlatformSettingsPage() {
                   type="checkbox"
                   checked={maintenanceMode}
                   onChange={(e) => setMaintenanceMode(e.target.checked)}
-                  className="rounded border-[#cac4d0] text-[#b3261e] focus:ring-[#b3261e]"
+                  className="rounded border-[#dadce0] text-[#c5221f] focus:ring-[#c5221f]"
                 />
                 <div className="text-xs">
-                  <span className="font-semibold text-[#b3261e] block">Platform Maintenance Mode</span>
-                  <span className="text-[#49454f]">
+                  <span className="font-medium text-[#c5221f] block">Platform Maintenance Mode</span>
+                  <span className="text-[#5f6368]">
                     Temporarily restrict school administrator log ins during scheduled database synchronization.
                   </span>
                 </div>
@@ -243,7 +243,7 @@ export default function PlatformSettingsPage() {
           <div className="pt-2 flex justify-end">
             <button
               onClick={handleGatewaySave}
-              className="px-5 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
+              className="px-6 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
             >
               Save Configuration
             </button>
@@ -253,36 +253,36 @@ export default function PlatformSettingsPage() {
 
       {/* Tab 4: System Audit Log */}
       {activeTab === 'audit' && (
-        <div className="bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-[#cac4d0]/50">
-            <h2 className="text-base font-bold text-[#1d1b20]">Audit Trail</h2>
-            <span className="text-xs font-mono text-[#79747e]">Immutable MoE Log (Last 30 Days)</span>
+        <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-[#dadce0]">
+            <h2 className="text-base font-medium text-[#202124]">Audit Trail</h2>
+            <span className="text-xs font-mono text-[#5f6368]">Immutable MoE Log (Last 30 Days)</span>
           </div>
 
-          <div className="divide-y divide-[#cac4d0]/40 text-xs">
+          <div className="divide-y divide-[#f1f3f4] text-xs">
             <div className="py-2.5 flex items-center justify-between">
               <div>
-                <span className="font-semibold text-[#1d1b20]">Kasun Perera</span> updated school profile for Ananda College.
+                <span className="font-medium text-[#202124]">Kasun Perera</span> updated school profile for Ananda College.
               </div>
-              <span className="text-[#79747e] font-mono">2026-02-11 14:22:08</span>
+              <span className="text-[#5f6368] font-mono">2026-02-11 14:22:08</span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
               <div>
-                <span className="font-semibold text-[#1d1b20]">Dr. Priyantha Jayasuriya</span> approved registration for Maliyadeva College.
+                <span className="font-medium text-[#202124]">Dr. Priyantha Jayasuriya</span> approved registration for Maliyadeva College.
               </div>
-              <span className="text-[#79747e] font-mono">2026-02-10 11:05:40</span>
+              <span className="text-[#5f6368] font-mono">2026-02-10 11:05:40</span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
               <div>
-                <span className="font-semibold text-[#1d1b20]">Dilini Wickramasinghe</span> exported national attendance metrics.
+                <span className="font-medium text-[#202124]">Dilini Wickramasinghe</span> exported national attendance metrics.
               </div>
-              <span className="text-[#79747e] font-mono">2026-02-09 16:48:12</span>
+              <span className="text-[#5f6368] font-mono">2026-02-09 16:48:12</span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
               <div>
-                <span className="font-semibold text-[#1d1b20]">System Gateway</span> sent 4,210 morning attendance notification SMS.
+                <span className="font-medium text-[#202124]">Push Notification Service</span> dispatched 4,210 morning attendance push alerts to connected parent accounts.
               </div>
-              <span className="text-[#79747e] font-mono">2026-02-09 08:30:00</span>
+              <span className="text-[#5f6368] font-mono">2026-02-09 08:30:00</span>
             </div>
           </div>
         </div>

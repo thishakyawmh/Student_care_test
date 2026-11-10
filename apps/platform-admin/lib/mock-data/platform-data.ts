@@ -54,7 +54,7 @@ export const mockAlerts: PlatformAlert[] = [
     id: 'alt-03',
     severity: 'info',
     title: 'Scheduled Maintenance',
-    description: 'National SMS gateway integration maintenance scheduled for Sunday 02:00 AM - 04:00 AM IST.',
+    description: 'National push notification gateway maintenance scheduled for Sunday 02:00 AM - 04:00 AM IST.',
     timestamp: '3 days ago',
   },
 ];

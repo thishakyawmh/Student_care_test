@@ -16,8 +16,8 @@ export default function StudentsDirectoryPage() {
   // Add Student Form State
   const [newName, setNewName] = useState('');
   const [newAdmissionNo, setNewAdmissionNo] = useState('');
-  const [newGrade, setNewGrade] = useState('Grade 4');
-  const [newSection, setNewSection] = useState('4B');
+  const [newGrade, setNewGrade] = useState('Grade 04');
+  const [newSection, setNewSection] = useState('04B');
   const [newGuardianName, setNewGuardianName] = useState('');
   const [newGuardianPhone, setNewGuardianPhone] = useState('');
   const [formError, setFormError] = useState('');
@@ -86,13 +86,13 @@ export default function StudentsDirectoryPage() {
       render: (stu) => (
         <div className="flex flex-col">
           <Link
-            href={`/students/${stu.id}`}
-            className="font-semibold text-sm text-[#1d1b20] hover:text-[#6750a4] transition-colors"
+            href={`/students/${stu.admissionNo}`}
+            className="font-medium text-sm text-[#202124] hover:text-[#1a73e8] transition-colors"
           >
             {stu.name}
           </Link>
-          <div className="flex items-center gap-2 mt-0.5 text-xs text-[#79747e]">
-            <span className="font-mono bg-[#f7f2fa] px-1.5 py-0.2 rounded border border-[#cac4d0]/50">
+          <div className="flex items-center gap-2 mt-0.5 text-xs text-[#5f6368]">
+            <span className="font-mono bg-[#f1f3f4] px-2 py-0.5 rounded-full border border-[#dadce0]">
               {stu.admissionNo}
             </span>
             <span>•</span>
@@ -105,7 +105,7 @@ export default function StudentsDirectoryPage() {
       key: 'section',
       header: 'Grade & Stream',
       render: (stu) => (
-        <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#f3edf7] text-[#6750a4]">
+        <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#e8f0fe] text-[#1a73e8]">
           {stu.section}
         </span>
       ),
@@ -115,8 +115,8 @@ export default function StudentsDirectoryPage() {
       header: 'Guardian & Contact',
       render: (stu) => (
         <div className="flex flex-col text-xs">
-          <span className="font-medium text-[#1d1b20]">{stu.guardianName}</span>
-          <span className="text-[#79747e] font-mono">{stu.guardianPhone}</span>
+          <span className="font-medium text-[#202124]">{stu.guardianName}</span>
+          <span className="text-[#5f6368] font-mono">{stu.guardianPhone}</span>
         </div>
       ),
     },
@@ -126,8 +126,8 @@ export default function StudentsDirectoryPage() {
       align: 'right',
       render: (stu) => (
         <span
-          className={`font-semibold text-xs ${
-            stu.attendanceRate >= 90 ? 'text-[#146c43]' : 'text-[#b3261e]'
+          className={`font-medium text-xs ${
+            stu.attendanceRate >= 90 ? 'text-[#137333]' : 'text-[#c5221f]'
           }`}
         >
           {stu.attendanceRate}%
@@ -158,8 +158,8 @@ export default function StudentsDirectoryPage() {
       align: 'right',
       render: (stu) => (
         <Link
-          href={`/students/${stu.id}`}
-          className="px-2.5 py-1 text-xs font-semibold text-[#6750a4] bg-[#f3edf7] hover:bg-[#eaddff] rounded-lg transition-colors"
+          href={`/students/${stu.admissionNo}`}
+          className="px-3.5 py-1 text-xs font-medium text-[#1a73e8] bg-[#e8f0fe] hover:bg-[#d2e3fc] rounded-full transition-colors"
         >
           Profile →
         </Link>
@@ -170,16 +170,16 @@ export default function StudentsDirectoryPage() {
   return (
     <div className="space-y-6">
       {/* Title & Add Student Action */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#cac4d0]/60">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d1b20]">Students Roster</h1>
-          <p className="text-sm text-[#49454f]">
-            Complete institutional enrollment registry across Grades 1 through 13.
+          <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Student Directory</h1>
+          <p className="text-sm text-[#5f6368]">
+            Complete institutional enrollment registry across Grades 01 through 13.
           </p>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -189,14 +189,14 @@ export default function StudentsDirectoryPage() {
       </div>
 
       {toastMessage && (
-        <div className="p-3 bg-[#e8def8] text-[#21005d] text-xs font-semibold rounded-xl border border-[#6750a4]/30 flex items-center justify-between">
+        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#6750a4]">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8]">✕</button>
         </div>
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-xl border border-[#cac4d0] flex flex-col md:flex-row items-center justify-between gap-3">
+      <div className="bg-white p-4 rounded-2xl border border-[#dadce0] flex flex-col md:flex-row items-center justify-between gap-3 shadow-none">
         <div className="relative w-full md:w-96">
           <input
             type="text"
@@ -206,10 +206,10 @@ export default function StudentsDirectoryPage() {
               setCurrentPage(1);
             }}
             placeholder="Search student name, admission no, or guardian..."
-            className="w-full pl-9 pr-3 py-2 text-sm bg-[#f7f2fa] border border-[#cac4d0] rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+            className="w-full pl-9 pr-4 py-2 text-sm bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 transition-all"
           />
           <svg
-            className="w-4 h-4 text-[#49454f] absolute left-3 top-3"
+            className="w-4 h-4 text-[#5f6368] absolute left-3 top-3"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -219,8 +219,8 @@ export default function StudentsDirectoryPage() {
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto">
-          <span className="text-xs font-semibold text-[#49454f]">Grade:</span>
-          {['ALL', 'Grade 4', 'Grade 7', 'Grade 10', 'Grade 12'].map((g) => (
+          <span className="text-xs font-medium text-[#5f6368]">Grade:</span>
+          {['ALL', 'Grade 04', 'Grade 07', 'Grade 10', 'Grade 12'].map((g) => (
             <button
               key={g}
               onClick={() => {
@@ -229,8 +229,8 @@ export default function StudentsDirectoryPage() {
               }}
               className={`px-3 py-1 text-xs font-medium rounded-full transition-colors ${
                 selectedGrade === g
-                  ? 'bg-[#6750a4] text-white shadow-xs'
-                  : 'bg-[#f3edf7] text-[#49454f] hover:bg-[#eaddff]'
+                  ? 'bg-[#1a73e8] text-white shadow-none'
+                  : 'bg-[#f1f3f4] text-[#5f6368] hover:bg-[#e8f0fe] hover:text-[#1a73e8]'
               }`}
             >
               {g === 'ALL' ? 'All Grades' : g}
@@ -257,19 +257,19 @@ export default function StudentsDirectoryPage() {
       {/* Add Student Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border border-[#cac4d0] w-full max-w-lg p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-[#cac4d0]/60">
-              <h2 className="text-base font-bold text-[#1d1b20]">Enroll New Student</h2>
+          <div className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
+              <h2 className="text-base font-medium text-[#202124]">Enroll New Student</h2>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-[#79747e] hover:text-[#1d1b20]"
+                className="text-[#5f6368] hover:text-[#202124] p-1 rounded-full hover:bg-[#f1f3f4]"
               >
                 ✕
               </button>
             </div>
 
             {formError && (
-              <p className="text-xs text-[#b3261e] bg-[#f9dedc]/40 p-2.5 rounded-lg border border-[#f9dedc]">
+              <p className="text-xs text-[#c5221f] bg-[#fce8e6] p-2.5 rounded-xl border border-[#fce8e6]">
                 {formError}
               </p>
             )}
@@ -291,17 +291,21 @@ export default function StudentsDirectoryPage() {
                 />
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-[#49454f]">Class Stream</label>
+                  <label className="text-xs font-medium text-[#5f6368]">Class Stream</label>
                   <select
                     value={newSection}
                     onChange={(e) => {
-                      setNewSection(e.target.value);
-                      setNewGrade(e.target.value.startsWith('4') ? 'Grade 4' : 'Grade 7');
+                      const val = e.target.value;
+                      setNewSection(val);
+                      if (val.startsWith('04')) setNewGrade('Grade 04');
+                      else if (val.startsWith('07')) setNewGrade('Grade 07');
+                      else if (val.startsWith('10')) setNewGrade('Grade 10');
+                      else if (val.startsWith('12')) setNewGrade('Grade 12');
                     }}
-                    className="px-3 py-2 text-xs bg-[#f7f2fa] border border-[#cac4d0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+                    className="px-3 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
                   >
-                    <option value="4B">Grade 4B (Mrs. S. Perera)</option>
-                    <option value="7A">Grade 7A (Mr. B. Dissanayake)</option>
+                    <option value="04B">Grade 04B (Mrs. S. Perera)</option>
+                    <option value="07A">Grade 07A (Mr. B. Dissanayake)</option>
                     <option value="10C">Grade 10C (Mrs. K. Wickrama)</option>
                     <option value="12 Science A">Grade 12 Science A</option>
                   </select>
@@ -316,23 +320,23 @@ export default function StudentsDirectoryPage() {
               />
 
               <InputField
-                label="Guardian Contact Phone (for SMS notifications) *"
+                label="Guardian Contact Phone (for Parental Account App Link) *"
                 value={newGuardianPhone}
                 onChange={(e) => setNewGuardianPhone(e.target.value)}
                 placeholder="+94 77 123 4567"
               />
 
-              <div className="pt-4 border-t border-[#cac4d0]/60 flex items-center justify-end gap-2.5">
+              <div className="pt-4 border-t border-[#dadce0] flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 border border-[#cac4d0] text-[#1d1b20] text-xs font-semibold rounded-lg hover:bg-[#f3edf7]"
+                  className="px-5 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#6750a4] text-white text-xs font-semibold rounded-lg hover:bg-[#533f85]"
+                  className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
                 >
                   Enroll Student
                 </button>

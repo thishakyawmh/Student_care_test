@@ -13,22 +13,22 @@ export default function SchoolDashboardPage() {
   const [sentAlerts, setSentAlerts] = useState<Record<string, boolean>>({});
   const absentStudents = mockStudents.filter((s) => s.todayStatus === 'ABSENT');
 
-  const handleSendGuardianAlert = (studentId: string, guardianPhone: string) => {
+  const handleSendGuardianAlert = (studentId: string, guardianName: string) => {
     setSentAlerts((prev) => ({ ...prev, [studentId]: true }));
-    alert(`SMS Alert dispatched to ${guardianPhone}: "Student Care Alert: Your child was marked absent today without leave."`);
+    alert(`Push notification sent to connected parent account (${guardianName}): "Student Care Alert: Your child was marked absent today without leave."`);
   };
 
   return (
     <div className="space-y-8">
       {/* Page Header */}
-      <div className="pb-2 border-b border-[#cac4d0]/60">
+      <div className="pb-3 border-b border-[#dadce0]">
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-bold text-[#1d1b20]">Dashboard</h1>
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#eaddff] text-[#21005d]">
+          <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Dashboard</h1>
+          <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#e8f0fe] text-[#1a73e8]">
             COL-ANANDA-01
           </span>
         </div>
-        <p className="text-sm text-[#49454f]">
+        <p className="text-sm text-[#5f6368]">
           Ananda College, Colombo 10 • Today: {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
         </p>
       </div>
@@ -60,7 +60,7 @@ export default function SchoolDashboardPage() {
         <StatCard
           title="Total Classes"
           value="78"
-          subtitle="Grades 1-13 across 4 mediums"
+          subtitle="Grades 01-13 across 4 mediums"
           trend={{ value: '74 roll calls submitted', isPositive: true }}
           icon={
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -84,35 +84,35 @@ export default function SchoolDashboardPage() {
       {/* Main Grid: Class Streams Status & Absence Follow-up */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Grade Streams Attendance */}
-        <div className="lg:col-span-2 bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-base font-bold text-[#1d1b20]">Classroom Stream Attendance</h2>
-                <p className="text-xs text-[#49454f]">
+                <h2 className="text-base font-medium text-[#202124]">Classroom Stream Attendance</h2>
+                <p className="text-xs text-[#5f6368]">
                   Real-time morning roll call completion by class teachers.
                 </p>
               </div>
-              <Link href="/attendance" className="text-xs font-semibold text-[#6750a4] hover:underline">
+              <Link href="/attendance" className="text-xs font-medium text-[#1a73e8] hover:underline">
                 View all 78 classes →
               </Link>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               {mockClassStreams.map((cls) => (
-                <div key={cls.id} className="p-3.5 bg-[#f7f2fa]/60 rounded-xl border border-[#cac4d0]/60 space-y-2">
+                <div key={cls.id} className="p-3.5 bg-[#f8f9fa] rounded-xl border border-[#dadce0] space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <div>
-                      <span className="font-bold text-[#1d1b20] text-sm">{cls.section}</span>
-                      <span className="text-[#79747e] ml-2 font-medium">Teacher: {cls.classTeacher}</span>
+                      <span className="font-medium text-[#202124] text-sm">{cls.section}</span>
+                      <span className="text-[#5f6368] ml-2 font-normal">Teacher: {cls.classTeacher}</span>
                     </div>
-                    <span className="font-semibold text-[#21005d] bg-[#eaddff] px-2 py-0.5 rounded text-[11px]">
+                    <span className="font-medium text-[#1a73e8] bg-[#e8f0fe] px-2.5 py-0.5 rounded-full text-[11px]">
                       {cls.presentToday} / {cls.totalStudents} Present ({cls.attendanceRate}%)
                     </span>
                   </div>
-                  <div className="w-full bg-white h-2 rounded-full overflow-hidden border border-[#cac4d0]/40">
+                  <div className="w-full bg-[#f1f3f4] h-2 rounded-full overflow-hidden">
                     <div
-                      className="bg-[#6750a4] h-full rounded-full transition-all"
+                      className="bg-[#1a73e8] h-full rounded-full transition-all"
                       style={{ width: `${cls.attendanceRate}%` }}
                     />
                   </div>
@@ -121,54 +121,54 @@ export default function SchoolDashboardPage() {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#cac4d0]/50 flex items-center justify-between text-xs text-[#49454f]">
+          <div className="mt-6 pt-4 border-t border-[#dadce0] flex items-center justify-between text-xs text-[#5f6368]">
             <span>Morning Roll Call Window closes at 08:45 AM daily.</span>
-            <Link href="/attendance/teacher" className="text-[#6750a4] font-semibold hover:underline">
+            <Link href="/attendance/teacher" className="text-[#1a73e8] font-medium hover:underline">
               Teacher Roll Call Mode →
             </Link>
           </div>
         </div>
 
         {/* Right Column: Absences & Follow-up Action */}
-        <div className="bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs flex flex-col justify-between">
+        <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-bold text-[#1d1b20]">Absence Action List</h2>
-              <span className="text-xs font-bold text-[#b3261e] bg-[#f9dedc] px-2 py-0.5 rounded">
+              <h2 className="text-base font-medium text-[#202124]">Absence Action List</h2>
+              <span className="text-xs font-medium text-[#c5221f] bg-[#fce8e6] px-2.5 py-0.5 rounded-full">
                 Requires Notification
               </span>
             </div>
 
-            <div className="divide-y divide-[#cac4d0]/40">
+            <div className="divide-y divide-[#f1f3f4]">
               {absentStudents.map((stu) => {
                 const isSent = sentAlerts[stu.id];
                 return (
                   <div key={stu.id} className="py-3 first:pt-0 last:pb-0 space-y-2">
                     <div className="flex items-start justify-between text-xs">
                       <div>
-                        <span className="font-semibold text-[#1d1b20]">{stu.name}</span>
-                        <p className="text-[11px] text-[#79747e]">
+                        <span className="font-medium text-[#202124]">{stu.name}</span>
+                        <p className="text-[11px] text-[#5f6368]">
                           {stu.section} • Roll #{stu.rollNo}
                         </p>
                       </div>
                       <StatusChip status="Absent" />
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] bg-[#f7f2fa] p-2 rounded-lg">
+                    <div className="flex items-center justify-between text-[11px] bg-[#f8f9fa] p-2.5 rounded-xl border border-[#dadce0]">
                       <div className="truncate">
-                        <span className="text-[#49454f]">{stu.guardianName}</span>
-                        <span className="text-[#79747e] ml-1 font-mono">({stu.guardianPhone})</span>
+                        <span className="text-[#202124] font-medium">{stu.guardianName}</span>
+                        <span className="text-[#137333] ml-1.5 text-[10px] font-medium bg-[#e6f4ea] px-2 py-0.5 rounded-full">App Connected</span>
                       </div>
                       <button
-                        onClick={() => handleSendGuardianAlert(stu.id, stu.guardianPhone)}
+                        onClick={() => handleSendGuardianAlert(stu.id, stu.guardianName)}
                         disabled={isSent}
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
+                        className={`px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${
                           isSent
-                            ? 'bg-[#146c43] text-white cursor-default'
-                            : 'bg-[#6750a4] text-white hover:bg-[#533f85]'
+                            ? 'bg-[#137333] text-white cursor-default'
+                            : 'bg-[#1a73e8] text-white hover:bg-[#1557b0]'
                         }`}
                       >
-                        {isSent ? 'SMS Sent ✓' : 'Send SMS'}
+                        {isSent ? 'Push Sent ✓' : 'Send Push Alert'}
                       </button>
                     </div>
                   </div>
@@ -177,10 +177,10 @@ export default function SchoolDashboardPage() {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#cac4d0]/50">
+          <div className="mt-6 pt-4 border-t border-[#dadce0]">
             <Link
               href="/students"
-              className="w-full py-2 bg-[#f3edf7] text-[#6750a4] hover:bg-[#eaddff] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full py-2.5 bg-[#e8f0fe] text-[#1a73e8] hover:bg-[#d2e3fc] rounded-full text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
             >
               <span>View Full Student Directory</span>
               <span>→</span>

@@ -35,39 +35,39 @@ export default function SchoolDetailsPage() {
       <div className="flex items-center justify-between">
         <Link
           href="/schools"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6750a4] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1a73e8] hover:underline"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
           <span>Back to Schools Directory</span>
         </Link>
-        <span className="text-xs font-mono text-[#79747e] bg-[#f7f2fa] px-2.5 py-1 rounded border border-[#cac4d0]/60">
+        <span className="text-xs font-mono text-[#5f6368] bg-[#f1f3f4] px-3 py-1 rounded-full border border-[#dadce0]">
           ID: {school.id}
         </span>
       </div>
 
       {/* Success Toast */}
       {toastMessage && (
-        <div className="p-3 bg-[#e8def8] text-[#21005d] text-xs font-semibold rounded-xl border border-[#6750a4]/30 flex items-center justify-between">
+        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#6750a4]">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8]">✕</button>
         </div>
       )}
 
       {/* Header Banner */}
-      <div className="bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-start gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-[#6750a4]/10 text-[#6750a4] flex items-center justify-center font-bold text-2xl border border-[#6750a4]/20 flex-shrink-0">
+          <div className="w-16 h-16 rounded-2xl bg-[#e8f0fe] text-[#1a73e8] flex items-center justify-center font-medium text-2xl border border-[#d2e3fc] flex-shrink-0">
             {school.name.substring(0, 2).toUpperCase()}
           </div>
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl font-bold text-[#1d1b20]">{school.name}</h1>
+              <h1 className="text-2xl font-normal text-[#202124]">{school.name}</h1>
               <StatusChip status={currentStatus} />
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#49454f]">
-              <span className="font-mono bg-[#f7f2fa] px-2 py-0.5 rounded border border-[#cac4d0]/50">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#5f6368]">
+              <span className="font-mono bg-[#f1f3f4] px-2.5 py-0.5 rounded-full border border-[#dadce0]">
                 {school.code}
               </span>
               <span>•</span>
@@ -83,14 +83,14 @@ export default function SchoolDetailsPage() {
           {currentStatus === 'Active' ? (
             <button
               onClick={() => handleStatusChangeRequest('Suspended')}
-              className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#f9dedc] text-[#b3261e] hover:bg-[#b3261e] hover:text-white transition-colors"
+              className="px-4 py-2 text-xs font-medium rounded-full bg-[#fce8e6] text-[#c5221f] hover:bg-[#c5221f] hover:text-white transition-colors"
             >
               Suspend School
             </button>
           ) : (
             <button
               onClick={() => handleStatusChangeRequest('Active')}
-              className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#6750a4] text-white hover:bg-[#533f85] transition-colors shadow-xs"
+              className="px-5 py-2 text-xs font-medium rounded-full bg-[#1a73e8] text-white hover:bg-[#1557b0] transition-colors shadow-none"
             >
               Approve & Activate
             </button>
@@ -98,7 +98,7 @@ export default function SchoolDetailsPage() {
 
           <button
             onClick={() => alert(`Direct school admin credentials generated for ${school.name}.`)}
-            className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-white border border-[#cac4d0] text-[#1d1b20] hover:bg-[#f3edf7] transition-colors"
+            className="px-4 py-2 text-xs font-medium rounded-full bg-white border border-[#dadce0] text-[#202124] hover:bg-[#f1f3f4] transition-colors"
           >
             Manage Administrators
           </button>
@@ -153,65 +153,65 @@ export default function SchoolDetailsPage() {
       {/* Details Sections Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Contact & Administrative Info */}
-        <div className="bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs space-y-4">
-          <h2 className="text-base font-bold text-[#1d1b20] border-b border-[#cac4d0]/50 pb-2">
+        <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
+          <h2 className="text-base font-medium text-[#202124] border-b border-[#dadce0] pb-2">
             Institutional Information
           </h2>
           <div className="grid grid-cols-2 gap-y-3 text-xs">
             <div>
-              <span className="text-[#79747e] block">Principal / Head</span>
-              <span className="font-semibold text-[#1d1b20]">{school.principalName}</span>
+              <span className="text-[#5f6368] block">Principal / Head</span>
+              <span className="font-medium text-[#202124]">{school.principalName}</span>
             </div>
             <div>
-              <span className="text-[#79747e] block">Official Email</span>
-              <span className="font-semibold text-[#1d1b20]">{school.contactEmail}</span>
+              <span className="text-[#5f6368] block">Official Email</span>
+              <span className="font-medium text-[#202124]">{school.contactEmail}</span>
             </div>
             <div>
-              <span className="text-[#79747e] block">Contact Phone</span>
-              <span className="font-semibold text-[#1d1b20]">{school.contactPhone}</span>
+              <span className="text-[#5f6368] block">Contact Phone</span>
+              <span className="font-medium text-[#202124]">{school.contactPhone}</span>
             </div>
             <div>
-              <span className="text-[#79747e] block">Institution Type</span>
-              <span className="font-semibold text-[#1d1b20]">{school.type}</span>
+              <span className="text-[#5f6368] block">Institution Type</span>
+              <span className="font-medium text-[#202124]">{school.type}</span>
             </div>
             <div className="col-span-2">
-              <span className="text-[#79747e] block">Campus Address</span>
-              <span className="font-semibold text-[#1d1b20]">{school.address}</span>
+              <span className="text-[#5f6368] block">Campus Address</span>
+              <span className="font-medium text-[#202124]">{school.address}</span>
             </div>
           </div>
         </div>
 
         {/* Ministry of Education Zonal Hierarchy */}
-        <div className="bg-white rounded-xl border border-[#cac4d0] p-6 shadow-xs space-y-4">
-          <h2 className="text-base font-bold text-[#1d1b20] border-b border-[#cac4d0]/50 pb-2">
+        <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
+          <h2 className="text-base font-medium text-[#202124] border-b border-[#dadce0] pb-2">
             Education Jurisdiction & Zone
           </h2>
           <div className="grid grid-cols-2 gap-y-3 text-xs">
             <div>
-              <span className="text-[#79747e] block">Province</span>
-              <span className="font-semibold text-[#1d1b20]">{school.province} Province</span>
+              <span className="text-[#5f6368] block">Province</span>
+              <span className="font-medium text-[#202124]">{school.province} Province</span>
             </div>
             <div>
-              <span className="text-[#79747e] block">District</span>
-              <span className="font-semibold text-[#1d1b20]">{school.district} District</span>
+              <span className="text-[#5f6368] block">District</span>
+              <span className="font-medium text-[#202124]">{school.district} District</span>
             </div>
             <div>
-              <span className="text-[#79747e] block">Education Zone</span>
-              <span className="font-semibold text-[#1d1b20]">{school.zone}</span>
+              <span className="text-[#5f6368] block">Education Zone</span>
+              <span className="font-medium text-[#202124]">{school.zone}</span>
             </div>
             <div>
-              <span className="text-[#79747e] block">Divisional Secretariat</span>
-              <span className="font-semibold text-[#1d1b20]">{school.division}</span>
+              <span className="text-[#5f6368] block">Divisional Secretariat</span>
+              <span className="font-medium text-[#202124]">{school.division}</span>
             </div>
             <div>
-              <span className="text-[#79747e] block">Registered On</span>
-              <span className="font-semibold text-[#1d1b20]">
+              <span className="text-[#5f6368] block">Registered On</span>
+              <span className="font-medium text-[#202124]">
                 {new Date(school.createdAt).toLocaleDateString('en-GB')}
               </span>
             </div>
             <div>
-              <span className="text-[#79747e] block">Last Status Audit</span>
-              <span className="font-semibold text-[#1d1b20]">
+              <span className="text-[#5f6368] block">Last Status Audit</span>
+              <span className="font-medium text-[#202124]">
                 {new Date(school.updatedAt).toLocaleDateString('en-GB')}
               </span>
             </div>

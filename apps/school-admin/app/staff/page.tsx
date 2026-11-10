@@ -55,8 +55,8 @@ export default function StaffDirectoryPage() {
       header: 'Staff Member & Designation',
       render: (t) => (
         <div className="flex flex-col">
-          <span className="font-semibold text-sm text-[#1d1b20]">{t.name}</span>
-          <span className="text-xs text-[#6750a4] font-medium">{t.designation}</span>
+          <span className="font-medium text-sm text-[#202124]">{t.name}</span>
+          <span className="text-xs text-[#1a73e8] font-medium">{t.designation}</span>
         </div>
       ),
     },
@@ -68,7 +68,7 @@ export default function StaffDirectoryPage() {
           {t.subjects.map((sub) => (
             <span
               key={sub}
-              className="text-[11px] bg-[#f7f2fa] text-[#49454f] px-2 py-0.5 rounded border border-[#cac4d0]/60"
+              className="text-[11px] bg-[#f1f3f4] text-[#5f6368] px-2.5 py-0.5 rounded-full border border-[#dadce0]"
             >
               {sub}
             </span>
@@ -81,8 +81,8 @@ export default function StaffDirectoryPage() {
       header: 'Contact Details',
       render: (t) => (
         <div className="flex flex-col text-xs">
-          <span className="text-[#1d1b20]">{t.email}</span>
-          <span className="text-[#79747e] font-mono">{t.phone}</span>
+          <span className="text-[#202124] font-medium">{t.email}</span>
+          <span className="text-[#5f6368] font-mono">{t.phone}</span>
         </div>
       ),
     },
@@ -99,17 +99,17 @@ export default function StaffDirectoryPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#cac4d0]/60">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d1b20]">Teaching & Academic Staff</h1>
-          <p className="text-sm text-[#49454f]">
+          <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Teaching & Academic Staff</h1>
+          <p className="text-sm text-[#5f6368]">
             Ananda College academic staff roster, department heads, and subject allocations.
           </p>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -119,24 +119,24 @@ export default function StaffDirectoryPage() {
       </div>
 
       {toastMessage && (
-        <div className="p-3 bg-[#e8def8] text-[#21005d] text-xs font-semibold rounded-xl border border-[#6750a4]/30 flex items-center justify-between">
+        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#6750a4]">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8]">✕</button>
         </div>
       )}
 
       {/* Search Bar */}
-      <div className="bg-white p-4 rounded-xl border border-[#cac4d0]">
+      <div className="bg-white p-4 rounded-2xl border border-[#dadce0] shadow-none">
         <div className="relative max-w-md">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search teacher by name, subject, or designation..."
-            className="w-full pl-9 pr-3 py-2 text-sm bg-[#f7f2fa] border border-[#cac4d0] rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+            className="w-full pl-9 pr-4 py-2 text-sm bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 transition-all"
           />
           <svg
-            className="w-4 h-4 text-[#49454f] absolute left-3 top-3"
+            className="w-4 h-4 text-[#5f6368] absolute left-3 top-3"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -157,12 +157,12 @@ export default function StaffDirectoryPage() {
       {/* Add Staff Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border border-[#cac4d0] w-full max-w-md p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-[#cac4d0]/60">
-              <h2 className="text-base font-bold text-[#1d1b20]">Add Academic Staff Member</h2>
+          <div className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-md p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
+              <h2 className="text-base font-medium text-[#202124]">Add Academic Staff Member</h2>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-[#79747e] hover:text-[#1d1b20]"
+                className="text-[#5f6368] hover:text-[#202124] p-1 rounded-full hover:bg-[#f1f3f4]"
               >
                 ✕
               </button>
@@ -200,11 +200,11 @@ export default function StaffDirectoryPage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-[#49454f]">Primary Subject</label>
+                <label className="text-xs font-medium text-[#5f6368]">Primary Subject</label>
                 <select
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="px-3 py-2 text-xs bg-[#f7f2fa] border border-[#cac4d0] rounded-lg"
+                  className="px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
                 >
                   <option value="Mathematics">Mathematics</option>
                   <option value="Science">Science</option>
@@ -215,17 +215,17 @@ export default function StaffDirectoryPage() {
                 </select>
               </div>
 
-              <div className="pt-4 border-t border-[#cac4d0]/60 flex items-center justify-end gap-2.5">
+              <div className="pt-4 border-t border-[#dadce0] flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 border border-[#cac4d0] text-[#1d1b20] text-xs font-semibold rounded-lg hover:bg-[#f3edf7]"
+                  className="px-5 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#6750a4] text-white text-xs font-semibold rounded-lg hover:bg-[#533f85]"
+                  className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
                 >
                   Save Staff Member
                 </button>

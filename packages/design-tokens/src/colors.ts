@@ -1,53 +1,56 @@
 /**
- * Canonical Figma Color Tokens for Student Care Platform
- * Extracted from Figma variables on file eYEOj3H4rTKlNCXAuNMi6H
+ * Canonical Google Material Design 3 / Google Cloud / Google Store Tokens
+ * Adapted for Student Care Platform
  */
 export const colors = {
-  // Brand tokens
+  // Brand tokens (Google signature primary blue & accents)
   brand: {
-    royalBlue: '#6750a4',
-    futurewaveEnd: '#d0bcff',
-    midnightSurge: '#141218',
-    azureBlue: '#7d5260',
+    royalBlue: '#1a73e8', // Google Blue (primary)
+    futurewaveEnd: '#8ab4f8', // Google Light Blue
+    midnightSurge: '#202124', // Google Dark Grey
+    azureBlue: '#4285f4', // Google Blue secondary
+    googleRed: '#ea4335',
+    googleYellow: '#fbbc04',
+    googleGreen: '#34a853',
   },
   // Surfaces & backgrounds
   surface: {
-    canvas: '#fffbfe',
-    default: '#fffbfe',
-    sidebar: '#f7f2fa',
-    raised: '#f7f2fa',
-    subtle: '#f3edf7',
-    lavender: '#eaddff',
+    canvas: '#f8f9fa', // Google canvas neutral
+    default: '#ffffff',
+    sidebar: '#ffffff', // Clean Google white sidebar
+    raised: '#ffffff',
+    subtle: '#f1f3f4', // Google Grey 100
+    lavender: '#e8f0fe', // Google Blue 50 / pill container
   },
   // Borders & outlines
   border: {
-    subtle: '#cac4d0',
-    strong: '#79747e',
+    subtle: '#dadce0', // Google Grey 300
+    strong: '#bdc1c6', // Google Grey 400
+    divider: '#f1f3f4',
   },
   // Typography
   text: {
-    primary: '#1d1b20',
-    secondary: '#49454f',
+    primary: '#202124', // Google Grey 900
+    secondary: '#5f6368', // Google Grey 700
     onEmphasis: '#ffffff',
-    link: '#6750a4',
+    link: '#1a73e8', // Google Blue 600
   },
-  // Status tokens
+  // Status tokens (Google 4-color semantic states)
   status: {
-    successSurface: '#e8f5e9',
-    successText: '#146c43',
-    warningSurface: '#fff4d6',
-    warningText: '#8a5300',
-    errorSurface: '#f9dedc',
-    errorText: '#b3261e',
-    infoSurface: '#eaddff',
-    infoText: '#6750a4',
+    successSurface: '#e6f4ea',
+    successText: '#137333',
+    warningSurface: '#fef7e0',
+    warningText: '#b06000',
+    errorSurface: '#fce8e6',
+    errorText: '#c5221f',
+    infoSurface: '#e8f0fe',
+    infoText: '#1a73e8',
   },
   // Log & terminal
   log: {
-    background: '#2b2930',
-    foreground: '#eaddff',
+    background: '#202124',
+    foreground: '#e8f0fe',
   },
 } as const;
 
 export type ColorTokens = typeof colors;
-

@@ -56,13 +56,13 @@ function SchoolsDirectoryContent() {
         <div className="flex flex-col">
           <Link
             href={`/schools/${school.id}`}
-            className="font-semibold text-[#1d1b20] hover:text-[#6750a4] transition-colors"
+            className="font-medium text-[#202124] hover:text-[#1a73e8] transition-colors"
           >
             {school.name}
           </Link>
           <div className="flex items-center gap-2 mt-0.5">
-            <span className="text-[11px] font-mono text-[#79747e]">{school.code}</span>
-            <span className="text-[10px] text-[#49454f] bg-[#f7f2fa] px-1.5 py-0.2 rounded border border-[#cac4d0]/50">
+            <span className="text-[11px] font-mono text-[#5f6368]">{school.code}</span>
+            <span className="text-[10px] text-[#5f6368] bg-[#f1f3f4] px-2 py-0.5 rounded-full border border-[#dadce0]">
               {school.category}
             </span>
           </div>
@@ -74,8 +74,8 @@ function SchoolsDirectoryContent() {
       header: 'Province & District',
       render: (school) => (
         <div className="flex flex-col text-xs">
-          <span className="font-medium text-[#1d1b20]">{school.province} Province</span>
-          <span className="text-[#49454f]">{school.district} District</span>
+          <span className="font-medium text-[#202124]">{school.province} Province</span>
+          <span className="text-[#5f6368]">{school.district} District</span>
         </div>
       ),
     },
@@ -84,8 +84,8 @@ function SchoolsDirectoryContent() {
       header: 'Principal / Head',
       render: (school) => (
         <div className="flex flex-col text-xs">
-          <span className="text-[#1d1b20] font-medium">{school.principalName}</span>
-          <span className="text-[#79747e] text-[11px]">{school.contactPhone}</span>
+          <span className="text-[#202124] font-medium">{school.principalName}</span>
+          <span className="text-[#5f6368] text-[11px]">{school.contactPhone}</span>
         </div>
       ),
     },
@@ -94,7 +94,7 @@ function SchoolsDirectoryContent() {
       header: 'Students',
       align: 'right',
       render: (school) => (
-        <span className="font-semibold text-xs text-[#1d1b20]">
+        <span className="font-medium text-xs text-[#202124]">
           {school.totalStudents.toLocaleString()}
         </span>
       ),
@@ -113,7 +113,7 @@ function SchoolsDirectoryContent() {
         <div className="flex items-center justify-end gap-2">
           <Link
             href={`/schools/${school.id}`}
-            className="px-2.5 py-1 text-xs font-semibold text-[#6750a4] bg-[#f3edf7] hover:bg-[#eaddff] rounded-lg transition-colors"
+            className="px-3 py-1 text-xs font-medium text-[#1a73e8] bg-[#e8f0fe] hover:bg-[#d2e3fc] rounded-full transition-colors"
           >
             View Details
           </Link>
@@ -139,16 +139,16 @@ function SchoolsDirectoryContent() {
   return (
     <div className="space-y-6">
       {/* Title & Register Action */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#cac4d0]/60">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d1b20]">Schools Directory</h1>
-          <p className="text-sm text-[#49454f]">
+          <h1 className="text-2xl font-normal text-[#202124]">Schools Directory</h1>
+          <p className="text-sm text-[#5f6368]">
             Manage national and provincial registered schools, review accreditation, and view profiles.
           </p>
         </div>
         <Link
           href="/schools/register"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#6750a4] text-white text-sm font-semibold rounded-lg hover:bg-[#533f85] transition-colors shadow-xs"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -158,7 +158,7 @@ function SchoolsDirectoryContent() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-xl border border-[#cac4d0] space-y-4">
+      <div className="bg-white p-5 rounded-2xl border border-[#dadce0] space-y-4 shadow-none">
         <div className="flex flex-col md:flex-row items-center justify-between gap-3">
           {/* Search box */}
           <div className="relative w-full md:w-96">
@@ -170,10 +170,10 @@ function SchoolsDirectoryContent() {
                 setCurrentPage(1);
               }}
               placeholder="Search school name, code, district, or principal..."
-              className="w-full pl-9 pr-3 py-2 text-sm bg-[#f7f2fa] border border-[#cac4d0] rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+              className="w-full pl-9 pr-4 py-2 text-sm bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 transition-all"
             />
             <svg
-              className="w-4 h-4 text-[#49454f] absolute left-3 top-3"
+              className="w-4 h-4 text-[#5f6368] absolute left-3 top-3"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -184,14 +184,14 @@ function SchoolsDirectoryContent() {
 
           {/* Province Dropdown */}
           <div className="flex items-center gap-2 w-full md:w-auto">
-            <label className="text-xs font-semibold text-[#49454f] whitespace-nowrap">Province:</label>
+            <label className="text-xs font-medium text-[#5f6368] whitespace-nowrap">Province:</label>
             <select
               value={selectedProvince}
               onChange={(e) => {
                 setSelectedProvince(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3 py-1.5 text-xs bg-[#f7f2fa] border border-[#cac4d0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6750a4] font-medium"
+              className="px-3.5 py-1.5 text-xs bg-[#f8f9fa] border border-[#dadce0] rounded-full text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 font-medium"
             >
               {provinceOptions.map((prov) => (
                 <option key={prov} value={prov}>
@@ -203,8 +203,8 @@ function SchoolsDirectoryContent() {
         </div>
 
         {/* Status / Category Filter Chips */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#cac4d0]/40">
-          <span className="text-xs font-semibold text-[#49454f] mr-1">Filter by:</span>
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#f1f3f4]">
+          <span className="text-xs font-medium text-[#5f6368] mr-1">Filter by:</span>
           {statusOptions.map((st) => (
             <button
               key={st}
@@ -212,16 +212,16 @@ function SchoolsDirectoryContent() {
                 setSelectedStatus(st);
                 setCurrentPage(1);
               }}
-              className={`px-3 py-1 text-xs font-medium rounded-full transition-colors ${
+              className={`px-3.5 py-1 text-xs font-medium rounded-full transition-colors ${
                 selectedStatus === st
-                  ? 'bg-[#6750a4] text-white shadow-xs'
-                  : 'bg-[#f3edf7] text-[#49454f] hover:bg-[#eaddff] hover:text-[#21005d]'
+                  ? 'bg-[#1a73e8] text-white shadow-none'
+                  : 'bg-[#f1f3f4] text-[#5f6368] hover:bg-[#e8f0fe] hover:text-[#1a73e8]'
               }`}
             >
               {st}
             </button>
           ))}
-          <span className="ml-auto text-xs text-[#79747e]">
+          <span className="ml-auto text-xs text-[#5f6368]">
             Showing {filteredSchools.length} of {mockSchools.length} schools
           </span>
         </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from './Button';
+import { Button, ButtonVariant } from './Button';
 
 export interface ConfirmationModalProps {
   isOpen: boolean;
@@ -32,36 +32,37 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
 
   const content = description || body || '';
   const handleClose = onClose || onCancel || (() => {});
-  const resolvedVariant = variant || (isDanger ? 'danger' : 'primary');
+  const resolvedVariant: ButtonVariant =
+    variant === 'danger' || isDanger
+      ? 'danger'
+      : 'primary';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-xs animate-in fade-in">
       <div
-        className="w-full max-w-[460px] bg-white border border-[#cac4d0] rounded-2xl shadow-xl p-6 flex flex-col gap-4 animate-in zoom-in-95"
+        className="w-full max-w-[460px] bg-white border border-[#dadce0] rounded-3xl shadow-google-modal p-6 flex flex-col gap-4 animate-in zoom-in-95 font-sans"
         role="dialog"
         aria-modal="true"
       >
-        <div className="flex items-center justify-between pb-2 border-b border-[#cac4d0]/60">
-          <h3 className="text-base font-bold text-[#1d1b20]">{title}</h3>
+        <div className="flex items-center justify-between pb-3 border-b border-[#f1f3f4]">
+          <h3 className="text-lg font-medium text-[#202124]">{title}</h3>
           <button
             onClick={handleClose}
-            className="text-[#79747e] hover:text-[#1d1b20] p-1 rounded-lg"
+            className="text-[#5f6368] hover:text-[#202124] hover:bg-[#f1f3f4] p-1.5 rounded-full transition-colors"
           >
-            ✕
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
           </button>
         </div>
 
-        <p className="text-xs text-[#49454f] leading-relaxed">{content}</p>
+        {content && <p className="text-sm text-[#5f6368] leading-relaxed">{content}</p>}
 
-        <div className="flex items-center justify-end gap-3 mt-4 pt-3 border-t border-[#cac4d0]/60">
-          <Button variant="secondary" size="sm" onClick={handleClose}>
+        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#f1f3f4]">
+          <Button variant="outline" size="sm" onClick={handleClose}>
             {cancelLabel}
           </Button>
-          <Button
-            variant={resolvedVariant === 'danger' ? 'danger' : 'primary'}
-            size="sm"
-            onClick={onConfirm}
-          >
+          <Button variant={resolvedVariant} size="sm" onClick={onConfirm}>
             {confirmLabel}
           </Button>
         </div>

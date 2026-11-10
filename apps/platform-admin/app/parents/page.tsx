@@ -46,8 +46,8 @@ export default function ParentAccountsPage() {
       header: 'Parent / Guardian',
       render: (p) => (
         <div className="flex flex-col">
-          <span className="font-semibold text-sm text-[#1d1b20]">{p.name}</span>
-          <div className="flex items-center gap-2 text-xs text-[#79747e]">
+          <span className="font-medium text-sm text-[#202124]">{p.name}</span>
+          <div className="flex items-center gap-2 text-xs text-[#5f6368]">
             <span>NIC: {p.nic}</span>
             <span>•</span>
             <span>{p.phone}</span>
@@ -64,14 +64,14 @@ export default function ParentAccountsPage() {
             {p.studentNames.map((s, idx) => (
               <span
                 key={idx}
-                className="inline-block text-xs font-medium text-[#21005d] bg-[#f3edf7] px-2 py-0.5 rounded border border-[#cac4d0]/40"
+                className="inline-block text-xs font-medium text-[#1a73e8] bg-[#e8f0fe] px-2.5 py-0.5 rounded-full border border-[#d2e3fc]"
               >
                 {s} ({p.schools[idx] || p.schools[0]})
               </span>
             ))}
           </div>
         ) : (
-          <span className="text-xs text-[#79747e] italic">No students linked yet</span>
+          <span className="text-xs text-[#5f6368] italic">No students linked yet</span>
         ),
     },
     {
@@ -88,7 +88,7 @@ export default function ParentAccountsPage() {
       key: 'lastLogin',
       header: 'Last Mobile Login',
       align: 'right',
-      render: (p) => <span className="text-xs text-[#79747e]">{p.lastLogin}</span>,
+      render: (p) => <span className="text-xs text-[#5f6368]">{p.lastLogin}</span>,
     },
     {
       key: 'actions',
@@ -99,14 +99,14 @@ export default function ParentAccountsPage() {
           {p.status !== 'VERIFIED' ? (
             <button
               onClick={() => handleVerify(p)}
-              className="px-2.5 py-1 text-xs font-semibold text-[#6750a4] bg-[#eaddff] hover:bg-[#6750a4] hover:text-white rounded-lg transition-colors"
+              className="px-3.5 py-1 text-xs font-medium text-white bg-[#1a73e8] hover:bg-[#1557b0] rounded-full transition-colors"
             >
               Verify OTP
             </button>
           ) : (
             <button
               onClick={() => alert(`Details for guardian ${p.name} loaded.`)}
-              className="px-2.5 py-1 text-xs font-medium text-[#49454f] bg-[#f7f2fa] hover:bg-[#f3edf7] rounded-lg transition-colors"
+              className="px-3.5 py-1 text-xs font-medium text-[#5f6368] bg-[#f1f3f4] hover:bg-[#e8f0fe] hover:text-[#1a73e8] rounded-full transition-colors"
             >
               Details
             </button>
@@ -119,16 +119,16 @@ export default function ParentAccountsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#cac4d0]/60">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d1b20]">Parent Accounts & Student Linkage</h1>
-          <p className="text-sm text-[#49454f]">
+          <h1 className="text-2xl font-normal text-[#202124]">Parent Accounts & Student Linkage</h1>
+          <p className="text-sm text-[#5f6368]">
             Monitor mobile parent app account adoption, National Identity Card (NIC) verification, and OTP states.
           </p>
         </div>
         <button
           onClick={() => alert('Exporting parent linkage report as CSV...')}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#cac4d0] text-[#1d1b20] text-sm font-semibold rounded-lg hover:bg-[#f3edf7] transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-[#dadce0] text-[#202124] text-sm font-medium rounded-full hover:bg-[#f1f3f4] transition-colors shadow-none"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -138,24 +138,24 @@ export default function ParentAccountsPage() {
       </div>
 
       {toastMessage && (
-        <div className="p-3 bg-[#e8def8] text-[#21005d] text-xs font-semibold rounded-xl border border-[#6750a4]/30 flex items-center justify-between">
+        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#6750a4]">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8]">✕</button>
         </div>
       )}
 
       {/* Search and Status Filters */}
-      <div className="bg-white p-4 rounded-xl border border-[#cac4d0] flex flex-col md:flex-row items-center justify-between gap-3">
+      <div className="bg-white p-4 rounded-2xl border border-[#dadce0] flex flex-col md:flex-row items-center justify-between gap-3 shadow-none">
         <div className="relative w-full md:w-80">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search parent name, phone, NIC or student..."
-            className="w-full pl-9 pr-3 py-2 text-sm bg-[#f7f2fa] border border-[#cac4d0] rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6750a4]"
+            className="w-full pl-9 pr-4 py-2 text-sm bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 transition-all"
           />
           <svg
-            className="w-4 h-4 text-[#49454f] absolute left-3 top-3"
+            className="w-4 h-4 text-[#5f6368] absolute left-3 top-3"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -165,15 +165,15 @@ export default function ParentAccountsPage() {
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto">
-          <span className="text-xs font-semibold text-[#49454f]">Status:</span>
+          <span className="text-xs font-medium text-[#5f6368]">Status:</span>
           {['ALL', 'VERIFIED', 'PENDING_OTP', 'UNLINKED'].map((st) => (
             <button
               key={st}
               onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1 text-xs font-medium rounded-full transition-colors ${
+              className={`px-3.5 py-1 text-xs font-medium rounded-full transition-colors ${
                 statusFilter === st
-                  ? 'bg-[#6750a4] text-white'
-                  : 'bg-[#f3edf7] text-[#49454f] hover:bg-[#eaddff]'
+                  ? 'bg-[#1a73e8] text-white shadow-none'
+                  : 'bg-[#f1f3f4] text-[#5f6368] hover:bg-[#e8f0fe] hover:text-[#1a73e8]'
               }`}
             >
               {st === 'ALL' ? 'All Accounts' : st.replace('_', ' ')}
@@ -194,7 +194,7 @@ export default function ParentAccountsPage() {
       <ConfirmationModal
         isOpen={showVerifyModal}
         title="Confirm Manual Parent Verification"
-        description={`Do you want to manually verify the account for ${selectedParent?.name} (${selectedParent?.phone})? This will bypass SMS OTP and link the student profile to the mobile app.`}
+        description={`Do you want to manually verify the account for ${selectedParent?.name} (${selectedParent?.phone})? This will immediately connect and activate the student profile for this parental mobile account.`}
         confirmLabel="Confirm Verification"
         cancelLabel="Cancel"
         onConfirm={confirmVerification}

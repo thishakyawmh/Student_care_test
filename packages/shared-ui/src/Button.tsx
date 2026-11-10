@@ -19,20 +19,20 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 select-none';
+  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-1 select-none font-sans';
 
   const sizeStyles = {
-    sm: 'text-xs px-3 py-1.5 rounded-lg h-8 gap-1.5',
-    md: 'text-sm px-4 py-2 rounded-lg h-10 gap-2',
-    lg: 'text-base px-5 py-2.5 rounded-lg h-12 gap-2.5',
+    sm: 'text-xs px-3.5 py-1.5 rounded-full h-8 gap-1.5',
+    md: 'text-sm px-5 py-2.5 rounded-full h-10 gap-2',
+    lg: 'text-base px-6 py-3 rounded-full h-12 gap-2.5',
   };
 
   const variantStyles = {
-    primary: 'bg-[#6750a4] text-white hover:bg-[#533f85] focus:ring-[#6750a4] disabled:bg-[#cac4d0] disabled:text-[#49454f]',
-    secondary: 'bg-white border border-[#cac4d0] text-[#1d1b20] hover:bg-[#f3edf7] focus:ring-[#6750a4] disabled:text-[#cac4d0]',
-    danger: 'bg-[#b3261e] text-white hover:bg-[#8c1d18] focus:ring-[#b3261e] disabled:bg-[#f9dedc]',
-    pill: 'bg-[#f3edf7] text-[#1d1b20] hover:bg-[#eaddff] hover:text-[#6750a4] rounded-full px-3 py-1 text-xs h-7 font-medium',
-    outline: 'bg-transparent border border-[#cac4d0] text-[#1d1b20] hover:bg-[#f7f2fa]',
+    primary: 'bg-[#1a73e8] text-white hover:bg-[#1557b0] hover:shadow-xs active:bg-[#174ea6] focus:ring-[#1a73e8] disabled:bg-[#dadce0] disabled:text-[#5f6368]',
+    secondary: 'bg-white border border-[#dadce0] text-[#1a73e8] hover:bg-[#f8f9fa] hover:border-[#1a73e8] active:bg-[#f1f3f4] focus:ring-[#1a73e8] disabled:text-[#dadce0]',
+    danger: 'bg-[#d93025] text-white hover:bg-[#b31412] active:bg-[#a50e0e] focus:ring-[#d93025] disabled:bg-[#fce8e6] disabled:text-[#c5221f]',
+    pill: 'bg-[#e8f0fe] text-[#1a73e8] hover:bg-[#d2e3fc] active:bg-[#aecbfa] rounded-full px-3.5 py-1 text-xs h-7 font-medium',
+    outline: 'bg-transparent border border-[#dadce0] text-[#202124] hover:bg-[#f8f9fa] hover:border-[#202124]',
   };
 
   return (
@@ -46,4 +46,3 @@ export const Button: React.FC<ButtonProps> = ({
     </button>
   );
 };
-

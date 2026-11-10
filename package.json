@@ -4,6 +4,7 @@
   "private": true,
   "description": "Student Care Test - Independent experimental monorepo for student health, attendance and caregiver communication.",
   "scripts": {
+    "dev": "pnpm dev:school",
     "dev:platform": "pnpm --filter @student-care/platform-admin dev",
     "dev:school": "pnpm --filter @student-care/school-admin dev",
     "dev:parent": "pnpm --filter @student-care/parent-mobile start",

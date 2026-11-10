@@ -97,26 +97,26 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
   const breadcrumbs = getBreadcrumbs();
 
   return (
-    <div className="h-screen w-full flex overflow-hidden bg-[#fffbfe] text-[#1d1b20]">
+    <div className="h-screen w-full flex overflow-hidden bg-[#f8f9fa] text-[#202124] font-sans antialiased">
       {/* Fixed Left Sidebar */}
       <aside
-        className={`h-screen sticky top-0 flex-shrink-0 bg-[#f7f2fa] border-r border-[#cac4d0] flex flex-col justify-between transition-all duration-200 z-30 select-none ${
+        className={`h-screen sticky top-0 flex-shrink-0 bg-white border-r border-[#dadce0] flex flex-col justify-between transition-all duration-200 z-30 select-none ${
           isCollapsed ? 'w-20' : 'w-64'
         }`}
       >
         <div className="flex flex-col flex-1 min-h-0 overflow-y-auto">
           {/* Brand header */}
-          <div className="h-[72px] px-4 border-b border-[#cac4d0]/60 flex items-center justify-between flex-shrink-0">
+          <div className="h-[72px] px-4 border-b border-[#dadce0] flex items-center justify-between flex-shrink-0">
             <Link href="/" className="flex items-center gap-3 overflow-hidden group">
-              <div className="w-10 h-10 rounded-xl bg-[#6750a4] flex items-center justify-center text-white font-bold text-base shadow-sm group-hover:bg-[#533f85] transition-colors flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#1a73e8] flex items-center justify-center text-white font-bold text-sm shadow-xs group-hover:bg-[#1557b0] transition-colors flex-shrink-0">
                 SC
               </div>
               {!isCollapsed && (
                 <div className="flex flex-col truncate">
-                  <span className="font-bold text-sm text-[#1d1b20] leading-tight truncate">
+                  <span className="font-medium text-sm text-[#202124] leading-tight truncate">
                     Student Care
                   </span>
-                  <span className="text-[10px] font-semibold text-[#6750a4] tracking-wider uppercase">
+                  <span className="text-[11px] font-medium text-[#1a73e8] tracking-wider uppercase">
                     Platform Admin
                   </span>
                 </div>
@@ -124,7 +124,7 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
             </Link>
             <button
               onClick={() => setIsCollapsed(!isCollapsed)}
-              className="p-1.5 rounded-lg text-[#49454f] hover:bg-[#eaddff]/60 transition-colors"
+              className="p-1.5 rounded-full text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124] transition-colors"
               title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -149,14 +149,14 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all ${
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full font-medium text-sm transition-all ${
                     isActive
-                      ? 'bg-[#eaddff] text-[#21005d] font-semibold shadow-xs'
-                      : 'text-[#49454f] hover:bg-[#f3edf7] hover:text-[#1d1b20]'
+                      ? 'bg-[#e8f0fe] text-[#1a73e8] font-medium shadow-none'
+                      : 'text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124]'
                   }`}
                   title={isCollapsed ? item.label : undefined}
                 >
-                  <span className={isActive ? 'text-[#6750a4]' : 'text-[#49454f]'}>
+                  <span className={isActive ? 'text-[#1a73e8]' : 'text-[#5f6368]'}>
                     {item.icon}
                   </span>
                   {!isCollapsed && <span className="truncate">{item.label}</span>}
@@ -167,22 +167,22 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
         </div>
 
         {/* User Card at bottom */}
-        <div className="p-3 border-t border-[#cac4d0]/60 flex-shrink-0">
+        <div className="p-3 border-t border-[#dadce0] flex-shrink-0">
           <div
-            className={`p-2 rounded-xl bg-white border border-[#cac4d0]/80 flex items-center ${
+            className={`p-2.5 rounded-2xl bg-[#f8f9fa] border border-[#dadce0] flex items-center ${
               isCollapsed ? 'justify-center' : 'justify-between'
             }`}
           >
             <div className="flex items-center gap-2.5 truncate">
-              <div className="w-8 h-8 rounded-full bg-[#6750a4] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#1a73e8] text-white flex items-center justify-center font-medium text-xs flex-shrink-0 shadow-xs">
                 KP
               </div>
               {!isCollapsed && (
                 <div className="flex flex-col truncate">
-                  <span className="text-xs font-semibold text-[#1d1b20] truncate">
+                  <span className="text-xs font-medium text-[#202124] truncate">
                     Kasun Perera
                   </span>
-                  <span className="text-[10px] text-[#49454f] truncate">
+                  <span className="text-[11px] text-[#5f6368] truncate">
                     k.perera@studentcare.lk
                   </span>
                 </div>
@@ -193,7 +193,7 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
               <button
                 onClick={() => setShowLogoutModal(true)}
                 title="Log out"
-                className="p-1.5 text-[#49454f] hover:text-[#b3261e] hover:bg-[#f9dedc]/50 rounded-lg transition-colors flex-shrink-0"
+                className="p-1.5 text-[#5f6368] hover:text-[#c5221f] hover:bg-[#fce8e6] rounded-full transition-colors flex-shrink-0"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -207,17 +207,17 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
         {/* Header */}
-        <header className="h-[72px] bg-white border-b border-[#cac4d0] px-6 flex items-center justify-between sticky top-0 z-20 flex-shrink-0">
+        <header className="h-[72px] bg-white border-b border-[#dadce0] px-6 flex items-center justify-between sticky top-0 z-20 flex-shrink-0">
           {/* Breadcrumbs */}
-          <div className="flex items-center gap-2 text-sm text-[#49454f]">
+          <div className="flex items-center gap-2 text-sm text-[#5f6368]">
             {breadcrumbs.map((crumb, idx) => (
               <React.Fragment key={crumb}>
-                {idx > 0 && <span className="text-[#cac4d0]">/</span>}
+                {idx > 0 && <span className="text-[#dadce0]">/</span>}
                 <span
                   className={
                     idx === breadcrumbs.length - 1
-                      ? 'font-semibold text-[#1d1b20]'
-                      : 'hover:text-[#1d1b20]'
+                      ? 'font-medium text-[#202124]'
+                      : 'hover:text-[#202124] transition-colors'
                   }
                 >
                   {crumb}
@@ -234,10 +234,10 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search schools, codes, parents..."
-                className="w-72 pl-9 pr-3 py-1.5 text-xs bg-[#f7f2fa] border border-[#cac4d0] rounded-full focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6750a4] transition-all"
+                className="w-72 pl-10 pr-4 py-2 text-xs bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:border-[#dadce0] focus:shadow-xs focus:outline-none transition-all font-sans"
               />
               <svg
-                className="w-4 h-4 text-[#49454f] absolute left-3 top-2.5"
+                className="w-4 h-4 text-[#5f6368] absolute left-3.5 top-2.5"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -250,36 +250,34 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
             <div className="relative">
               <button
                 onClick={() => setShowNotifications(!showNotifications)}
-                className="p-2 text-[#49454f] hover:text-[#1d1b20] hover:bg-[#f3edf7] rounded-full transition-colors relative"
+                className="p-2 text-[#5f6368] hover:text-[#202124] hover:bg-[#f1f3f4] rounded-full transition-colors relative"
                 title="Notifications"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
-                <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-[#b3261e] rounded-full ring-2 ring-white" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#d93025] rounded-full ring-2 ring-white" />
               </button>
 
               {showNotifications && (
-                <div className="absolute right-0 mt-2 w-80 bg-white border border-[#cac4d0] rounded-xl shadow-lg p-3 z-50">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#cac4d0]/50 mb-2">
-                    <span className="text-xs font-bold text-[#1d1b20]">System Alerts</span>
-                    <span className="text-[10px] text-[#6750a4] font-semibold cursor-pointer">Mark all read</span>
+                <div className="absolute right-0 mt-2 w-80 bg-white border border-[#dadce0] rounded-2xl shadow-google-hover p-4 z-50 animate-in fade-in zoom-in-95">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#f1f3f4] mb-2.5">
+                    <span className="text-xs font-medium text-[#202124]">System Alerts</span>
+                    <span className="text-[11px] text-[#1a73e8] font-medium hover:underline cursor-pointer">Mark all read</span>
                   </div>
                   <div className="space-y-2 text-xs">
-                    <div className="p-2 bg-[#f9dedc]/40 rounded-lg border border-[#f9dedc]">
-                      <p className="font-semibold text-[#b3261e]">Suspension Audit Required</p>
-                      <p className="text-[#49454f] text-[11px]">Royal College (Colombo 07) audit pending review.</p>
+                    <div className="p-2.5 bg-[#fce8e6] rounded-xl border border-[#fad2cf]">
+                      <p className="font-medium text-[#c5221f]">Suspension Audit Required</p>
+                      <p className="text-[#5f6368] text-[11px] mt-0.5">Royal College (Colombo 07) audit pending review.</p>
                     </div>
-                    <div className="p-2 bg-[#fff4d6]/60 rounded-lg border border-[#fff4d6]">
-                      <p className="font-semibold text-[#8a5300]">School Verification</p>
-                      <p className="text-[#49454f] text-[11px]">Maliyadeva College submitted accreditation documents.</p>
+                    <div className="p-2.5 bg-[#fef7e0] rounded-xl border border-[#feefc3]">
+                      <p className="font-medium text-[#b06000]">School Verification</p>
+                      <p className="text-[#5f6368] text-[11px] mt-0.5">Maliyadeva College submitted accreditation documents.</p>
                     </div>
                   </div>
                 </div>
               )}
             </div>
-
-
           </div>
         </header>
 
@@ -306,4 +304,3 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
     </div>
   );
 };
-

@@ -15,7 +15,7 @@ export interface StepperProps {
 
 export const Stepper: React.FC<StepperProps> = ({ steps, currentStep, className = '' }) => {
   return (
-    <div className={`w-full flex items-center justify-between gap-3 ${className}`}>
+    <div className={`w-full flex items-center justify-between gap-3 font-sans ${className}`}>
       {steps.map((step, idx) => {
         const stepNum = step.number ?? idx + 1;
         const stepLabel = step.title || step.label || `Step ${stepNum}`;
@@ -23,22 +23,22 @@ export const Stepper: React.FC<StepperProps> = ({ steps, currentStep, className 
         const isActive = stepNum === currentStep;
 
         return (
-          <div key={stepNum} className="flex-1 flex flex-col gap-1.5">
-            <div className="flex items-center gap-2">
+          <div key={stepNum} className="flex-1 flex flex-col gap-2">
+            <div className="flex items-center gap-2.5">
               <span
-                className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
+                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium transition-all ${
                   isCompleted
-                    ? 'bg-[#146c43] text-white'
+                    ? 'bg-[#137333] text-white shadow-xs'
                     : isActive
-                    ? 'bg-[#6750a4] text-white ring-2 ring-[#eaddff]'
-                    : 'bg-[#e2e8f0] text-[#49454f]'
+                    ? 'bg-[#1a73e8] text-white ring-4 ring-[#e8f0fe] shadow-xs'
+                    : 'bg-[#f1f3f4] text-[#5f6368]'
                 }`}
               >
                 {isCompleted ? '✓' : stepNum}
               </span>
               <span
-                className={`text-xs font-medium truncate ${
-                  isActive ? 'text-[#6750a4] font-bold' : isCompleted ? 'text-[#1d1b20]' : 'text-[#79747e]'
+                className={`text-xs truncate font-sans ${
+                  isActive ? 'text-[#1a73e8] font-medium' : isCompleted ? 'text-[#202124]' : 'text-[#5f6368]'
                 }`}
               >
                 {stepLabel}
@@ -46,8 +46,8 @@ export const Stepper: React.FC<StepperProps> = ({ steps, currentStep, className 
             </div>
             {/* Progress bar line */}
             <div
-              className={`h-1.5 rounded-full w-full ${
-                isCompleted || isActive ? 'bg-[#6750a4]' : 'bg-[#e2e8f0]'
+              className={`h-1.5 rounded-full w-full transition-all duration-300 ${
+                isCompleted || isActive ? 'bg-[#1a73e8]' : 'bg-[#dadce0]'
               }`}
             />
           </div>
