@@ -126,3 +126,10 @@ student-care-test/
 ├── pnpm-workspace.yaml
 └── tsconfig.base.json
 ```
+
+
+## Backend safety status
+
+The Express API currently serves placeholder in-memory records. It does not yet implement authentication, authorization, persistent database access, or production-grade school/tenant isolation. The versioned `/api/v1` routes are therefore disabled when `NODE_ENV=production`; only the health endpoint remains available. Do not treat the mock user or school records as real accounts or production data.
+
+The API now limits JSON request bodies and requires explicit production CORS origins and database credentials at startup. The local `studentcare_local_dev` database password and wildcard CORS setting are development-only defaults. Before enabling production API routes, implement verified identity, role/school-level authorization, database migrations, audit logging, rate limiting, and automated integration tests.
