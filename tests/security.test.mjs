@@ -13,9 +13,14 @@ test("mock API routes are disabled in production", () => {
   assert.match(app, /MOCK_API_DISABLED/);
 });
 
-test("production config rejects wildcard CORS and missing database password", () => {
-  assert.match(config, /CORS_ORIGIN must be set to an explicit trusted origin/);
+test("production config requires explicit database settings and rejects wildcard CORS", () => {
+  assert.match(config, /requiredProductionVariables/);
+  assert.match(config, /DB_HOST/);
+  assert.match(config, /DB_PORT/);
+  assert.match(config, /DB_USER/);
   assert.match(config, /DB_PASSWORD must be configured in production/);
+  assert.match(config, /DB_NAME/);
+  assert.match(config, /CORS_ORIGIN must not be wildcard/);
 });
 
 test("request logger does not log query strings", () => {
