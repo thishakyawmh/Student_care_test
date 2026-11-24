@@ -21,19 +21,23 @@ export const errorHandler = (
   res: Response,
   _next: NextFunction
 ): void => {
-  const statusCode = err instanceof AppError ? err.statusCode : 500;
-  const errorCode = err instanceof AppError ? err.code : 'INTERNAL_SERVER_ERROR';
-  const errorMessage = err.message || 'An unexpected error occurred';
+  const isExpected = err instanceof AppError;
+  const statusCode = isExpected ? err.statusCode : 500;
+  const errorCode = isExpected ? err.code : 'INTERNAL_SERVER_ERROR';
+  const errorMessage = isExpected ? err.message : 'An unexpected error occurred';
+
+  if (!isExpected) {
+    console.error('[API] Unhandled request error:', err);
+  }
 
   const response: ApiResponse<null> = {
     success: false,
     error: {
       code: errorCode,
       message: errorMessage,
-      ...(err instanceof AppError && err.details ? { details: err.details } : {}),
+      ...(isExpected && err.details ? { details: err.details } : {}),
     },
   };
 
   res.status(statusCode).json(response);
 };
-
