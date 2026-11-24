@@ -126,3 +126,17 @@ student-care-test/
 ├── pnpm-workspace.yaml
 └── tsconfig.base.json
 ```
+
+
+## API security status
+
+The Express API currently serves **in-memory mock users and school records**. These routes are intended only for local UI development. The versioned `/api/v1` mock API is disabled automatically when `NODE_ENV=production`; do not remove that guard until real authentication, role authorization, persistent storage, and tenant isolation are implemented.
+
+The API now:
+- Uses a bounded JSON body parser.
+- Disables the Express `X-Powered-By` header.
+- Requires an explicit non-wildcard `CORS_ORIGIN` and `DB_PASSWORD` in production configuration.
+- Avoids logging query strings.
+- Returns a generic response for unexpected server errors instead of exposing internal exception messages.
+
+No real student, caregiver, attendance, assessment, or school records should be connected to this experimental repository. It is explicitly isolated from production and evaluation repositories.
