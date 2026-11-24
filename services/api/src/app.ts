@@ -11,7 +11,7 @@ export const createApp = (): Express => {
 
   app.disable('x-powered-by');
   app.use(cors({ origin: config.corsOrigin }));
-  app.use(express.json({ limit: '64kb' }));
+  app.use(express.json({ limit: '32kb' }));
   app.use(requestLogger);
 
   app.use('/health', healthRouter);
