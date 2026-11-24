@@ -11,7 +11,7 @@ export const createApp = (): Express => {
 
   // Basic Middlewares
   app.use(cors({ origin: config.corsOrigin }));
-  app.use(express.json());
+  app.use(express.json({ limit: '1mb' }));
   app.use(requestLogger);
 
   // Health endpoint directly at /health as required
