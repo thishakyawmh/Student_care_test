@@ -11,14 +11,24 @@ export const createApp = (): Express => {
 
   // Basic Middlewares
   app.use(cors({ origin: config.corsOrigin }));
-  app.use(express.json());
+  app.use(express.json({ limit: "32kb" }));
   app.use(requestLogger);
 
   // Health endpoint directly at /health as required
   app.use('/health', healthRouter);
 
-  // API router for versioned routes
-  app.use('/api/v1', apiRouter);
+  // The current API returns mock in-memory data and has no authentication.
+  // Never expose those routes in a production deployment.
+  if (config.nodeEnv === "production") {
+    app.use("/api/v1", (_req, res) => {
+      res.status(503).json({
+        success: false,
+        error: "The experimental API is disabled in production until authentication and persistence are implemented.",
+      });
+    });
+  } else {
+    app.use("/api/v1", apiRouter);
+  }
 
   // Centralized Error Handling
   app.use(errorHandler);
