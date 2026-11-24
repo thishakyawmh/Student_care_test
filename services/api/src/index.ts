@@ -1,6 +1,7 @@
 import { createApp } from './app.js';
-import { config } from './config/index.js';
+import { config, validateConfig } from './config/index.js';
 
+validateConfig();
 const app = createApp();
 
 const server = app.listen(config.port, () => {
