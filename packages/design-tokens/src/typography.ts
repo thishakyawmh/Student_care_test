@@ -1,6 +1,8 @@
 export const typography = {
   fontFamily: {
     sans: [
+      'var(--font-sans)',
+      'Plus Jakarta Sans',
       'Google Sans',
       'Google Sans Text',
       'Product Sans',

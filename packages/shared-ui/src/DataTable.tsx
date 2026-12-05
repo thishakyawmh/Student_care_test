@@ -25,6 +25,17 @@ export interface DataTableProps<T> {
   className?: string;
 }
 
+function getCellValue<T>(item: T, key: string): React.ReactNode {
+  if (item && typeof item === 'object' && key in item) {
+    const val = (item as Record<string, unknown>)[key];
+    if (val === null || val === undefined) return '—';
+    if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
+      return String(val);
+    }
+  }
+  return null;
+}
+
 export function DataTable<T>({
   columns,
   data,
@@ -105,7 +116,7 @@ export function DataTable<T>({
                           col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'
                         }`}
                       >
-                        {col.render ? col.render(item, index) : (item as any)[col.key]}
+                        {col.render ? col.render(item, index) : getCellValue(item, col.key)}
                       </td>
                     ))}
                   </tr>
@@ -132,6 +143,8 @@ export function DataTable<T>({
 
           <div className="flex items-center gap-1.5">
             <button
+              type="button"
+              aria-label="Previous page"
               onClick={() => pagination.onPageChange(pagination.currentPage - 1)}
               disabled={pagination.currentPage <= 1}
               className="px-3 py-1.5 rounded-full border border-[#dadce0] text-[#1a73e8] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed font-medium transition-colors"
@@ -142,6 +155,8 @@ export function DataTable<T>({
               {pagination.currentPage} / {pagination.totalPages || 1}
             </span>
             <button
+              type="button"
+              aria-label="Next page"
               onClick={() => pagination.onPageChange(pagination.currentPage + 1)}
               disabled={pagination.currentPage >= pagination.totalPages}
               className="px-3 py-1.5 rounded-full border border-[#dadce0] text-[#1a73e8] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed font-medium transition-colors"

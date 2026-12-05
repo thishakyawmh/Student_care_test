@@ -8,7 +8,23 @@ export default function SchoolReportsPage() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const handleExport = (reportName: string) => {
-    setToastMessage(`${reportName} generated and exported successfully.`);
+    const csvRows = [
+      ['Metric', 'Value', 'Term', 'Notes'],
+      ['Attendance Rate', '95.4%', selectedTerm, 'Target: > 92.0% met'],
+      ['Distinction Rate (A & B)', '74.2%', selectedTerm, '312 of 420 Grade 4 students'],
+      ['Guardian App Linkage', '98.5%', selectedTerm, '3,398 registered accounts'],
+    ];
+    const csv = csvRows
+      .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${reportName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+    setToastMessage(`${reportName} generated and downloaded as CSV.`);
     setTimeout(() => setToastMessage(null), 3500);
   };
 
@@ -18,9 +34,6 @@ export default function SchoolReportsPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#dadce0]">
         <div>
           <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Reports and Analytics</h1>
-          <p className="text-sm text-[#5f6368] mt-1">
-            Consolidated attendance audits, term marks summary, and Ministry of Education compliance exports.
-          </p>
         </div>
 
         <div className="flex items-center gap-2">

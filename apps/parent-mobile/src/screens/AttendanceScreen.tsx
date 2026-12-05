@@ -8,35 +8,49 @@ import {
   TextInput,
   Alert,
 } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
+import { m3Shape, m3Typography, m3FontFamily } from '../theme/tokens';
+import { MaterialTopBar } from '../components/MaterialTopBar';
 import { LinkedChild } from '../mock/parent-mock-data';
 
 interface AttendanceScreenProps {
   child: LinkedChild;
   onOpenChildSwitcher: () => void;
+  onOpenProfile: () => void;
 }
 
 export const AttendanceScreen: React.FC<AttendanceScreenProps> = ({
   child,
   onOpenChildSwitcher,
+  onOpenProfile,
 }) => {
   const [showLeaveForm, setShowLeaveForm] = useState(false);
-  const [leaveReason, setLeaveReason] = useState('Medical / Doctor Appointment');
+  const [leaveReason, setLeaveReason] = useState<'Medical' | 'Sickness' | 'Family'>('Medical');
   const [leaveNotes, setLeaveNotes] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [selectedDay, setSelectedDay] = useState<number>(6);
 
   const daysInMonth = Array.from({ length: 20 }, (_, i) => {
     const day = i + 1;
-    // Mock realistic attendance for February
     let status: 'PRESENT' | 'ABSENT' | 'LATE' = 'PRESENT';
-    if (day === 6) status = 'LATE';
-    if (day === 14) status = 'ABSENT';
-    return { day, status };
+    let scanTime = `07:${14 + ((day * 3) % 15)} AM`;
+    if (day === 6) {
+      status = 'LATE';
+      scanTime = '07:44 AM';
+    }
+    if (day === 14) {
+      status = 'ABSENT';
+      scanTime = 'No gate scan';
+    }
+    return { day, status, scanTime };
   });
+
+  const activeDayRecord = daysInMonth.find((d) => d.day === selectedDay) || daysInMonth[0];
 
   const handleSubmitLeave = () => {
     if (!leaveNotes.trim()) {
-      alert('Please enter a brief note for the classroom teacher.');
+      Alert.alert('Note Required', 'Please enter a brief note for the classroom teacher.');
       return;
     }
     setShowLeaveForm(false);
@@ -46,59 +60,77 @@ export const AttendanceScreen: React.FC<AttendanceScreenProps> = ({
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {/* Header */}
-      <View style={styles.header}>
-        <View>
-          <Text style={styles.title}>Monthly Attendance</Text>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      <MaterialTopBar
+        title="Attendance"
+        subtitle="Biometric roll call & leave notes"
+        child={child}
+        onOpenChildSwitcher={onOpenChildSwitcher}
+        onOpenProfile={onOpenProfile}
+        rightAction={
           <TouchableOpacity
-            style={styles.childPill}
-            onPress={onOpenChildSwitcher}
-            activeOpacity={0.7}
+            style={[styles.fabBtn, showLeaveForm && styles.fabBtnActive]}
+            onPress={() => setShowLeaveForm(!showLeaveForm)}
+            activeOpacity={0.8}
           >
-            <Text style={styles.childPillText}>{child.name} ({child.section}) ▾</Text>
+            <MaterialIcons
+              name={showLeaveForm ? 'close' : 'edit-calendar'}
+              size={17}
+              color={colors.onPrimaryContainer}
+            />
+            <Text style={styles.fabBtnText}>
+              {showLeaveForm ? 'Close' : 'Leave'}
+            </Text>
           </TouchableOpacity>
-        </View>
+        }
+      />
 
-        <TouchableOpacity
-          style={styles.leaveBtn}
-          onPress={() => setShowLeaveForm(!showLeaveForm)}
-        >
-          <Text style={styles.leaveBtnText}>
-            {showLeaveForm ? '✕ Close Form' : '+ Leave Note'}
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      {toastMessage && (
+      {toastMessage ? (
         <View style={styles.toast}>
+          <MaterialIcons name="check-circle" size={18} color={colors.success} />
           <Text style={styles.toastText}>{toastMessage}</Text>
         </View>
-      )}
+      ) : null}
 
-      {/* Leave Form Modal / Expandable Card */}
-      {showLeaveForm && (
-        <View style={styles.leaveFormCard}>
-          <Text style={styles.leaveFormTitle}>Submit Absence Note to School</Text>
-          <Text style={styles.leaveFormDesc}>
-            Direct notification to {child.teacherName} ({child.schoolName}).
-          </Text>
+      {/* Expandable Material 3 Leave Request Card */}
+      {showLeaveForm ? (
+        <View style={styles.card}>
+          <View style={styles.formHeaderRow}>
+            <View style={styles.formIconBadge}>
+              <MaterialIcons name="edit-note" size={20} color={colors.primary} />
+            </View>
+            <View style={styles.formHeaderText}>
+              <Text style={styles.formTitle}>Submit Absence Note</Text>
+              <Text style={styles.formDesc}>
+                Direct alert to {child.teacherName}
+              </Text>
+            </View>
+          </View>
 
-          <Text style={styles.inputLabel}>Absence Reason</Text>
+          <Text style={styles.inputLabel}>Reason Category</Text>
           <View style={styles.reasonsRow}>
-            {['Medical', 'Sickness', 'Family'].map((r) => (
-              <TouchableOpacity
-                key={r}
-                style={[styles.reasonChip, leaveReason.includes(r) && styles.reasonChipActive]}
-                onPress={() => setLeaveReason(r)}
-              >
-                <Text
-                  style={[styles.reasonChipText, leaveReason.includes(r) && styles.reasonChipTextActive]}
+            {(['Medical', 'Sickness', 'Family'] as const).map((r) => {
+              const isSelected = leaveReason === r;
+              return (
+                <TouchableOpacity
+                  key={r}
+                  style={[styles.reasonChip, isSelected && styles.reasonChipActive]}
+                  onPress={() => setLeaveReason(r)}
+                  activeOpacity={0.75}
                 >
-                  {r}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  {isSelected ? (
+                    <MaterialIcons name="check" size={14} color={colors.onPrimaryContainer} />
+                  ) : null}
+                  <Text style={[styles.reasonChipText, isSelected && styles.reasonChipTextActive]}>
+                    {r}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
 
           <Text style={styles.inputLabel}>Teacher Note</Text>
@@ -106,89 +138,110 @@ export const AttendanceScreen: React.FC<AttendanceScreenProps> = ({
             style={styles.textArea}
             multiline
             numberOfLines={3}
-            placeholder="e.g., Liam has a physician appointment scheduled for tomorrow morning..."
-            placeholderTextColor="#79747e"
+            placeholder="e.g., Medical appointment scheduled for tomorrow morning..."
+            placeholderTextColor={colors.textMuted}
             value={leaveNotes}
             onChangeText={setLeaveNotes}
           />
 
-          <TouchableOpacity style={styles.submitLeaveBtn} onPress={handleSubmitLeave}>
-            <Text style={styles.submitLeaveBtnText}>Submit Leave Notification</Text>
+          <TouchableOpacity
+            style={styles.submitLeaveBtn}
+            onPress={handleSubmitLeave}
+            activeOpacity={0.85}
+          >
+            <MaterialIcons name="send" size={16} color={colors.onPrimary} />
+            <Text style={styles.submitLeaveBtnText}>Send Leave Notification</Text>
           </TouchableOpacity>
         </View>
-      )}
+      ) : null}
 
-      {/* Statistics Strip */}
+      {/* Google Fit-style Tonal Metrics Row */}
       <View style={styles.statsRow}>
         <View style={styles.statBox}>
           <Text style={styles.statBoxNum}>{child.attendanceRate}%</Text>
           <Text style={styles.statBoxLabel}>Term Rate</Text>
         </View>
         <View style={styles.statBox}>
-          <Text style={[styles.statBoxNum, { color: '#146c43' }]}>19</Text>
+          <Text style={[styles.statBoxNum, { color: colors.success }]}>18</Text>
           <Text style={styles.statBoxLabel}>Present</Text>
         </View>
         <View style={styles.statBox}>
-          <Text style={[styles.statBoxNum, { color: '#8a5300' }]}>1</Text>
+          <Text style={[styles.statBoxNum, { color: colors.warning }]}>1</Text>
           <Text style={styles.statBoxLabel}>Late</Text>
         </View>
         <View style={styles.statBox}>
-          <Text style={[styles.statBoxNum, { color: '#b3261e' }]}>0</Text>
-          <Text style={styles.statBoxLabel}>Unexcused</Text>
+          <Text style={[styles.statBoxNum, { color: colors.danger }]}>1</Text>
+          <Text style={styles.statBoxLabel}>Absent</Text>
         </View>
       </View>
 
-      {/* Calendar View */}
-      <View style={styles.calendarCard}>
+      {/* Monthly Roll Call Calendar Card */}
+      <View style={styles.card}>
         <View style={styles.calendarHeader}>
-          <Text style={styles.monthTitle}>February 2026</Text>
+          <View>
+            <Text style={styles.monthTitle}>February 2026</Text>
+            <Text style={styles.monthSubtitle}>Tap any school day for gate scan time</Text>
+          </View>
           <View style={styles.legend}>
-            <View style={[styles.legendDot, { backgroundColor: '#146c43' }]} />
-            <Text style={styles.legendText}>Present</Text>
-            <View style={[styles.legendDot, { backgroundColor: '#8a5300', marginLeft: 8 }]} />
-            <Text style={styles.legendText}>Late</Text>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: colors.success }]} />
+              <Text style={styles.legendText}>P</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: colors.warning }]} />
+              <Text style={styles.legendText}>L</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: colors.danger }]} />
+              <Text style={styles.legendText}>A</Text>
+            </View>
           </View>
         </View>
 
         <View style={styles.grid}>
-          {daysInMonth.map((d) => (
-            <View
-              key={d.day}
-              style={[
-                styles.dayCell,
-                d.status === 'PRESENT'
-                  ? styles.dayPresent
-                  : d.status === 'LATE'
-                  ? styles.dayLate
-                  : styles.dayAbsent,
-              ]}
-            >
-              <Text
+          {daysInMonth.map((d) => {
+            const isSelected = d.day === selectedDay;
+            const palette =
+              d.status === 'PRESENT'
+                ? { bg: colors.successSurface, text: colors.success }
+                : d.status === 'LATE'
+                ? { bg: colors.warningSurface, text: colors.warning }
+                : { bg: colors.dangerSurface, text: colors.danger };
+
+            return (
+              <TouchableOpacity
+                key={d.day}
+                onPress={() => setSelectedDay(d.day)}
+                activeOpacity={0.75}
                 style={[
-                  styles.dayNum,
-                  d.status === 'PRESENT'
-                    ? { color: '#146c43' }
-                    : d.status === 'LATE'
-                    ? { color: '#8a5300' }
-                    : { color: '#b3261e' },
+                  styles.dayCell,
+                  { backgroundColor: palette.bg },
+                  isSelected && styles.dayCellSelected,
                 ]}
               >
-                {d.day}
+                <Text style={[styles.dayNum, { color: palette.text }]}>{d.day}</Text>
+                <Text style={[styles.dayStatus, { color: palette.text }]}>{d.status[0]}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+
+        {/* Google Clock-style Selected Day Readout */}
+        <View style={styles.dayDetailStrip}>
+          <View style={styles.dayDetailLeft}>
+            <View style={styles.dayDetailIcon}>
+              <MaterialIcons name="fingerprint" size={20} color={colors.primary} />
+            </View>
+            <View>
+              <Text style={styles.dayDetailTitle}>
+                Feb {activeDayRecord.day}, 2026 • {activeDayRecord.status}
               </Text>
-              <Text
-                style={[
-                  styles.dayStatus,
-                  d.status === 'PRESENT'
-                    ? { color: '#146c43' }
-                    : d.status === 'LATE'
-                    ? { color: '#8a5300' }
-                    : { color: '#b3261e' },
-                ]}
-              >
-                {d.status[0]}
+              <Text style={styles.dayDetailSub}>
+                Biometric Gate Scan
               </Text>
             </View>
-          ))}
+          </View>
+          <Text style={styles.dayDetailTime}>{activeDayRecord.scanTime}</Text>
         </View>
       </View>
     </ScrollView>
@@ -198,125 +251,130 @@ export const AttendanceScreen: React.FC<AttendanceScreenProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fffbfe',
+    backgroundColor: colors.background,
   },
   content: {
     padding: 20,
-    paddingBottom: 40,
+    paddingBottom: 28,
     gap: 16,
   },
-  header: {
+  fabBtn: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#1d1b20',
-    marginBottom: 4,
-  },
-  childPill: {
-    backgroundColor: '#eaddff',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 14,
-    alignSelf: 'flex-start',
-  },
-  childPillText: {
-    fontSize: 12,
-    fontWeight: 'bold',
-    color: '#21005d',
-  },
-  leaveBtn: {
-    backgroundColor: '#6750a4',
-    paddingHorizontal: 12,
+    gap: 5,
+    backgroundColor: colors.primaryContainer,
+    paddingHorizontal: 14,
     paddingVertical: 8,
-    borderRadius: 12,
+    borderRadius: m3Shape.full,
   },
-  leaveBtnText: {
-    color: '#ffffff',
+  fabBtnActive: {
+    backgroundColor: colors.surfaceContainer,
+  },
+  fabBtnText: {
+    ...m3Typography.labelLarge,
     fontSize: 12,
-    fontWeight: 'bold',
+    color: colors.onPrimaryContainer,
   },
   toast: {
-    backgroundColor: '#eaddff',
-    padding: 12,
-    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.successSurface,
+    padding: 14,
+    borderRadius: m3Shape.large,
   },
   toastText: {
-    color: '#21005d',
+    ...m3Typography.labelLarge,
     fontSize: 12,
-    fontWeight: 'bold',
+    color: colors.success,
+    flex: 1,
   },
-  leaveFormCard: {
-    backgroundColor: '#ffffff',
-    borderWidth: 1,
-    borderColor: '#cac4d0',
-    borderRadius: 20,
-    padding: 16,
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: m3Shape.extraLarge,
+    padding: 18,
+    gap: 14,
+  },
+  formHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 10,
   },
-  leaveFormTitle: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#1d1b20',
+  formIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: colors.secondaryContainer,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  leaveFormDesc: {
-    fontSize: 11,
-    color: '#79747e',
-    marginBottom: 4,
+  formHeaderText: {
+    flex: 1,
+    gap: 1,
+  },
+  formTitle: {
+    ...m3Typography.titleMedium,
+    color: colors.onSurface,
+  },
+  formDesc: {
+    ...m3Typography.bodySmall,
+    color: colors.onSurfaceVariant,
   },
   inputLabel: {
-    fontSize: 11,
-    fontWeight: 'bold',
-    color: '#49454f',
+    ...m3Typography.labelLarge,
+    fontSize: 12,
+    color: colors.onSurfaceVariant,
   },
   reasonsRow: {
     flexDirection: 'row',
     gap: 8,
   },
   reasonChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 16,
-    backgroundColor: '#f7f2fa',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: m3Shape.small,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#cac4d0',
+    borderColor: colors.outline,
   },
   reasonChipActive: {
-    backgroundColor: '#6750a4',
-    borderColor: '#6750a4',
+    backgroundColor: colors.primaryContainer,
+    borderColor: colors.primaryContainer,
   },
   reasonChipText: {
-    fontSize: 11,
-    color: '#49454f',
+    ...m3Typography.labelLarge,
+    fontSize: 12,
+    color: colors.onSurfaceVariant,
   },
   reasonChipTextActive: {
-    color: '#ffffff',
-    fontWeight: 'bold',
+    color: colors.onPrimaryContainer,
   },
   textArea: {
-    backgroundColor: '#f7f2fa',
+    backgroundColor: colors.surfaceContainerLow,
     borderWidth: 1,
-    borderColor: '#cac4d0',
-    borderRadius: 12,
-    padding: 10,
-    fontSize: 12,
-    color: '#1d1b20',
+    borderColor: colors.outline,
+    borderRadius: m3Shape.medium,
+    padding: 12,
+    ...m3Typography.bodyMedium,
+    color: colors.onSurface,
+    minHeight: 78,
     textAlignVertical: 'top',
   },
   submitLeaveBtn: {
-    backgroundColor: '#6750a4',
-    paddingVertical: 10,
-    borderRadius: 10,
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 4,
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: colors.primary,
+    paddingVertical: 13,
+    borderRadius: m3Shape.full,
   },
   submitLeaveBtnText: {
-    color: '#ffffff',
-    fontWeight: 'bold',
-    fontSize: 12,
+    ...m3Typography.labelLarge,
+    color: colors.onPrimary,
   },
   statsRow: {
     flexDirection: 'row',
@@ -324,54 +382,61 @@ const styles = StyleSheet.create({
   },
   statBox: {
     flex: 1,
-    backgroundColor: '#ffffff',
-    borderWidth: 1,
-    borderColor: '#cac4d0',
-    borderRadius: 14,
-    paddingVertical: 12,
+    backgroundColor: colors.surface,
+    borderRadius: m3Shape.large,
+    paddingVertical: 14,
     alignItems: 'center',
+    gap: 2,
   },
   statBoxNum: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#1d1b20',
-    marginBottom: 2,
+    ...m3Typography.titleLarge,
+    fontSize: 18,
+    color: colors.onSurface,
+    fontVariant: ['tabular-nums'],
   },
   statBoxLabel: {
-    fontSize: 10,
-    color: '#79747e',
-  },
-  calendarCard: {
-    backgroundColor: '#ffffff',
-    borderWidth: 1,
-    borderColor: '#cac4d0',
-    borderRadius: 20,
-    padding: 18,
+    ...m3Typography.bodySmall,
+    fontFamily: m3FontFamily.medium,
+    fontSize: 11,
+    color: colors.onSurfaceVariant,
   },
   calendarHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
+    alignItems: 'flex-start',
   },
   monthTitle: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#1d1b20',
+    ...m3Typography.titleMedium,
+    color: colors.onSurface,
+  },
+  monthSubtitle: {
+    ...m3Typography.bodySmall,
+    color: colors.onSurfaceVariant,
+    marginTop: 2,
   },
   legend: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 10,
+    backgroundColor: colors.surfaceContainerLow,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: m3Shape.full,
+  },
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
   },
   legendDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    marginRight: 4,
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
   },
   legendText: {
+    fontFamily: m3FontFamily.bold,
     fontSize: 10,
-    color: '#79747e',
+    color: colors.onSurfaceVariant,
   },
   grid: {
     flexDirection: 'row',
@@ -379,32 +444,62 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   dayCell: {
-    width: '17.5%',
+    width: '17.6%',
     aspectRatio: 1,
-    borderRadius: 10,
-    borderWidth: 1,
+    borderRadius: m3Shape.medium,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dayPresent: {
-    backgroundColor: '#e7f5ea',
-    borderColor: '#146c43',
-  },
-  dayLate: {
-    backgroundColor: '#fff4d6',
-    borderColor: '#8a5300',
-  },
-  dayAbsent: {
-    backgroundColor: '#f9dedc',
-    borderColor: '#b3261e',
+  dayCellSelected: {
+    borderWidth: 2,
+    borderColor: colors.primary,
   },
   dayNum: {
-    fontSize: 12,
-    fontWeight: 'bold',
+    fontFamily: m3FontFamily.bold,
+    fontSize: 14,
+    fontVariant: ['tabular-nums'],
   },
   dayStatus: {
+    fontFamily: m3FontFamily.bold,
     fontSize: 9,
-    fontWeight: 'bold',
+    marginTop: 1,
+  },
+  dayDetailStrip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.surfaceContainerLow,
+    borderRadius: m3Shape.large,
+    padding: 14,
+    gap: 10,
+  },
+  dayDetailLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    flex: 1,
+  },
+  dayDetailIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.secondaryContainer,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dayDetailTitle: {
+    ...m3Typography.titleSmall,
+    fontSize: 13,
+    color: colors.onSurface,
+  },
+  dayDetailSub: {
+    ...m3Typography.bodySmall,
+    fontSize: 11,
+    color: colors.onSurfaceVariant,
+  },
+  dayDetailTime: {
+    ...m3Typography.titleSmall,
+    color: colors.primary,
+    fontVariant: ['tabular-nums'],
   },
 });
-

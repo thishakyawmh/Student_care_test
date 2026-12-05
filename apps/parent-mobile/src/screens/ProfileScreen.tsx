@@ -6,18 +6,27 @@ import {
   StyleSheet,
   ScrollView,
   TextInput,
+  Alert,
 } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
+import { m3Shape, m3Typography, m3FontFamily } from '../theme/tokens';
 import { mockParentUser, LinkedChild } from '../mock/parent-mock-data';
 
 interface ProfileScreenProps {
   childrenList: LinkedChild[];
+  activeChildId: string;
+  onSelectChild: (id: string) => void;
+  onBack: () => void;
   onLogout: () => void;
   onLinkStudentSuccess: (newChild: LinkedChild) => void;
 }
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   childrenList,
+  activeChildId,
+  onSelectChild,
+  onBack,
   onLogout,
   onLinkStudentSuccess,
 }) => {
@@ -29,7 +38,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
   const handleLinkStudent = () => {
     if (!admissionNo.trim()) {
-      alert('Please enter student admission number.');
+      Alert.alert('Admission Number Required', 'Please enter student admission number.');
       return;
     }
 
@@ -62,174 +71,268 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     setTimeout(() => setToastMessage(null), 4000);
   };
 
+  const handleLogoutConfirm = () => {
+    Alert.alert(
+      'Sign Out',
+      'Sign out of the Student Care caregiver portal?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Sign Out', style: 'destructive', onPress: onLogout },
+      ]
+    );
+  };
+
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Parent & Account Settings</Text>
-        <Text style={styles.subtitle}>
-          Manage your caregiver profile, linked students, and app preferences.
-        </Text>
+    <View style={styles.root}>
+      {/* Google Account Modal Top App Bar */}
+      <View style={styles.topAppBar}>
+        <TouchableOpacity
+          style={styles.backBtn}
+          onPress={onBack}
+          activeOpacity={0.75}
+          accessibilityRole="button"
+          accessibilityLabel="Back to portal"
+        >
+          <MaterialIcons name="arrow-back" size={22} color={colors.onSurface} />
+        </TouchableOpacity>
+        <Text style={styles.topAppBarTitle}>Caregiver Account</Text>
+        <View style={styles.topBarSpacer} />
       </View>
 
-      {toastMessage && (
-        <View style={styles.toast}>
-          <Text style={styles.toastText}>{toastMessage}</Text>
-        </View>
-      )}
-
-      {/* Parent Profile Card */}
-      <View style={styles.card}>
-        <View style={styles.profileHeader}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>SS</Text>
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        {toastMessage ? (
+          <View style={styles.toast}>
+            <MaterialIcons name="check-circle" size={18} color={colors.success} />
+            <Text style={styles.toastText}>{toastMessage}</Text>
           </View>
-          <View>
-            <Text style={styles.name}>{mockParentUser.name}</Text>
-            <Text style={styles.nic}>NIC: {mockParentUser.nic}</Text>
-            <Text style={styles.phone}>{mockParentUser.phone}</Text>
-          </View>
-        </View>
+        ) : null}
 
-        <View style={styles.verifiedRow}>
-          <Text style={styles.verifiedBadge}>✓ Verified Caregiver Account</Text>
-          <Text style={styles.govTag}>MoE Sri Lanka</Text>
-        </View>
-      </View>
-
-      {/* Linked Children Section */}
-      <View style={styles.section}>
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Enrolled Children ({childrenList.length})</Text>
-          <TouchableOpacity onPress={() => setShowLinkForm(!showLinkForm)}>
-            <Text style={styles.linkText}>{showLinkForm ? 'Cancel' : '+ Link Child'}</Text>
-          </TouchableOpacity>
-        </View>
-
-        {showLinkForm && (
-          <View style={styles.linkForm}>
-            <Text style={styles.formTitle}>Link New Student Record</Text>
-            <Text style={styles.formDesc}>
-              Enter the student admission number issued by the school.
-            </Text>
-
-            <Text style={styles.inputLabel}>Student Admission Number *</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="e.g., AC-2021-4871"
-              placeholderTextColor="#79747e"
-              value={admissionNo}
-              onChangeText={setAdmissionNo}
-            />
-
-            <Text style={styles.inputLabel}>Student Date of Birth (YYYY-MM-DD)</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="e.g., 2016-01-28"
-              placeholderTextColor="#79747e"
-              value={dob}
-              onChangeText={setDob}
-            />
-
-            <TouchableOpacity style={styles.submitBtn} onPress={handleLinkStudent}>
-              <Text style={styles.submitBtnText}>Verify & Link Student</Text>
-            </TouchableOpacity>
-          </View>
-        )}
-
-        <View style={styles.childrenList}>
-          {childrenList.map((c) => (
-            <View key={c.id} style={styles.childItem}>
-              <View>
-                <Text style={styles.childItemName}>{c.name}</Text>
-                <Text style={styles.childItemSchool}>{c.schoolName}</Text>
-                <Text style={styles.childItemMeta}>{c.section} • Adm: {c.admissionNo}</Text>
-              </View>
-              <View style={styles.verifiedChip}>
-                <Text style={styles.verifiedChipText}>Linked</Text>
-              </View>
+        {/* Google Account Identity Card */}
+        <View style={styles.card}>
+          <View style={styles.profileHeader}>
+            <View style={styles.avatar}>
+              <Text style={styles.avatarText}>SS</Text>
             </View>
-          ))}
+            <View style={styles.profileDetails}>
+              <Text style={styles.name}>{mockParentUser.name}</Text>
+              <Text style={styles.metaLine}>{mockParentUser.email}</Text>
+              <Text style={styles.metaLine}>
+                {mockParentUser.phone} • NIC: {mockParentUser.nic}
+              </Text>
+            </View>
+          </View>
+
+          <View style={styles.verifiedRow}>
+            <View style={styles.verifiedBadgePill}>
+              <MaterialIcons name="verified-user" size={14} color={colors.success} />
+              <Text style={styles.verifiedBadge}>Verified Caregiver</Text>
+            </View>
+            <Text style={styles.govTag}>MoE Sri Lanka</Text>
+          </View>
         </View>
-      </View>
 
-      {/* Language Selector */}
-      <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Portal Language</Text>
-        <Text style={styles.formDesc}>Select your preferred interface language:</Text>
-
-        <View style={styles.langRow}>
-          {[
-            { key: 'English', label: 'English' },
-            { key: 'Sinhala', label: 'සිංහල' },
-            { key: 'Tamil', label: 'தமிழ்' },
-          ].map((l) => (
+        {/* Linked Students Grouped Card */}
+        <View style={styles.card}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>
+              Linked Students ({childrenList.length})
+            </Text>
             <TouchableOpacity
-              key={l.key}
-              style={[styles.langBtn, selectedLanguage === l.key && styles.langBtnActive]}
-              onPress={() => setSelectedLanguage(l.key as any)}
+              style={styles.linkToggleBtn}
+              onPress={() => setShowLinkForm(!showLinkForm)}
+              activeOpacity={0.75}
             >
-              <Text
-                style={[styles.langBtnText, selectedLanguage === l.key && styles.langBtnTextActive]}
-              >
-                {l.label}
+              <MaterialIcons
+                name={showLinkForm ? 'close' : 'person-add-alt-1'}
+                size={15}
+                color={colors.onPrimaryContainer}
+              />
+              <Text style={styles.linkText}>
+                {showLinkForm ? 'Cancel' : 'Link Child'}
               </Text>
             </TouchableOpacity>
-          ))}
+          </View>
+
+          {showLinkForm ? (
+            <View style={styles.linkForm}>
+              <Text style={styles.formTitle}>Link Student Profile</Text>
+              <Text style={styles.formDesc}>
+                Enter the admission number issued by your child&apos;s school office.
+              </Text>
+
+              <Text style={styles.inputLabel}>Admission Number *</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="e.g., AC-2021-4871"
+                placeholderTextColor={colors.textMuted}
+                value={admissionNo}
+                onChangeText={setAdmissionNo}
+              />
+
+              <Text style={styles.inputLabel}>Date of Birth (YYYY-MM-DD)</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="e.g., 2016-01-28"
+                placeholderTextColor={colors.textMuted}
+                value={dob}
+                onChangeText={setDob}
+              />
+
+              <TouchableOpacity
+                style={styles.submitBtn}
+                onPress={handleLinkStudent}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.submitBtnText}>Verify & Link Student</Text>
+              </TouchableOpacity>
+            </View>
+          ) : null}
+
+          <View style={styles.childrenList}>
+            {childrenList.map((c) => {
+              const isActive = c.id === activeChildId;
+              return (
+                <TouchableOpacity
+                  key={c.id}
+                  style={[styles.childItem, isActive && styles.childItemActive]}
+                  onPress={() => onSelectChild(c.id)}
+                  activeOpacity={0.75}
+                >
+                  <View style={styles.childInfo}>
+                    <Text style={styles.childItemName}>{c.name}</Text>
+                    <Text style={styles.childItemSchool}>{c.schoolName}</Text>
+                    <Text style={styles.childItemMeta}>
+                      {c.section} • Adm: {c.admissionNo}
+                    </Text>
+                  </View>
+                  <View style={[styles.verifiedChip, isActive && styles.verifiedChipActive]}>
+                    <Text style={[styles.verifiedChipText, isActive && styles.verifiedChipTextActive]}>
+                      {isActive ? 'Active' : 'Linked'}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
         </View>
-      </View>
 
-      {/* Logout Button */}
-      <TouchableOpacity style={styles.logoutBtn} onPress={onLogout}>
-        <Text style={styles.logoutText}>Log Out of Caregiver Portal</Text>
-      </TouchableOpacity>
+        {/* M3 Segmented Language Preference */}
+        <View style={styles.card}>
+          <View>
+            <Text style={styles.sectionTitle}>App Language</Text>
+            <Text style={styles.formDesc}>Select preferred display language</Text>
+          </View>
 
-      <Text style={styles.appVersion}>
-        Student Care Mobile App v0.1.0 • Build 2026.02
-      </Text>
-    </ScrollView>
+          <View style={styles.segmentedBar}>
+            {(
+              [
+                { key: 'English', label: 'English' },
+                { key: 'Sinhala', label: 'සිංහල' },
+                { key: 'Tamil', label: 'தமிழ்' },
+              ] as const
+            ).map((l, idx) => {
+              const isSelected = selectedLanguage === l.key;
+              return (
+                <TouchableOpacity
+                  key={l.key}
+                  style={[
+                    styles.segmentBtn,
+                    idx > 0 && styles.segmentBorderLeft,
+                    isSelected && styles.segmentBtnActive,
+                  ]}
+                  onPress={() => setSelectedLanguage(l.key)}
+                  activeOpacity={0.8}
+                >
+                  {isSelected ? (
+                    <MaterialIcons name="check" size={14} color={colors.onPrimaryContainer} />
+                  ) : null}
+                  <Text style={[styles.segmentText, isSelected && styles.segmentTextActive]}>
+                    {l.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
+
+        {/* Sign Out */}
+        <TouchableOpacity
+          style={styles.logoutBtn}
+          onPress={handleLogoutConfirm}
+          activeOpacity={0.8}
+        >
+          <MaterialIcons name="logout" size={18} color={colors.danger} />
+          <Text style={styles.logoutText}>Sign Out</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.appVersion}>
+          Student Care • v0.1.0
+        </Text>
+      </ScrollView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  topAppBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    backgroundColor: colors.background,
+  },
+  backBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  topAppBarTitle: {
+    ...m3Typography.titleLarge,
+    fontSize: 18,
+    color: colors.onSurface,
+  },
+  topBarSpacer: {
+    width: 40,
+  },
   container: {
     flex: 1,
-    backgroundColor: '#fffbfe',
   },
   content: {
-    padding: 20,
-    paddingBottom: 40,
-    gap: 16,
-  },
-  header: {
-    marginBottom: 4,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#1d1b20',
-    marginBottom: 4,
-  },
-  subtitle: {
-    fontSize: 12,
-    color: '#49454f',
+    paddingHorizontal: 20,
+    paddingBottom: 32,
+    gap: 14,
   },
   toast: {
-    backgroundColor: '#eaddff',
-    padding: 12,
-    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.successSurface,
+    padding: 14,
+    borderRadius: m3Shape.large,
   },
   toastText: {
-    color: '#21005d',
+    ...m3Typography.labelLarge,
     fontSize: 12,
-    fontWeight: 'bold',
+    color: colors.success,
+    flex: 1,
   },
   card: {
-    backgroundColor: '#ffffff',
-    borderWidth: 1,
-    borderColor: '#cac4d0',
-    borderRadius: 20,
+    backgroundColor: colors.surface,
+    borderRadius: m3Shape.extraLarge,
     padding: 18,
-    gap: 12,
+    gap: 14,
   },
   profileHeader: {
     flexDirection: 'row',
@@ -237,51 +340,55 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   avatar: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: '#6750a4',
+    width: 54,
+    height: 54,
+    borderRadius: 27,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarText: {
-    color: '#ffffff',
+    fontFamily: m3FontFamily.bold,
+    color: colors.onPrimary,
     fontSize: 18,
-    fontWeight: 'bold',
+  },
+  profileDetails: {
+    flex: 1,
+    gap: 2,
   },
   name: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    color: '#1d1b20',
+    ...m3Typography.titleMedium,
+    color: colors.onSurface,
   },
-  nic: {
-    fontSize: 11,
-    color: '#79747e',
-    fontFamily: 'monospace',
-  },
-  phone: {
-    fontSize: 11,
-    color: '#49454f',
+  metaLine: {
+    ...m3Typography.bodySmall,
+    color: colors.onSurfaceVariant,
   },
   verifiedRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: '#cac4d0',
-    paddingTop: 10,
+    borderTopColor: colors.outlineVariant,
+    paddingTop: 12,
+  },
+  verifiedBadgePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: colors.successSurface,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: m3Shape.full,
   },
   verifiedBadge: {
-    fontSize: 11,
-    color: '#146c43',
-    fontWeight: 'bold',
+    ...m3Typography.labelSmall,
+    color: colors.success,
   },
   govTag: {
-    fontSize: 10,
-    color: '#79747e',
-  },
-  section: {
-    gap: 10,
+    ...m3Typography.bodySmall,
+    fontSize: 11,
+    color: colors.onSurfaceVariant,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -289,143 +396,163 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   sectionTitle: {
-    fontSize: 13,
-    fontWeight: 'bold',
-    color: '#1d1b20',
+    ...m3Typography.titleMedium,
+    fontSize: 15,
+    color: colors.onSurface,
+  },
+  linkToggleBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: colors.primaryContainer,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: m3Shape.full,
   },
   linkText: {
+    ...m3Typography.labelLarge,
     fontSize: 12,
-    color: '#6750a4',
-    fontWeight: 'bold',
+    color: colors.onPrimaryContainer,
   },
   linkForm: {
-    backgroundColor: '#ffffff',
-    borderWidth: 1,
-    borderColor: '#6750a4',
-    borderRadius: 16,
-    padding: 16,
+    backgroundColor: colors.surfaceContainerLow,
+    borderRadius: m3Shape.large,
+    padding: 14,
     gap: 8,
   },
   formTitle: {
-    fontSize: 13,
-    fontWeight: 'bold',
-    color: '#1d1b20',
+    ...m3Typography.titleSmall,
+    color: colors.onSurface,
   },
   formDesc: {
-    fontSize: 11,
-    color: '#79747e',
-    marginBottom: 4,
+    ...m3Typography.bodySmall,
+    color: colors.onSurfaceVariant,
+    marginTop: 2,
   },
   inputLabel: {
-    fontSize: 11,
-    fontWeight: 'bold',
-    color: '#49454f',
+    ...m3Typography.labelLarge,
+    fontSize: 12,
+    color: colors.onSurfaceVariant,
   },
   input: {
-    backgroundColor: '#f7f2fa',
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#cac4d0',
-    borderRadius: 10,
+    borderColor: colors.outline,
+    borderRadius: m3Shape.medium,
     paddingHorizontal: 12,
-    paddingVertical: 8,
-    fontSize: 12,
-    color: '#1d1b20',
+    paddingVertical: 10,
+    ...m3Typography.bodyMedium,
+    color: colors.onSurface,
   },
   submitBtn: {
-    backgroundColor: '#6750a4',
-    paddingVertical: 10,
-    borderRadius: 10,
+    backgroundColor: colors.primary,
+    paddingVertical: 12,
+    borderRadius: m3Shape.full,
     alignItems: 'center',
-    marginTop: 6,
+    marginTop: 4,
   },
   submitBtnText: {
-    color: '#ffffff',
-    fontWeight: 'bold',
-    fontSize: 12,
+    ...m3Typography.labelLarge,
+    color: colors.onPrimary,
   },
   childrenList: {
     gap: 8,
   },
   childItem: {
-    backgroundColor: '#ffffff',
-    borderWidth: 1,
-    borderColor: '#cac4d0',
-    borderRadius: 16,
+    backgroundColor: colors.surfaceContainerLow,
+    borderRadius: m3Shape.large,
     padding: 14,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    gap: 10,
+  },
+  childItemActive: {
+    backgroundColor: colors.secondaryContainer,
+  },
+  childInfo: {
+    flex: 1,
+    gap: 2,
   },
   childItemName: {
-    fontSize: 13,
-    fontWeight: 'bold',
-    color: '#1d1b20',
+    ...m3Typography.titleSmall,
+    color: colors.onSurface,
   },
   childItemSchool: {
-    fontSize: 11,
-    color: '#6750a4',
-    fontWeight: '600',
+    ...m3Typography.bodySmall,
+    fontFamily: m3FontFamily.medium,
+    color: colors.primary,
   },
   childItemMeta: {
-    fontSize: 10,
-    color: '#79747e',
+    ...m3Typography.bodySmall,
+    fontSize: 11,
+    color: colors.onSurfaceVariant,
   },
   verifiedChip: {
-    backgroundColor: '#e7f5ea',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 8,
+    backgroundColor: colors.successSurface,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: m3Shape.full,
+  },
+  verifiedChipActive: {
+    backgroundColor: colors.primary,
   },
   verifiedChipText: {
-    fontSize: 10,
-    fontWeight: 'bold',
-    color: '#146c43',
+    ...m3Typography.labelSmall,
+    color: colors.success,
   },
-  langRow: {
+  verifiedChipTextActive: {
+    color: colors.onPrimary,
+  },
+  segmentedBar: {
     flexDirection: 'row',
-    gap: 10,
-    marginTop: 4,
-  },
-  langBtn: {
-    flex: 1,
-    backgroundColor: '#f7f2fa',
     borderWidth: 1,
-    borderColor: '#cac4d0',
-    borderRadius: 10,
-    paddingVertical: 8,
+    borderColor: colors.outline,
+    borderRadius: m3Shape.full,
+    overflow: 'hidden',
+  },
+  segmentBtn: {
+    flex: 1,
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    paddingVertical: 10,
+    backgroundColor: colors.surface,
   },
-  langBtnActive: {
-    backgroundColor: '#6750a4',
-    borderColor: '#6750a4',
+  segmentBorderLeft: {
+    borderLeftWidth: 1,
+    borderLeftColor: colors.outline,
   },
-  langBtnText: {
+  segmentBtnActive: {
+    backgroundColor: colors.primaryContainer,
+  },
+  segmentText: {
+    ...m3Typography.labelLarge,
     fontSize: 12,
-    color: '#49454f',
+    color: colors.onSurfaceVariant,
   },
-  langBtnTextActive: {
-    color: '#ffffff',
-    fontWeight: 'bold',
+  segmentTextActive: {
+    color: colors.onPrimaryContainer,
   },
   logoutBtn: {
-    backgroundColor: '#f9dedc',
-    borderWidth: 1,
-    borderColor: '#f2b8b5',
-    borderRadius: 14,
-    paddingVertical: 12,
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 6,
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: colors.dangerSurface,
+    borderRadius: m3Shape.full,
+    paddingVertical: 14,
   },
   logoutText: {
-    color: '#b3261e',
-    fontSize: 12,
-    fontWeight: 'bold',
+    ...m3Typography.labelLarge,
+    color: colors.danger,
   },
   appVersion: {
-    fontSize: 10,
-    color: '#79747e',
+    ...m3Typography.bodySmall,
+    fontSize: 11,
+    color: colors.onSurfaceVariant,
     textAlign: 'center',
-    marginTop: 8,
+    marginTop: 2,
   },
 });
-

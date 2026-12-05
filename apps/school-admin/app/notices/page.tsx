@@ -105,9 +105,6 @@ export default function SchoolNoticesPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#dadce0]">
         <div>
           <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Notices & Circular Broadcast</h1>
-          <p className="text-sm text-[#5f6368] mt-1">
-            Publish school circulars, weather alerts, and emergency notifications directly as push notifications to connected parent accounts.
-          </p>
         </div>
 
         <button
@@ -138,8 +135,17 @@ export default function SchoolNoticesPage() {
 
       {/* Compose Modal */}
       {showComposeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-2xl space-y-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowComposeModal(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-google-modal space-y-4"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
               <h2 className="text-base font-medium text-[#202124]">Compose School Circular</h2>
               <button
@@ -163,7 +169,9 @@ export default function SchoolNoticesPage() {
                   <label className="text-xs font-medium text-[#5f6368]">Target Audience</label>
                   <select
                     value={audience}
-                    onChange={(e) => setAudience(e.target.value as any)}
+                    onChange={(e) =>
+                      setAudience(e.target.value as 'ALL' | 'PRIMARY' | 'SECONDARY' | 'STAFF')
+                    }
                     className="px-3 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/20 focus:border-[#1a73e8]"
                   >
                     <option value="ALL">All School (Grades 1-13)</option>
@@ -177,7 +185,9 @@ export default function SchoolNoticesPage() {
                   <label className="text-xs font-medium text-[#5f6368]">Alert Priority</label>
                   <select
                     value={priority}
-                    onChange={(e) => setPriority(e.target.value as any)}
+                    onChange={(e) =>
+                      setPriority(e.target.value as 'NORMAL' | 'URGENT' | 'EMERGENCY')
+                    }
                     className="px-3 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/20 focus:border-[#1a73e8]"
                   >
                     <option value="NORMAL">Normal Notice</option>

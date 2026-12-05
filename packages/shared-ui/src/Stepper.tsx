@@ -28,9 +28,9 @@ export const Stepper: React.FC<StepperProps> = ({ steps, currentStep, className 
               <span
                 className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium transition-all ${
                   isCompleted
-                    ? 'bg-[#137333] text-white shadow-xs'
+                    ? 'bg-[#137333] text-white shadow-sm'
                     : isActive
-                    ? 'bg-[#1a73e8] text-white ring-4 ring-[#e8f0fe] shadow-xs'
+                    ? 'bg-[#1a73e8] text-white ring-4 ring-[#e8f0fe] shadow-sm'
                     : 'bg-[#f1f3f4] text-[#5f6368]'
                 }`}
               >

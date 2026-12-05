@@ -173,9 +173,6 @@ export default function StudentsDirectoryPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
         <div>
           <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Student Directory</h1>
-          <p className="text-sm text-[#5f6368]">
-            Complete institutional enrollment registry across Grades 01 through 13.
-          </p>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
@@ -256,8 +253,17 @@ export default function StudentsDirectoryPage() {
 
       {/* Add Student Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-2xl space-y-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowAddModal(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-google-modal space-y-4"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
               <h2 className="text-base font-medium text-[#202124]">Enroll New Student</h2>
               <button

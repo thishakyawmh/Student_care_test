@@ -8,7 +8,6 @@ interface Division {
   id: 'primary' | 'secondary' | 'tertiary';
   name: string;
   gradesSpan: string;
-  description: string;
   grades: number[];
   classCount: number;
   studentCount: number;
@@ -22,7 +21,6 @@ const DIVISIONS: Division[] = [
     id: 'primary',
     name: 'Primary',
     gradesSpan: 'Grades 01 – 05',
-    description: 'Foundational early childhood learning and primary school curriculum.',
     grades: [1, 2, 3, 4, 5],
     classCount: 30,
     studentCount: 1200,
@@ -34,7 +32,6 @@ const DIVISIONS: Division[] = [
     id: 'secondary',
     name: 'Secondary',
     gradesSpan: 'Grades 06 – 11',
-    description: 'Junior secondary education and G.C.E. Ordinary Level academic preparation.',
     grades: [6, 7, 8, 9, 10, 11],
     classCount: 36,
     studentCount: 1540,
@@ -46,7 +43,6 @@ const DIVISIONS: Division[] = [
     id: 'tertiary',
     name: 'Tertiary',
     gradesSpan: 'Grades 12 – 13',
-    description: 'Collegiate senior secondary and G.C.E. Advanced Level specialized streams.',
     grades: [12, 13],
     classCount: 12,
     studentCount: 710,
@@ -166,6 +162,13 @@ function ManageClassesContent() {
     );
   }, [activeClassId, activeGradeNum, currentGradeClasses]);
 
+  // Keep local drilldown state synchronized with browser Back/Forward URL updates
+  useEffect(() => {
+    setLocalDivision(urlDivision);
+    setLocalGrade(urlGrade);
+    setLocalClass(urlClass);
+  }, [urlDivision, urlGrade, urlClass]);
+
   // Sync settings when active classroom changes
   useEffect(() => {
     if (activeClassData) {
@@ -188,6 +191,21 @@ function ManageClassesContent() {
 
   // Notices Tab State
   const [showNoticeModal, setShowNoticeModal] = useState(false);
+
+  // Close open modals on Escape key
+  useEffect(() => {
+    if (!showNoticeModal && !studentToAdjust && !editingClass && !classToDelete) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowNoticeModal(false);
+        setStudentToAdjust(null);
+        setEditingClass(null);
+        setClassToDelete(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showNoticeModal, studentToAdjust, editingClass, classToDelete]);
   const [newNoticeTitle, setNewNoticeTitle] = useState('');
   const [newNoticeContent, setNewNoticeContent] = useState('');
   const [classNotices, setClassNotices] = useState([
@@ -215,153 +233,173 @@ function ManageClassesContent() {
   const [settingsRoom, setSettingsRoom] = useState('Room 204');
   const [settingsMedium, setSettingsMedium] = useState('Sinhala Medium');
 
-  // Mock Class Students Roster
-  const [classStudents, setClassStudents] = useState<ClassStudentItem[]>([
-    {
-      id: 'stu-c1',
-      rollNo: 1,
-      admissionNo: 'AC-2021-4892',
-      name: 'Liam Chen Silva',
-      gender: 'MALE',
-      status: 'PRESENT' as const,
-      arrivalTime: '07:12 AM',
-      departureTime: '01:35 PM',
-      parentNotified: true,
-      guardianName: 'Sunil Shantha Silva',
-      guardianPhone: '+94 77 345 6789',
-      attendanceRate: 96.5,
-      mathMark: 92,
-      scienceMark: 88,
-      englishMark: 95,
-      sinhalaMark: 84,
-    },
-    {
-      id: 'stu-c2',
-      rollNo: 2,
-      admissionNo: 'AC-2021-4888',
-      name: 'Dineth Jayawardena',
-      gender: 'MALE',
-      status: 'PRESENT' as const,
-      arrivalTime: '07:15 AM',
-      departureTime: null,
-      parentNotified: true,
-      guardianName: 'Nalini Jayawardena',
-      guardianPhone: '+94 71 223 9988',
-      attendanceRate: 94.0,
-      mathMark: 85,
-      scienceMark: 90,
-      englishMark: 88,
-      sinhalaMark: 82,
-    },
-    {
-      id: 'stu-c3',
-      rollNo: 3,
-      admissionNo: 'AC-2021-4905',
-      name: 'Ravindu Vaas Perera',
-      gender: 'MALE',
-      status: 'PRESENT' as const,
-      arrivalTime: '07:18 AM',
-      departureTime: '01:38 PM',
-      parentNotified: true,
-      guardianName: 'Chaminda Vaas Perera',
-      guardianPhone: '+94 77 999 8877',
-      attendanceRate: 98.2,
-      mathMark: 98,
-      scienceMark: 94,
-      englishMark: 91,
-      sinhalaMark: 89,
-    },
-    {
-      id: 'stu-c4',
-      rollNo: 4,
-      admissionNo: 'AC-2021-4871',
-      name: 'Kusal Mendis Gunaratne',
-      gender: 'MALE',
-      status: 'LATE' as const,
-      arrivalTime: '07:44 AM',
-      departureTime: null,
-      parentNotified: true,
-      guardianName: 'Gamini Gunaratne',
-      guardianPhone: '+94 77 111 2233',
-      attendanceRate: 91.2,
-      mathMark: 74,
-      scienceMark: 81,
-      englishMark: 80,
-      sinhalaMark: 76,
-    },
-    {
-      id: 'stu-c5',
-      rollNo: 5,
-      admissionNo: 'AC-2021-4920',
-      name: 'Thilina Bandara',
-      gender: 'MALE',
-      status: 'ABSENT' as const,
-      arrivalTime: null,
-      departureTime: null,
-      parentNotified: true,
-      guardianName: 'Upul Bandara',
-      guardianPhone: '+94 72 333 4455',
-      attendanceRate: 88.5,
-      mathMark: 66,
-      scienceMark: 70,
-      englishMark: 72,
-      sinhalaMark: 68,
-    },
-    {
-      id: 'stu-c6',
-      rollNo: 6,
-      admissionNo: 'AC-2021-4912',
-      name: 'Sahan Wijesinghe',
-      gender: 'MALE',
-      status: 'PRESENT' as const,
-      arrivalTime: '07:22 AM',
-      departureTime: '01:40 PM',
-      parentNotified: true,
-      guardianName: 'Priyantha Wijesinghe',
-      guardianPhone: '+94 76 444 5566',
-      attendanceRate: 97.1,
-      mathMark: 88,
-      scienceMark: 86,
-      englishMark: 85,
-      sinhalaMark: 90,
-    },
-    {
-      id: 'stu-c7',
-      rollNo: 7,
-      admissionNo: 'AC-2021-4899',
-      name: 'Kevin Fernando',
-      gender: 'MALE',
-      status: 'PRESENT' as const,
-      arrivalTime: '07:25 AM',
-      departureTime: null,
-      parentNotified: true,
-      guardianName: 'Rohan Fernando',
-      guardianPhone: '+94 75 555 6677',
-      attendanceRate: 93.4,
-      mathMark: 79,
-      scienceMark: 83,
-      englishMark: 82,
-      sinhalaMark: 80,
-    },
-    {
-      id: 'stu-c8',
-      rollNo: 8,
-      admissionNo: 'AC-2021-4933',
-      name: 'Nethmina Alwis',
-      gender: 'MALE',
-      status: 'PRESENT' as const,
-      arrivalTime: '07:29 AM',
-      departureTime: '01:42 PM',
-      parentNotified: true,
-      guardianName: 'Sarath Alwis',
-      guardianPhone: '+94 70 666 7788',
-      attendanceRate: 95.0,
-      mathMark: 84,
-      scienceMark: 87,
-      englishMark: 86,
-      sinhalaMark: 85,
-    },
-  ]);
+  // Class-specific mock students roster stored per classroom ID
+  const [studentsByClass, setStudentsByClass] = useState<Record<string, ClassStudentItem[]>>({});
+
+  const getDefaultClassStudents = (classId: string, gradeNum: number): ClassStudentItem[] => {
+    const baseStudents: ClassStudentItem[] = [
+      {
+        id: 'stu-c1',
+        rollNo: 1,
+        admissionNo: `AC-${2026 - gradeNum}-4892`,
+        name: 'Liam Chen Silva',
+        gender: 'MALE',
+        status: 'PRESENT',
+        arrivalTime: '07:12 AM',
+        departureTime: '01:35 PM',
+        parentNotified: true,
+        guardianName: 'Sunil Shantha Silva',
+        guardianPhone: '+94 77 345 6789',
+        attendanceRate: 96.5,
+        mathMark: 92,
+        scienceMark: 88,
+        englishMark: 95,
+        sinhalaMark: 84,
+      },
+      {
+        id: 'stu-c2',
+        rollNo: 2,
+        admissionNo: `AC-${2026 - gradeNum}-4888`,
+        name: 'Dineth Jayawardena',
+        gender: 'MALE',
+        status: 'PRESENT',
+        arrivalTime: '07:15 AM',
+        departureTime: null,
+        parentNotified: true,
+        guardianName: 'Nalini Jayawardena',
+        guardianPhone: '+94 71 223 9988',
+        attendanceRate: 94.0,
+        mathMark: 85,
+        scienceMark: 90,
+        englishMark: 88,
+        sinhalaMark: 82,
+      },
+      {
+        id: 'stu-c3',
+        rollNo: 3,
+        admissionNo: `AC-${2026 - gradeNum}-4905`,
+        name: 'Ravindu Vaas Perera',
+        gender: 'MALE',
+        status: 'PRESENT',
+        arrivalTime: '07:18 AM',
+        departureTime: '01:38 PM',
+        parentNotified: true,
+        guardianName: 'Chaminda Vaas Perera',
+        guardianPhone: '+94 77 999 8877',
+        attendanceRate: 98.2,
+        mathMark: 98,
+        scienceMark: 94,
+        englishMark: 91,
+        sinhalaMark: 89,
+      },
+      {
+        id: 'stu-c4',
+        rollNo: 4,
+        admissionNo: `AC-${2026 - gradeNum}-4871`,
+        name: 'Kusal Mendis Gunaratne',
+        gender: 'MALE',
+        status: 'LATE',
+        arrivalTime: '07:44 AM',
+        departureTime: null,
+        parentNotified: true,
+        guardianName: 'Gamini Gunaratne',
+        guardianPhone: '+94 77 111 2233',
+        attendanceRate: 91.2,
+        mathMark: 74,
+        scienceMark: 81,
+        englishMark: 80,
+        sinhalaMark: 76,
+      },
+      {
+        id: 'stu-c5',
+        rollNo: 5,
+        admissionNo: `AC-${2026 - gradeNum}-4920`,
+        name: 'Thilina Bandara',
+        gender: 'MALE',
+        status: 'ABSENT',
+        arrivalTime: null,
+        departureTime: null,
+        parentNotified: true,
+        guardianName: 'Upul Bandara',
+        guardianPhone: '+94 72 333 4455',
+        attendanceRate: 88.5,
+        mathMark: 66,
+        scienceMark: 70,
+        englishMark: 72,
+        sinhalaMark: 68,
+      },
+      {
+        id: 'stu-c6',
+        rollNo: 6,
+        admissionNo: `AC-${2026 - gradeNum}-4912`,
+        name: 'Sahan Wijesinghe',
+        gender: 'MALE',
+        status: 'PRESENT',
+        arrivalTime: '07:22 AM',
+        departureTime: '01:40 PM',
+        parentNotified: true,
+        guardianName: 'Priyantha Wijesinghe',
+        guardianPhone: '+94 76 444 5566',
+        attendanceRate: 97.1,
+        mathMark: 88,
+        scienceMark: 86,
+        englishMark: 85,
+        sinhalaMark: 90,
+      },
+      {
+        id: 'stu-c7',
+        rollNo: 7,
+        admissionNo: `AC-${2026 - gradeNum}-4899`,
+        name: 'Kevin Fernando',
+        gender: 'MALE',
+        status: 'PRESENT',
+        arrivalTime: '07:25 AM',
+        departureTime: null,
+        parentNotified: true,
+        guardianName: 'Rohan Fernando',
+        guardianPhone: '+94 75 555 6677',
+        attendanceRate: 93.4,
+        mathMark: 79,
+        scienceMark: 83,
+        englishMark: 82,
+        sinhalaMark: 80,
+      },
+      {
+        id: 'stu-c8',
+        rollNo: 8,
+        admissionNo: `AC-${2026 - gradeNum}-4933`,
+        name: 'Nethmina Alwis',
+        gender: 'MALE',
+        status: 'PRESENT',
+        arrivalTime: '07:29 AM',
+        departureTime: '01:42 PM',
+        parentNotified: true,
+        guardianName: 'Sarath Alwis',
+        guardianPhone: '+94 70 666 7788',
+        attendanceRate: 95.0,
+        mathMark: 84,
+        scienceMark: 87,
+        englishMark: 86,
+        sinhalaMark: 85,
+      },
+    ];
+    // Deterministic class-specific offset so sections show distinct student order & scores
+    const seed = classId.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const offset = seed % baseStudents.length;
+    const rotated = [...baseStudents.slice(offset), ...baseStudents.slice(0, offset)];
+    return rotated.map((student, idx) => ({
+      ...student,
+      id: `${classId}-stu-${idx + 1}`,
+      rollNo: idx + 1,
+      mathMark: Math.min(99, Math.max(55, student.mathMark + ((seed + idx) % 7) - 3)),
+      scienceMark: Math.min(99, Math.max(55, student.scienceMark + ((seed + idx * 2) % 7) - 3)),
+    }));
+  };
+
+  const classStudents = useMemo(() => {
+    if (!activeClassData || !activeGradeNum) return [];
+    return studentsByClass[activeClassData.id] || getDefaultClassStudents(activeClassData.id, activeGradeNum);
+  }, [activeClassData, activeGradeNum, studentsByClass]);
 
   // Students Tab Search State
   const [rosterSearch, setRosterSearch] = useState('');
@@ -470,19 +508,18 @@ function ManageClassesContent() {
   };
 
   const handleSaveAttendanceAdjustment = () => {
-    if (!studentToAdjust) return;
+    if (!studentToAdjust || !activeClassData) return;
 
-    setClassStudents((prev) =>
-      prev.map((s) =>
-        s.id === studentToAdjust.id
-          ? {
+    const updatedRoster = classStudents.map((s) =>
+      s.id === studentToAdjust.id
+        ? {
             ...s,
             status: adjustedStatus,
             arrivalTime: adjustedStatus === 'ABSENT' ? null : s.arrivalTime || '07:30 AM',
           }
-          : s
-      )
+        : s
     );
+    setStudentsByClass((prev) => ({ ...prev, [activeClassData.id]: updatedRoster }));
     setToastMessage(`Attendance adjusted for ${studentToAdjust.name}. Parent app notified.`);
     setStudentToAdjust(null);
     setTimeout(() => setToastMessage(null), 3500);
@@ -580,7 +617,7 @@ function ManageClassesContent() {
               </div>
             )}
 
-            <h1 className="text-2xl font-bold text-[#202124] mt-3.5 tracking-tight">
+            <h1 className={`text-2xl font-bold text-[#202124] tracking-tight ${activeDivisionData ? 'mt-3.5' : ''}`}>
               {!activeDivisionData
                 ? 'Manage Classes'
                 : !activeGradeNum
@@ -630,7 +667,6 @@ function ManageClassesContent() {
                 <h2 className="text-xl font-normal text-[#202124] group-hover:text-[#1a73e8] transition-colors">
                   {div.name}
                 </h2>
-                <p className="text-xs text-[#5f6368] mt-2 leading-relaxed">{div.description}</p>
               </div>
 
               <div className="pt-5 mt-6 border-t border-[#f1f3f4] flex items-center justify-between">
@@ -786,61 +822,69 @@ function ManageClassesContent() {
         <div className="space-y-6">
           {/* Top Navigation Chips */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            {[
-              {
-                id: 'attendance',
-                label: 'Attendance',
-                icon: (
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                  </svg>
-                ),
-              },
-              {
-                id: 'grades',
-                label: 'Grades',
-                icon: (
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                  </svg>
-                ),
-              },
-              {
-                id: 'notices',
-                label: 'Notices',
-                badge: classNotices.length,
-                icon: (
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                  </svg>
-                ),
-              },
-              {
-                id: 'students',
-                label: 'Students',
-                badge: classStudents.length,
-                icon: (
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                  </svg>
-                ),
-              },
-              {
-                id: 'settings',
-                label: 'Class Settings',
-                icon: (
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                ),
-              },
-            ].map((tab) => {
+            {(
+              [
+                {
+                  id: 'attendance',
+                  label: 'Attendance',
+                  icon: (
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                  ),
+                },
+                {
+                  id: 'grades',
+                  label: 'Grades',
+                  icon: (
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                  ),
+                },
+                {
+                  id: 'notices',
+                  label: 'Notices',
+                  badge: classNotices.length,
+                  icon: (
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                  ),
+                },
+                {
+                  id: 'students',
+                  label: 'Students',
+                  badge: classStudents.length,
+                  icon: (
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                  ),
+                },
+                {
+                  id: 'settings',
+                  label: 'Class Settings',
+                  icon: (
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  ),
+                },
+              ] satisfies Array<{
+                id: 'attendance' | 'grades' | 'notices' | 'students' | 'settings';
+                label: string;
+                badge?: number;
+                icon: React.ReactNode;
+              }>
+            ).map((tab) => {
               const isActive = activeClassTab === tab.id;
               return (
                 <button
+                  type="button"
                   key={tab.id}
-                  onClick={() => setActiveClassTab(tab.id as any)}
+                  onClick={() => setActiveClassTab(tab.id)}
                   className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full font-medium text-xs sm:text-sm transition-all cursor-pointer select-none border ${isActive
                     ? 'bg-[#1a73e8] text-white border-[#1a73e8] shadow-sm'
                     : 'bg-white text-[#5f6368] border-[#dadce0] hover:bg-[#f8f9fa] hover:text-[#202124] hover:border-[#c6c8cc]'
@@ -1362,8 +1406,17 @@ function ManageClassesContent() {
 
           {/* Post Notice Modal */}
           {showNoticeModal && (
-            <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-[#dadce0]">
+            <div
+              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setShowNoticeModal(false);
+              }}
+            >
+              <div
+                role="dialog"
+                aria-modal="true"
+                className="bg-white rounded-3xl max-w-md w-full p-6 shadow-google-modal border border-[#dadce0]"
+              >
                 <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
                   <h2 className="text-lg font-normal text-[#202124]">Post Notice to {activeClassData?.name}</h2>
                   <button
@@ -1421,8 +1474,17 @@ function ManageClassesContent() {
 
           {/* Adjust Attendance Modal */}
           {studentToAdjust && (
-            <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-[#dadce0]">
+            <div
+              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setStudentToAdjust(null);
+              }}
+            >
+              <div
+                role="dialog"
+                aria-modal="true"
+                className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-google-modal border border-[#dadce0]"
+              >
                 <h2 className="text-lg font-normal text-[#202124]">Adjust Attendance Status</h2>
                 <p className="text-xs text-[#5f6368] mt-1">
                   Student: <strong className="text-[#202124]">{studentToAdjust.name}</strong> (#{studentToAdjust.rollNo})
@@ -1469,7 +1531,7 @@ function ManageClassesContent() {
 
           {/* Toast Notification */}
           {toastMessage && (
-            <div className="fixed bottom-6 right-6 z-50 p-3.5 px-4 bg-[#202124] text-white text-xs font-medium rounded-2xl shadow-lg flex items-center gap-3 animate-fade-in">
+            <div className="fixed bottom-6 right-6 z-50 p-3.5 px-4 bg-[#202124] text-white text-xs font-medium rounded-2xl shadow-lg flex items-center gap-3">
               <span>{toastMessage}</span>
               <button onClick={() => setToastMessage(null)} className="text-[#9aa0a6] hover:text-white ml-2">
                 ✕
@@ -1479,8 +1541,17 @@ function ManageClassesContent() {
 
           {/* Edit Classroom Modal */}
           {editingClass && (
-            <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-[#dadce0]">
+            <div
+              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setEditingClass(null);
+              }}
+            >
+              <div
+                role="dialog"
+                aria-modal="true"
+                className="bg-white rounded-3xl max-w-md w-full p-6 shadow-google-modal border border-[#dadce0]"
+              >
                 <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
                   <h2 className="text-lg font-normal text-[#202124]">Edit Classroom</h2>
                   <button
@@ -1549,8 +1620,17 @@ function ManageClassesContent() {
 
           {/* Delete Confirmation Modal */}
           {classToDelete && (
-            <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-[#dadce0]">
+            <div
+              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setClassToDelete(null);
+              }}
+            >
+              <div
+                role="dialog"
+                aria-modal="true"
+                className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-google-modal border border-[#dadce0]"
+              >
                 <h2 className="text-lg font-normal text-[#202124]">Delete Classroom Section?</h2>
                 <p className="text-xs text-[#5f6368] mt-2 leading-relaxed">
                   Are you sure you want to delete classroom section <strong className="text-[#202124]">{classToDelete.name}</strong>? This will unassign enrolled students from this stream.

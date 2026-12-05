@@ -88,7 +88,7 @@ export default function AssessmentsPage() {
     const newAsm: AssessmentRecord = {
       id: `asm-${Date.now()}`,
       title: newTitle.trim(),
-      term: selectedTerm as any,
+      term: selectedTerm as AssessmentRecord['term'],
       academicYear: 2026,
       grade: newGrade,
       subject: newSubject,
@@ -188,9 +188,6 @@ export default function AssessmentsPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
         <div>
           <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Assessments & Mark Entry</h1>
-          <p className="text-sm text-[#5f6368]">
-            Record term evaluation marks, compute distinction grades, and publish digital report cards.
-          </p>
         </div>
 
         <button
@@ -238,8 +235,17 @@ export default function AssessmentsPage() {
 
       {/* Mark Entry Modal */}
       {showMarkEntryModal && selectedAssessment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-2xl max-h-[85vh] p-6 shadow-2xl flex flex-col gap-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowMarkEntryModal(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-2xl max-h-[85vh] p-6 shadow-google-modal flex flex-col gap-4"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
               <div>
                 <h2 className="text-base font-medium text-[#202124]">
@@ -315,8 +321,17 @@ export default function AssessmentsPage() {
 
       {/* Create Assessment Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-md p-6 shadow-2xl space-y-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowCreateModal(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-md p-6 shadow-google-modal space-y-4"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
               <h2 className="text-base font-medium text-[#202124]">Create New Assessment</h2>
               <button

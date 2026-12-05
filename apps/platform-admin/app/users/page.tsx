@@ -9,6 +9,9 @@ export default function PlatformUsersPage() {
   const [search, setSearch] = useState('');
   const [selectedRole, setSelectedRole] = useState('ALL');
   const [showInviteModal, setShowInviteModal] = useState(false);
+  const [managingUser, setManagingUser] = useState<PlatformUserItem | null>(null);
+  const [manageRole, setManageRole] = useState<PlatformUserItem['role']>('PLATFORM_ADMIN');
+  const [manageStatus, setManageStatus] = useState<PlatformUserItem['status']>('ACTIVE');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Invite Form State
@@ -117,7 +120,12 @@ export default function PlatformUsersPage() {
       align: 'right',
       render: (u) => (
         <button
-          onClick={() => alert(`Permissions modal for ${u.name} opened.`)}
+          type="button"
+          onClick={() => {
+            setManagingUser(u);
+            setManageRole(u.role);
+            setManageStatus(u.status);
+          }}
           className="px-3 py-1 text-xs font-medium text-[#1a73e8] bg-[#e8f0fe] hover:bg-[#d2e3fc] rounded-full transition-colors"
         >
           Manage
@@ -230,11 +238,25 @@ export default function PlatformUsersPage() {
 
       {/* Invite Modal */}
       {showInviteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-2xl space-y-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowInviteModal(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="invite-admin-title"
+            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-google-modal space-y-4"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
-              <h2 className="text-base font-medium text-[#202124]">Invite Platform Administrator</h2>
+              <h2 id="invite-admin-title" className="text-base font-medium text-[#202124]">
+                Invite Platform Administrator
+              </h2>
               <button
+                type="button"
+                aria-label="Close modal"
                 onClick={() => setShowInviteModal(false)}
                 className="text-[#5f6368] hover:text-[#202124] p-1 rounded-full hover:bg-[#f1f3f4]"
               >
@@ -269,7 +291,7 @@ export default function PlatformUsersPage() {
                   <label className="text-xs font-medium text-[#5f6368]">Assigned Role</label>
                   <select
                     value={inviteRole}
-                    onChange={(e) => setInviteRole(e.target.value as any)}
+                    onChange={(e) => setInviteRole(e.target.value as PlatformUserItem['role'])}
                     className="px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
                   >
                     <option value="PLATFORM_ADMIN">Platform Administrator</option>
@@ -310,6 +332,92 @@ export default function PlatformUsersPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Manage User Permissions Modal */}
+      {managingUser && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setManagingUser(null);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="manage-user-title"
+            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-md p-6 shadow-google-modal space-y-4"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
+              <div>
+                <h2 id="manage-user-title" className="text-base font-medium text-[#202124]">
+                  Manage User Permissions
+                </h2>
+                <p className="text-xs text-[#5f6368] mt-0.5">{managingUser.name} ({managingUser.email})</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close modal"
+                onClick={() => setManagingUser(null)}
+                className="text-[#5f6368] hover:text-[#202124] p-1 rounded-full hover:bg-[#f1f3f4]"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="space-y-3 text-xs">
+              <div className="flex flex-col gap-1.5">
+                <label className="font-medium text-[#5f6368]">Assigned Role</label>
+                <select
+                  value={manageRole}
+                  onChange={(e) => setManageRole(e.target.value as PlatformUserItem['role'])}
+                  className="px-3.5 py-2 bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1a73e8]"
+                >
+                  <option value="PLATFORM_ADMIN">Platform Administrator</option>
+                  <option value="AUDITOR">Quality Auditor</option>
+                  <option value="SUPPORT_AGENT">Support Specialist</option>
+                  <option value="SUPER_ADMIN">Super Administrator</option>
+                </select>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="font-medium text-[#5f6368]">Account Status</label>
+                <select
+                  value={manageStatus}
+                  onChange={(e) => setManageStatus(e.target.value as PlatformUserItem['status'])}
+                  className="px-3.5 py-2 bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1a73e8]"
+                >
+                  <option value="ACTIVE">Active</option>
+                  <option value="INVITED">Invited</option>
+                  <option value="DISABLED">Disabled</option>
+                </select>
+              </div>
+            </div>
+            <div className="pt-4 border-t border-[#dadce0] flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setManagingUser(null)}
+                className="px-4 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setUsers((prev) =>
+                    prev.map((item) =>
+                      item.id === managingUser.id ? { ...item, role: manageRole, status: manageStatus } : item
+                    )
+                  );
+                  setToastMessage(`Updated role & status for ${managingUser.name}.`);
+                  setManagingUser(null);
+                  setTimeout(() => setToastMessage(null), 4000);
+                }}
+                className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
+              >
+                Save Changes
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -62,7 +62,10 @@ export default function RegisterSchoolPage() {
     { title: 'Review & Confirm', description: 'Verify accreditation' },
   ];
 
-  const updateField = (field: keyof RegistrationFormData, value: any) => {
+  const updateField = <K extends keyof RegistrationFormData>(
+    field: K,
+    value: RegistrationFormData[K]
+  ) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => {

@@ -10,19 +10,19 @@ export default function StudentProfilePage() {
   const params = useParams();
   const studentId = params?.id as string;
   const decodedId = decodeURIComponent(studentId || '').trim();
-  const student =
-    mockStudents.find(
-      (s) =>
-        s.admissionNo.toLowerCase() === decodedId.toLowerCase() ||
-        s.id.toLowerCase() === decodedId.toLowerCase()
-    ) || mockStudents[0];
+  const student = mockStudents.find(
+    (s) =>
+      s.admissionNo.toLowerCase() === decodedId.toLowerCase() ||
+      s.id.toLowerCase() === decodedId.toLowerCase()
+  );
 
   const [activeTab, setActiveTab] = useState<'attendance' | 'grades' | 'student-details' | 'guardian-details'>('attendance');
   const [selectedTerm, setSelectedTerm] = useState<'term1' | 'term2' | 'term3'>('term1');
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Dynamic Calendar Navigation State (Default to current month: February 2026)
-  const [calendarYear, setCalendarYear] = useState(2026);
-  const [calendarMonth, setCalendarMonth] = useState(1); // 0 = Jan, 1 = Feb
+  const now = new Date();
+  const [calendarYear, setCalendarYear] = useState(now.getFullYear());
+  const [calendarMonth, setCalendarMonth] = useState(now.getMonth());
 
   const monthNames = [
     'January', 'February', 'March', 'April', 'May', 'June',
@@ -48,9 +48,27 @@ export default function StudentProfilePage() {
   };
 
   const handleTodayMonth = () => {
-    setCalendarYear(2026);
-    setCalendarMonth(1);
+    const current = new Date();
+    setCalendarYear(current.getFullYear());
+    setCalendarMonth(current.getMonth());
   };
+
+  if (!student) {
+    return (
+      <div className="bg-white rounded-2xl border border-[#dadce0] p-8 text-center space-y-4 max-w-lg mx-auto my-12">
+        <h1 className="text-xl font-medium text-[#202124]">Student Not Found</h1>
+        <p className="text-sm text-[#5f6368]">
+          No student record matches <span className="font-mono text-[#202124]">{decodedId}</span>.
+        </p>
+        <Link
+          href="/students"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors"
+        >
+          Back to Student Directory
+        </Link>
+      </div>
+    );
+  }
 
   // Dynamic Calendar computation for active month & year
   const firstDayOfWeek = new Date(calendarYear, calendarMonth, 1).getDay(); // 0 = Sun
@@ -231,13 +249,31 @@ export default function StudentProfilePage() {
 
         <div className="flex items-center gap-2">
           <button
-            onClick={() => alert(`Official Report Card for ${student.name} downloaded as PDF.`)}
+            type="button"
+            onClick={() => {
+              setToastMessage(`Report card summary prepared for ${student.name}.`);
+              setTimeout(() => setToastMessage(null), 3500);
+            }}
             className="px-5 py-2.5 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
           >
             Download Report
           </button>
         </div>
       </div>
+
+      {toastMessage && (
+        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
+          <span>{toastMessage}</span>
+          <button
+            type="button"
+            aria-label="Dismiss notification"
+            onClick={() => setToastMessage(null)}
+            className="text-[#1a73e8] hover:opacity-75"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {/* Metrics Row (Compact Stat Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -311,7 +347,8 @@ export default function StudentProfilePage() {
 
       {/* Material 3 Choice Chips Navigation (Matching Academics Tab Design) */}
       <div className="flex flex-wrap items-center gap-2.5">
-        {[
+        {(
+          [
           {
             key: 'attendance',
             label: 'Attendance',
@@ -348,17 +385,18 @@ export default function StudentProfilePage() {
               </svg>
             ),
           },
-        ].map((tab) => {
+          ] as const
+        ).map((tab) => {
           const isActive = activeTab === tab.key;
           return (
             <button
+              type="button"
               key={tab.key}
-              onClick={() => setActiveTab(tab.key as any)}
-              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full font-medium text-xs sm:text-sm transition-all cursor-pointer select-none border ${
-                isActive
+              onClick={() => setActiveTab(tab.key)}
+              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full font-medium text-xs sm:text-sm transition-all cursor-pointer select-none border ${isActive
                   ? 'bg-[#1a73e8] text-white border-[#1a73e8] shadow-sm'
                   : 'bg-white text-[#5f6368] border-[#dadce0] hover:bg-[#f8f9fa] hover:text-[#202124] hover:border-[#c6c8cc]'
-              }`}
+                }`}
             >
               <span className={`transition-colors ${isActive ? 'text-white' : 'text-[#5f6368] group-hover:text-[#202124]'}`}>
                 {tab.icon}
@@ -383,7 +421,7 @@ export default function StudentProfilePage() {
                   type="button"
                   onClick={handlePrevMonth}
                   title="Previous Month"
-                  className="p-1.5 rounded-md hover:bg-white hover:shadow-xs text-[#5f6368] hover:text-[#202124] transition-all cursor-pointer"
+                  className="p-1.5 rounded-md hover:bg-white hover:shadow-sm text-[#5f6368] hover:text-[#202124] transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -392,7 +430,7 @@ export default function StudentProfilePage() {
                 <button
                   type="button"
                   onClick={handleTodayMonth}
-                  className="px-2.5 py-1 text-xs font-medium rounded-md hover:bg-white hover:shadow-xs text-[#3c4043] transition-all cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-medium rounded-md hover:bg-white hover:shadow-sm text-[#3c4043] transition-all cursor-pointer"
                 >
                   Today
                 </button>
@@ -400,7 +438,7 @@ export default function StudentProfilePage() {
                   type="button"
                   onClick={handleNextMonth}
                   title="Next Month"
-                  className="p-1.5 rounded-md hover:bg-white hover:shadow-xs text-[#5f6368] hover:text-[#202124] transition-all cursor-pointer"
+                  className="p-1.5 rounded-md hover:bg-white hover:shadow-sm text-[#5f6368] hover:text-[#202124] transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -478,9 +516,8 @@ export default function StudentProfilePage() {
                             ? `${monthNames[calendarMonth]} ${d.day}: Late Arrival (${d.time})`
                             : `${monthNames[calendarMonth]} ${d.day}: Absent (Unexcused)`
                     }
-                    className={`min-h-[58px] sm:min-h-[68px] p-1.5 sm:p-2 flex flex-col items-center justify-center transition-colors select-none ${
-                      d.isWeekend ? 'bg-[#f8f9fa]/70' : 'bg-white hover:bg-[#f1f3f4]/60'
-                    }`}
+                    className={`min-h-[58px] sm:min-h-[68px] p-1.5 sm:p-2 flex flex-col items-center justify-center transition-colors select-none ${d.isWeekend ? 'bg-[#f8f9fa]/70' : 'bg-white hover:bg-[#f1f3f4]/60'
+                      }`}
                   >
                     {d.isWeekend ? (
                       <span className="w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-medium text-[#9aa0a6]">
@@ -488,25 +525,22 @@ export default function StudentProfilePage() {
                       </span>
                     ) : d.status === 'PRESENT' ? (
                       <span
-                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#e6f4ea] text-[#137333] border border-[#ceead6] shadow-xs ${
-                          isToday ? 'ring-2 ring-[#1a73e8] ring-offset-1' : ''
-                        }`}
+                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#e6f4ea] text-[#137333] border border-[#ceead6] shadow-sm ${isToday ? 'ring-2 ring-[#1a73e8] ring-offset-1' : ''
+                          }`}
                       >
                         {d.day}
                       </span>
                     ) : d.status === 'LATE' ? (
                       <span
-                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#fef7e0] text-[#b06000] border border-[#feefc3] shadow-xs ${
-                          isToday ? 'ring-2 ring-[#1a73e8] ring-offset-1' : ''
-                        }`}
+                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#fef7e0] text-[#b06000] border border-[#feefc3] shadow-sm ${isToday ? 'ring-2 ring-[#1a73e8] ring-offset-1' : ''
+                          }`}
                       >
                         {d.day}
                       </span>
                     ) : (
                       <span
-                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#fce8e6] text-[#c5221f] border border-[#fad2cf] shadow-xs ${
-                          isToday ? 'ring-2 ring-[#1a73e8] ring-offset-1' : ''
-                        }`}
+                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#fce8e6] text-[#c5221f] border border-[#fad2cf] shadow-sm ${isToday ? 'ring-2 ring-[#1a73e8] ring-offset-1' : ''
+                          }`}
                       >
                         {d.day}
                       </span>
@@ -571,16 +605,19 @@ export default function StudentProfilePage() {
             <div className="flex items-center gap-2">
               <span className="text-xs font-medium text-[#5f6368]">Select Academic Term:</span>
               <div className="inline-flex p-1 bg-[#f1f3f4] rounded-full border border-[#dadce0]">
-                {[
-                  { id: 'term1', label: 'Term 1' },
-                  { id: 'term2', label: 'Term 2' },
-                  { id: 'term3', label: 'Term 3' },
-                ].map((t) => (
+                {(
+                  [
+                    { id: 'term1', label: 'Term 1' },
+                    { id: 'term2', label: 'Term 2' },
+                    { id: 'term3', label: 'Term 3' },
+                  ] as const
+                ).map((t) => (
                   <button
+                    type="button"
                     key={t.id}
-                    onClick={() => setSelectedTerm(t.id as any)}
+                    onClick={() => setSelectedTerm(t.id)}
                     className={`px-3.5 py-1 text-xs font-medium rounded-full transition-all cursor-pointer select-none ${selectedTerm === t.id
-                      ? 'bg-[#1a73e8] text-white shadow-xs'
+                      ? 'bg-[#1a73e8] text-white shadow-sm'
                       : 'text-[#5f6368] hover:text-[#202124]'
                       }`}
                   >

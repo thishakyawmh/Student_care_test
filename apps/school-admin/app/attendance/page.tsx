@@ -222,9 +222,6 @@ export default function DailyAttendancePage() {
               Live
             </span>
           </div>
-          <p className="text-sm text-[#5f6368] mt-1">
-            Real-time biometric fingerprint scanner records and verified parental push notification receipts.
-          </p>
         </div>
 
         {/* Date Selection Control in place of Tablet/Teacher Mode button (Simulate Scan removed) */}
@@ -463,8 +460,17 @@ export default function DailyAttendancePage() {
 
       {/* Pop-up Window: Change Status and Times */}
       {selectedRecordForAdjustment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-2xl space-y-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedRecordForAdjustment(null);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-google-modal space-y-4"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
               <div>
                 <h2 className="text-base font-medium text-[#202124]">Change Status & Scan Times</h2>
@@ -498,16 +504,18 @@ export default function DailyAttendancePage() {
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-medium text-[#5f6368]">Attendance Status *</label>
                 <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { value: 'PRESENT', label: 'Present (In School)' },
-                    { value: 'LATE', label: 'Late Arrival' },
-                    { value: 'EXCUSED', label: 'Excused Leave' },
-                    { value: 'ABSENT', label: 'Absent (Correction)' },
-                  ].map((opt) => (
+                  {(
+                    [
+                      { value: 'PRESENT', label: 'Present (In School)' },
+                      { value: 'LATE', label: 'Late Arrival' },
+                      { value: 'EXCUSED', label: 'Excused Leave' },
+                      { value: 'ABSENT', label: 'Absent (Correction)' },
+                    ] as const
+                  ).map((opt) => (
                     <button
                       key={opt.value}
                       type="button"
-                      onClick={() => setAdjustedStatus(opt.value as any)}
+                      onClick={() => setAdjustedStatus(opt.value)}
                       className={`p-2.5 rounded-xl border text-xs font-medium text-left transition-colors ${adjustedStatus === opt.value
                           ? 'border-[#1a73e8] bg-[#e8f0fe] text-[#1a73e8]'
                           : 'border-[#dadce0] bg-white text-[#202124] hover:bg-[#f8f9fa]'

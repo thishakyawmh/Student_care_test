@@ -102,9 +102,6 @@ export default function StaffDirectoryPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
         <div>
           <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Teaching & Academic Staff</h1>
-          <p className="text-sm text-[#5f6368]">
-            Ananda College academic staff roster, department heads, and subject allocations.
-          </p>
         </div>
 
         <button
@@ -156,8 +153,17 @@ export default function StaffDirectoryPage() {
 
       {/* Add Staff Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-md p-6 shadow-2xl space-y-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowAddModal(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-md p-6 shadow-google-modal space-y-4"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
               <h2 className="text-base font-medium text-[#202124]">Add Academic Staff Member</h2>
               <button

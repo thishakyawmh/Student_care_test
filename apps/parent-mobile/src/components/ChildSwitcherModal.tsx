@@ -7,7 +7,9 @@ import {
   StyleSheet,
   Pressable,
 } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
+import { m3Shape, m3Elevation, m3Typography, m3FontFamily } from '../theme/tokens';
 import { LinkedChild } from '../mock/parent-mock-data';
 
 interface ChildSwitcherModalProps {
@@ -39,19 +41,32 @@ export const ChildSwitcherModal: React.FC<ChildSwitcherModalProps> = ({
           <View style={styles.handle} />
 
           <View style={styles.header}>
-            <Text style={styles.title}>Select Student Profile</Text>
-            <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-              <Text style={styles.closeBtnText}>✕</Text>
+            <View style={styles.headerText}>
+              <Text style={styles.title}>Switch Student</Text>
+              <Text style={styles.subtitle}>
+                Select an enrolled child to update your view
+              </Text>
+            </View>
+            <TouchableOpacity
+              onPress={onClose}
+              style={styles.closeBtn}
+              accessibilityRole="button"
+              accessibilityLabel="Close student switcher"
+            >
+              <MaterialIcons name="close" size={20} color={colors.onSurfaceVariant} />
             </TouchableOpacity>
           </View>
-
-          <Text style={styles.subtitle}>
-            Switch dashboard context between your enrolled children:
-          </Text>
 
           <View style={styles.list}>
             {childrenList.map((child) => {
               const isSelected = child.id === selectedChildId;
+              const initials = child.name
+                .split(' ')
+                .slice(0, 2)
+                .map((p) => p[0])
+                .join('')
+                .toUpperCase();
+
               return (
                 <TouchableOpacity
                   key={child.id}
@@ -60,28 +75,27 @@ export const ChildSwitcherModal: React.FC<ChildSwitcherModalProps> = ({
                     onSelectChild(child.id);
                     onClose();
                   }}
-                  activeOpacity={0.7}
+                  activeOpacity={0.75}
                 >
-                  <View style={styles.avatar}>
-                    <Text style={styles.avatarText}>
-                      {child.name.substring(0, 2).toUpperCase()}
+                  <View style={[styles.avatar, isSelected && styles.avatarActive]}>
+                    <Text style={[styles.avatarText, isSelected && styles.avatarTextActive]}>
+                      {initials}
                     </Text>
                   </View>
 
                   <View style={styles.info}>
-                    <View style={styles.nameRow}>
-                      <Text style={styles.childName}>{child.name}</Text>
-                      {isSelected && (
-                        <View style={styles.activeBadge}>
-                          <Text style={styles.activeBadgeText}>Active</Text>
-                        </View>
-                      )}
-                    </View>
+                    <Text style={styles.childName}>{child.name}</Text>
                     <Text style={styles.schoolText}>{child.schoolName}</Text>
                     <Text style={styles.metaText}>
-                      {child.section} • Roll #{child.rollNo} • Adm: {child.admissionNo}
+                      {child.section} • Roll #{child.rollNo} • {child.admissionNo}
                     </Text>
                   </View>
+
+                  <MaterialIcons
+                    name={isSelected ? 'check-circle' : 'radio-button-unchecked'}
+                    size={22}
+                    color={isSelected ? colors.primary : colors.borderStrong}
+                  />
                 </TouchableOpacity>
               );
             })}
@@ -93,8 +107,10 @@ export const ChildSwitcherModal: React.FC<ChildSwitcherModalProps> = ({
               onClose();
               if (onLinkNewChild) onLinkNewChild();
             }}
+            activeOpacity={0.8}
           >
-            <Text style={styles.linkNewBtnText}>+ Link Another Student Profile</Text>
+            <MaterialIcons name="person-add-alt-1" size={18} color={colors.onPrimaryContainer} />
+            <Text style={styles.linkNewBtnText}>Link Another Student</Text>
           </TouchableOpacity>
         </Pressable>
       </Pressable>
@@ -105,126 +121,118 @@ export const ChildSwitcherModal: React.FC<ChildSwitcherModalProps> = ({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    backgroundColor: 'rgba(31, 31, 31, 0.4)',
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#ffffff',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    padding: 24,
-    paddingBottom: 36,
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: m3Shape.extraLarge,
+    borderTopRightRadius: m3Shape.extraLarge,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 32,
+    ...m3Elevation.level2,
   },
   handle: {
-    width: 40,
+    width: 32,
     height: 4,
-    backgroundColor: '#cac4d0',
+    backgroundColor: colors.borderStrong,
     borderRadius: 2,
     alignSelf: 'center',
     marginBottom: 16,
+    opacity: 0.45,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 6,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#1d1b20',
-  },
-  closeBtn: {
-    padding: 4,
-  },
-  closeBtnText: {
-    fontSize: 16,
-    color: '#79747e',
-  },
-  subtitle: {
-    fontSize: 12,
-    color: '#49454f',
+    alignItems: 'flex-start',
     marginBottom: 16,
   },
+  headerText: {
+    flex: 1,
+    gap: 2,
+  },
+  title: {
+    ...m3Typography.titleLarge,
+    color: colors.onSurface,
+  },
+  subtitle: {
+    ...m3Typography.bodyMedium,
+    color: colors.onSurfaceVariant,
+  },
+  closeBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.surfaceContainerLow,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   list: {
-    gap: 12,
+    gap: 10,
   },
   childCard: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 14,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#cac4d0',
-    backgroundColor: '#f7f2fa',
+    borderRadius: m3Shape.large,
+    backgroundColor: colors.surfaceContainerLow,
+    gap: 12,
   },
   childCardActive: {
-    borderColor: '#6750a4',
-    backgroundColor: '#eaddff',
+    backgroundColor: colors.secondaryContainer,
   },
   avatar: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#6750a4',
+    backgroundColor: colors.surfaceContainer,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 12,
+  },
+  avatarActive: {
+    backgroundColor: colors.primary,
   },
   avatarText: {
-    color: '#ffffff',
-    fontWeight: 'bold',
+    fontFamily: m3FontFamily.bold,
+    color: colors.onSurfaceVariant,
     fontSize: 14,
+  },
+  avatarTextActive: {
+    color: colors.onPrimary,
   },
   info: {
     flex: 1,
-  },
-  nameRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 2,
+    gap: 2,
   },
   childName: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#1d1b20',
-  },
-  activeBadge: {
-    backgroundColor: '#6750a4',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 12,
-  },
-  activeBadgeText: {
-    color: '#ffffff',
-    fontSize: 10,
-    fontWeight: 'bold',
+    ...m3Typography.titleSmall,
+    fontSize: 15,
+    color: colors.onSurface,
   },
   schoolText: {
-    fontSize: 12,
-    color: '#6750a4',
-    fontWeight: '600',
-    marginBottom: 2,
+    ...m3Typography.bodySmall,
+    fontFamily: m3FontFamily.medium,
+    color: colors.primary,
   },
   metaText: {
+    ...m3Typography.bodySmall,
     fontSize: 11,
-    color: '#49454f',
+    color: colors.onSurfaceVariant,
   },
   linkNewBtn: {
-    marginTop: 20,
-    paddingVertical: 12,
+    marginTop: 16,
+    paddingVertical: 14,
+    flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: '#6750a4',
-    backgroundColor: '#fffbfe',
+    justifyContent: 'center',
+    gap: 8,
+    borderRadius: m3Shape.full,
+    backgroundColor: colors.primaryContainer,
   },
   linkNewBtnText: {
-    color: '#6750a4',
-    fontWeight: 'bold',
-    fontSize: 13,
+    ...m3Typography.labelLarge,
+    fontSize: 14,
+    color: colors.onPrimaryContainer,
   },
 });
-

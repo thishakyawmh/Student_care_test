@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ConfirmationModal } from '@student-care/shared-ui';
@@ -13,7 +13,22 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
   const pathname = usePathname();
   const router = useRouter();
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [isSignedOut, setIsSignedOut] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
 
   const navItems = [
     {
@@ -127,13 +142,50 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
 
   const breadcrumbs = getBreadcrumbs();
 
+  if (isSignedOut) {
+    return (
+      <div className="min-h-screen bg-[#f8f9fa] flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white rounded-3xl border border-[#dadce0] p-8 shadow-sm text-center space-y-5">
+          <div className="w-12 h-12 rounded-xl bg-[#1a73e8] flex items-center justify-center text-white font-semibold text-base mx-auto">
+            SC
+          </div>
+          <div className="space-y-1.5">
+            <h1 className="text-xl font-semibold text-[#202124]">Signed Out</h1>
+            <p className="text-xs text-[#5f6368]">
+              You have signed out of the Ananda College School Admin portal.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setIsSignedOut(false);
+              router.push('/');
+            }}
+            className="w-full py-2.5 bg-[#1a73e8] hover:bg-[#1557b0] text-white text-sm font-medium rounded-full transition-colors"
+          >
+            Sign Back In as Principal
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="h-screen w-full flex overflow-hidden bg-[#f8f9fa] text-[#202124]">
-      {/* Fixed Left Sidebar */}
+      {/* Mobile Backdrop */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 lg:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Responsive Left Sidebar */}
       <aside
-        className={`h-screen sticky top-0 flex-shrink-0 bg-white border-r border-[#dadce0] flex flex-col justify-between transition-all duration-200 z-30 select-none ${
-          isCollapsed ? 'w-20' : 'w-64'
-        }`}
+        className={`fixed inset-y-0 left-0 lg:static h-screen flex-shrink-0 bg-white border-r border-[#dadce0] flex flex-col justify-between transition-all duration-200 z-50 lg:z-30 select-none ${
+          mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        } ${isCollapsed ? 'w-20' : 'w-64'}`}
       >
         <div className="flex flex-col flex-1 min-h-0 overflow-y-auto">
           {/* Brand header */}
@@ -154,8 +206,10 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
               )}
             </Link>
             <button
+              type="button"
               onClick={() => setIsCollapsed(!isCollapsed)}
-              className="p-1.5 rounded-full text-[#5f6368] hover:bg-[#f1f3f4] transition-colors"
+              aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              className="hidden lg:inline-flex p-1.5 rounded-full text-[#5f6368] hover:bg-[#f1f3f4] transition-colors"
               title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -222,6 +276,8 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
 
             {!isCollapsed && (
               <button
+                type="button"
+                aria-label="Log out"
                 onClick={() => setShowLogoutModal(true)}
                 title="Log out"
                 className="p-1.5 text-[#5f6368] hover:text-[#c5221f] hover:bg-[#fce8e6] rounded-full transition-colors flex-shrink-0"
@@ -238,9 +294,20 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
         {/* Header */}
-        <header className="h-[72px] bg-white border-b border-[#dadce0] px-6 flex items-center justify-between sticky top-0 z-20 flex-shrink-0">
-          {/* Breadcrumbs / Page Title */}
-          <div className="flex items-center gap-2 text-sm text-[#5f6368]">
+        <header className="h-[72px] bg-white border-b border-[#dadce0] px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-20 flex-shrink-0">
+          {/* Mobile menu + Breadcrumbs */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open navigation menu"
+              className="lg:hidden p-2 rounded-full text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124] transition-colors flex-shrink-0"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div className="flex items-center gap-2 text-sm text-[#5f6368] truncate">
             {breadcrumbs.map((crumb, idx) => (
               <React.Fragment key={crumb}>
                 {idx > 0 && <span className="text-[#dadce0]">/</span>}
@@ -255,12 +322,13 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
                 </span>
               </React.Fragment>
             ))}
+            </div>
           </div>
 
           {/* School Identity & Separate Code in Corner */}
-          <div className="flex items-center gap-2.5 select-none">
+          <div className="flex items-center gap-2.5 select-none flex-shrink-0">
             {/* School Code (Separate Chip) */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f8f9fa] border border-[#dadce0] rounded-full text-xs font-mono font-medium text-[#5f6368]">
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f8f9fa] border border-[#dadce0] rounded-full text-xs font-mono font-medium text-[#5f6368]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#137333]" title="Portal Active" />
               <span>COL-ANANDA-01</span>
             </div>
@@ -298,7 +366,7 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
         isDanger={true}
         onConfirm={() => {
           setShowLogoutModal(false);
-          router.push('/');
+          setIsSignedOut(true);
         }}
         onClose={() => setShowLogoutModal(false)}
       />

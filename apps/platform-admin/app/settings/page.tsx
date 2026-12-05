@@ -75,16 +75,19 @@ export default function PlatformSettingsPage() {
       )}
 
       {/* Tabs */}
-      <div className="flex border-b border-[#dadce0] gap-4">
-        {[
-          { key: 'profile', label: 'Admin Profile' },
-          { key: 'security', label: 'Security & Password' },
-          { key: 'gateway', label: 'National Gateways & Policy' },
-          { key: 'audit', label: 'System Audit Log' },
-        ].map((tab) => (
+      <div className="flex border-b border-[#dadce0] gap-4 overflow-x-auto">
+        {(
+          [
+            { key: 'profile', label: 'Admin Profile' },
+            { key: 'security', label: 'Security & Password' },
+            { key: 'gateway', label: 'National Gateways & Policy' },
+            { key: 'audit', label: 'System Audit Log' },
+          ] as const
+        ).map((tab) => (
           <button
+            type="button"
             key={tab.key}
-            onClick={() => setActiveTab(tab.key as any)}
+            onClick={() => setActiveTab(tab.key)}
             className={`pb-3 text-sm font-medium transition-colors border-b-2 -mb-[2px] ${
               activeTab === tab.key
                 ? 'border-[#1a73e8] text-[#1a73e8]'

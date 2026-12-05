@@ -11,11 +11,15 @@ import {
 
 export default function SchoolDashboardPage() {
   const [sentAlerts, setSentAlerts] = useState<Record<string, boolean>>({});
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const absentStudents = mockStudents.filter((s) => s.todayStatus === 'ABSENT');
 
   const handleSendGuardianAlert = (studentId: string, guardianName: string) => {
     setSentAlerts((prev) => ({ ...prev, [studentId]: true }));
-    alert(`Push notification sent to connected parent account (${guardianName}): "Student Care Alert: Your child was marked absent today without leave."`);
+    setToastMessage(
+      `Push notification sent to connected parent account (${guardianName}).`
+    );
+    setTimeout(() => setToastMessage(null), 4000);
   };
 
   return (
@@ -32,6 +36,20 @@ export default function SchoolDashboardPage() {
           Ananda College, Colombo 10 • Today: {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
         </p>
       </div>
+
+      {toastMessage && (
+        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
+          <span>{toastMessage}</span>
+          <button
+            type="button"
+            aria-label="Dismiss alert"
+            onClick={() => setToastMessage(null)}
+            className="text-[#1a73e8] hover:opacity-75"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {/* Metric Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ConfirmationModal } from '@student-care/shared-ui';
@@ -13,9 +13,27 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
   const pathname = usePathname();
   const router = useRouter();
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [alertsRead, setAlertsRead] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!showNotifications && !mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowNotifications(false);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showNotifications, mobileOpen]);
 
   // If on the public activation page, do not render the admin shell
   if (pathname?.startsWith('/activate')) {
@@ -98,17 +116,26 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
 
   return (
     <div className="h-screen w-full flex overflow-hidden bg-[#f8f9fa] text-[#202124] font-sans antialiased">
-      {/* Fixed Left Sidebar */}
+      {/* Mobile Backdrop */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 lg:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Responsive Left Sidebar */}
       <aside
-        className={`h-screen sticky top-0 flex-shrink-0 bg-white border-r border-[#dadce0] flex flex-col justify-between transition-all duration-200 z-30 select-none ${
-          isCollapsed ? 'w-20' : 'w-64'
-        }`}
+        className={`fixed inset-y-0 left-0 lg:static h-screen flex-shrink-0 bg-white border-r border-[#dadce0] flex flex-col justify-between transition-all duration-200 z-50 lg:z-30 select-none ${
+          mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        } ${isCollapsed ? 'w-20' : 'w-64'}`}
       >
         <div className="flex flex-col flex-1 min-h-0 overflow-y-auto">
           {/* Brand header */}
           <div className="h-[72px] px-4 border-b border-[#dadce0] flex items-center justify-between flex-shrink-0">
             <Link href="/" className="flex items-center gap-3 overflow-hidden group">
-              <div className="w-10 h-10 rounded-xl bg-[#1a73e8] flex items-center justify-center text-white font-bold text-sm shadow-xs group-hover:bg-[#1557b0] transition-colors flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#1a73e8] flex items-center justify-center text-white font-bold text-sm shadow-sm group-hover:bg-[#1557b0] transition-colors flex-shrink-0">
                 SC
               </div>
               {!isCollapsed && (
@@ -123,8 +150,10 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
               )}
             </Link>
             <button
+              type="button"
               onClick={() => setIsCollapsed(!isCollapsed)}
-              className="p-1.5 rounded-full text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124] transition-colors"
+              aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              className="hidden lg:inline-flex p-1.5 rounded-full text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124] transition-colors"
               title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -174,7 +203,7 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
             }`}
           >
             <div className="flex items-center gap-2.5 truncate">
-              <div className="w-8 h-8 rounded-full bg-[#1a73e8] text-white flex items-center justify-center font-medium text-xs flex-shrink-0 shadow-xs">
+              <div className="w-8 h-8 rounded-full bg-[#1a73e8] text-white flex items-center justify-center font-medium text-xs flex-shrink-0 shadow-sm">
                 KP
               </div>
               {!isCollapsed && (
@@ -207,9 +236,20 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
         {/* Header */}
-        <header className="h-[72px] bg-white border-b border-[#dadce0] px-6 flex items-center justify-between sticky top-0 z-20 flex-shrink-0">
-          {/* Breadcrumbs */}
-          <div className="flex items-center gap-2 text-sm text-[#5f6368]">
+        <header className="h-[72px] bg-white border-b border-[#dadce0] px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-20 flex-shrink-0">
+          {/* Mobile menu button + Breadcrumbs */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open navigation menu"
+              className="lg:hidden p-2 rounded-full text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124] transition-colors flex-shrink-0"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div className="flex items-center gap-2 text-sm text-[#5f6368] truncate">
             {breadcrumbs.map((crumb, idx) => (
               <React.Fragment key={crumb}>
                 {idx > 0 && <span className="text-[#dadce0]">/</span>}
@@ -224,17 +264,19 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
                 </span>
               </React.Fragment>
             ))}
+            </div>
           </div>
 
           {/* Search bar & utilities */}
-          <div className="flex items-center gap-4">
-            <form onSubmit={handleSearch} className="relative">
+          <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
+            <form onSubmit={handleSearch} className="relative hidden sm:block">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search schools, codes, parents..."
-                className="w-72 pl-10 pr-4 py-2 text-xs bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:border-[#dadce0] focus:shadow-xs focus:outline-none transition-all font-sans"
+                aria-label="Search schools, codes, or parents"
+                className="w-48 md:w-72 pl-10 pr-4 py-2 text-xs bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:border-[#dadce0] focus:shadow-sm focus:outline-none transition-all font-sans"
               />
               <svg
                 className="w-4 h-4 text-[#5f6368] absolute left-3.5 top-2.5"
@@ -249,23 +291,34 @@ export const PlatformAdminShell: React.FC<PlatformAdminShellProps> = ({ children
             {/* Notifications */}
             <div className="relative">
               <button
+                type="button"
                 onClick={() => setShowNotifications(!showNotifications)}
+                aria-label="Notifications"
+                aria-expanded={showNotifications}
                 className="p-2 text-[#5f6368] hover:text-[#202124] hover:bg-[#f1f3f4] rounded-full transition-colors relative"
                 title="Notifications"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#d93025] rounded-full ring-2 ring-white" />
+                {!alertsRead && (
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#d93025] rounded-full ring-2 ring-white" />
+                )}
               </button>
 
               {showNotifications && (
-                <div className="absolute right-0 mt-2 w-80 bg-white border border-[#dadce0] rounded-2xl shadow-google-hover p-4 z-50 animate-in fade-in zoom-in-95">
+                <div className="absolute right-0 mt-2 w-80 bg-white border border-[#dadce0] rounded-2xl shadow-google-hover p-4 z-50">
                   <div className="flex items-center justify-between pb-2 border-b border-[#f1f3f4] mb-2.5">
                     <span className="text-xs font-medium text-[#202124]">System Alerts</span>
-                    <span className="text-[11px] text-[#1a73e8] font-medium hover:underline cursor-pointer">Mark all read</span>
+                    <button
+                      type="button"
+                      onClick={() => setAlertsRead(true)}
+                      className="text-[11px] text-[#1a73e8] font-medium hover:underline cursor-pointer"
+                    >
+                      {alertsRead ? 'All read' : 'Mark all read'}
+                    </button>
                   </div>
-                  <div className="space-y-2 text-xs">
+                  <div className={`space-y-2 text-xs transition-opacity ${alertsRead ? 'opacity-65' : ''}`}>
                     <div className="p-2.5 bg-[#fce8e6] rounded-xl border border-[#fad2cf]">
                       <p className="font-medium text-[#c5221f]">Suspension Audit Required</p>
                       <p className="text-[#5f6368] text-[11px] mt-0.5">Royal College (Colombo 07) audit pending review.</p>

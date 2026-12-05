@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, Suspense } from 'react';
+import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { DataTable, Column, StatusChip } from '@student-care/shared-ui';
@@ -18,6 +18,13 @@ function SchoolsDirectoryContent() {
   const [selectedProvince, setSelectedProvince] = useState<string>('All');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 8;
+
+  // Keep search and filter synced when URL searchParams change (e.g. header search bar)
+  useEffect(() => {
+    setSearch(searchParams.get('search') || '');
+    setSelectedStatus(searchParams.get('filter') || 'All');
+    setCurrentPage(1);
+  }, [searchParams]);
 
   // Filter logic
   const filteredSchools = useMemo(() => {

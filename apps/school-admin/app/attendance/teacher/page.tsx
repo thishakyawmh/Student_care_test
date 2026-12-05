@@ -111,20 +111,23 @@ export default function TeacherRollCallPage() {
             </div>
 
             <div className="flex items-center gap-1.5 flex-shrink-0">
-              {[
-                { k: 'PRESENT', label: 'P', active: 'bg-[#137333] text-white', idle: 'bg-[#e6f4ea] text-[#137333]' },
-                { k: 'ABSENT', label: 'A', active: 'bg-[#c5221f] text-white', idle: 'bg-[#fce8e6] text-[#c5221f]' },
-                { k: 'LATE', label: 'L', active: 'bg-[#b06000] text-white', idle: 'bg-[#fef7e0] text-[#b06000]' },
-                { k: 'EXCUSED', label: 'E', active: 'bg-[#1a73e8] text-white', idle: 'bg-[#e8f0fe] text-[#1a73e8]' },
-              ].map((btn) => {
+              {(
+                [
+                  { k: 'PRESENT', label: 'P', active: 'bg-[#137333] text-white', idle: 'bg-[#e6f4ea] text-[#137333]' },
+                  { k: 'ABSENT', label: 'A', active: 'bg-[#c5221f] text-white', idle: 'bg-[#fce8e6] text-[#c5221f]' },
+                  { k: 'LATE', label: 'L', active: 'bg-[#b06000] text-white', idle: 'bg-[#fef7e0] text-[#b06000]' },
+                  { k: 'EXCUSED', label: 'E', active: 'bg-[#1a73e8] text-white', idle: 'bg-[#e8f0fe] text-[#1a73e8]' },
+                ] as const
+              ).map((btn) => {
                 const isSelected = stu.todayStatus === btn.k;
                 return (
                   <button
+                    type="button"
                     key={btn.k}
-                    onClick={() => updateStatus(stu.id, btn.k as any)}
+                    onClick={() => updateStatus(stu.id, btn.k)}
                     className={`w-8 h-8 rounded-full font-medium text-xs transition-all ${
                       isSelected
-                        ? btn.active + ' ring-2 ring-offset-1 ring-[#dadce0] shadow-xs'
+                        ? btn.active + ' ring-2 ring-offset-1 ring-[#dadce0] shadow-sm'
                         : btn.idle + ' opacity-70 hover:opacity-100'
                     }`}
                   >

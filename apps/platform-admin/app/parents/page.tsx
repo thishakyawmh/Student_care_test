@@ -9,8 +9,34 @@ export default function ParentAccountsPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [selectedParent, setSelectedParent] = useState<ParentAccountItem | null>(null);
+  const [detailParent, setDetailParent] = useState<ParentAccountItem | null>(null);
   const [showVerifyModal, setShowVerifyModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const handleExportReport = () => {
+    const header = ['Name', 'NIC', 'Phone', 'Status', 'Students', 'Schools', 'Last Login'];
+    const rows = filteredParents.map((p) => [
+      p.name,
+      p.nic,
+      p.phone,
+      p.status,
+      p.studentNames.join('; '),
+      p.schools.join('; '),
+      p.lastLogin,
+    ]);
+    const csv = [header, ...rows]
+      .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'parent-linkage-report.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+    setToastMessage(`Exported ${filteredParents.length} parent account records to CSV.`);
+    setTimeout(() => setToastMessage(null), 4000);
+  };
 
   const filteredParents = parents.filter((p) => {
     const matchesSearch =
@@ -105,7 +131,8 @@ export default function ParentAccountsPage() {
             </button>
           ) : (
             <button
-              onClick={() => alert(`Details for guardian ${p.name} loaded.`)}
+              type="button"
+              onClick={() => setDetailParent(p)}
               className="px-3.5 py-1 text-xs font-medium text-[#5f6368] bg-[#f1f3f4] hover:bg-[#e8f0fe] hover:text-[#1a73e8] rounded-full transition-colors"
             >
               Details
@@ -127,7 +154,8 @@ export default function ParentAccountsPage() {
           </p>
         </div>
         <button
-          onClick={() => alert('Exporting parent linkage report as CSV...')}
+          type="button"
+          onClick={handleExportReport}
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-[#dadce0] text-[#202124] text-sm font-medium rounded-full hover:bg-[#f1f3f4] transition-colors shadow-none"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -200,6 +228,77 @@ export default function ParentAccountsPage() {
         onConfirm={confirmVerification}
         onClose={() => setShowVerifyModal(false)}
       />
+
+      {/* Guardian Details Modal */}
+      {detailParent && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setDetailParent(null);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="guardian-details-title"
+            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-md p-6 shadow-google-modal space-y-4"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
+              <h2 id="guardian-details-title" className="text-base font-medium text-[#202124]">
+                Guardian Account Details
+              </h2>
+              <button
+                type="button"
+                aria-label="Close modal"
+                onClick={() => setDetailParent(null)}
+                className="text-[#5f6368] hover:text-[#202124] p-1 rounded-full hover:bg-[#f1f3f4]"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="space-y-2.5 text-xs">
+              <div className="flex justify-between">
+                <span className="text-[#5f6368]">Full Name</span>
+                <span className="font-medium text-[#202124]">{detailParent.name}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#5f6368]">NIC</span>
+                <span className="font-mono text-[#202124]">{detailParent.nic}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#5f6368]">Phone</span>
+                <span className="font-medium text-[#202124]">{detailParent.phone}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#5f6368]">Last Login</span>
+                <span className="text-[#202124]">{detailParent.lastLogin}</span>
+              </div>
+              <div className="pt-2 border-t border-[#f1f3f4]">
+                <span className="text-[#5f6368] block mb-1.5">Linked Students</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {detailParent.studentNames.map((s, idx) => (
+                    <span
+                      key={idx}
+                      className="text-xs font-medium text-[#1a73e8] bg-[#e8f0fe] px-2.5 py-0.5 rounded-full border border-[#d2e3fc]"
+                    >
+                      {s} ({detailParent.schools[idx] || detailParent.schools[0]})
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="pt-3 border-t border-[#dadce0] flex justify-end">
+              <button
+                type="button"
+                onClick={() => setDetailParent(null)}
+                className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

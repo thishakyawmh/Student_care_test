@@ -7,9 +7,19 @@ import {
   Text,
   TouchableOpacity,
   Platform,
+  ActivityIndicator,
 } from 'react-native';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
+import { MaterialIcons } from '@expo/vector-icons';
+import { useFonts } from 'expo-font';
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+} from '@expo-google-fonts/plus-jakarta-sans';
 import { colors } from './src/theme/colors';
+import { m3Shape, m3FontFamily } from './src/theme/tokens';
 import {
   mockLinkedChildren,
   mockParentNotices,
@@ -24,11 +34,37 @@ import { NoticesScreen } from './src/screens/NoticesScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { ChildSwitcherModal } from './src/components/ChildSwitcherModal';
 
-type AppTab = 'HOME' | 'ATTENDANCE' | 'RESULTS' | 'NOTICES' | 'PROFILE';
+export type DockTab = 'HOME' | 'ATTENDANCE' | 'RESULTS' | 'NOTICES';
+
+type MaterialIconName = React.ComponentProps<typeof MaterialIcons>['name'];
+
+/**
+ * Strictly 4 destinations in the bottom dock (M3 Navigation Bar):
+ * Home | Attendance | Results | Notices
+ * Profile & Account settings open via the Google Account avatar in the Top App Bar.
+ */
+const DOCK_TABS: Array<{
+  key: DockTab;
+  label: string;
+  icon: MaterialIconName;
+}> = [
+  { key: 'HOME', label: 'Home', icon: 'home' },
+  { key: 'ATTENDANCE', label: 'Attendance', icon: 'event-available' },
+  { key: 'RESULTS', label: 'Results', icon: 'insights' },
+  { key: 'NOTICES', label: 'Notices', icon: 'notifications' },
+];
 
 export default function App() {
+  const [fontsLoaded, fontError] = useFonts({
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+  });
+
   const [isAuthenticated, setIsAuthenticated] = useState(true);
-  const [activeTab, setActiveTab] = useState<AppTab>('HOME');
+  const [activeTab, setActiveTab] = useState<DockTab>('HOME');
+  const [showProfileScreen, setShowProfileScreen] = useState(false);
   const [childrenList, setChildrenList] = useState<LinkedChild[]>(mockLinkedChildren);
   const [activeChildId, setActiveChildId] = useState<string>('child-01');
   const [notices, setNotices] = useState<ParentNotice[]>(mockParentNotices);
@@ -36,6 +72,32 @@ export default function App() {
 
   const activeChild =
     childrenList.find((c) => c.id === activeChildId) || childrenList[0];
+
+  const unreadCount = notices.filter((n) => !n.isRead).length;
+
+  const handleMarkNoticeRead = (noticeId: string) => {
+    setNotices((prev) =>
+      prev.map((n) => (n.id === noticeId ? { ...n, isRead: true } : n))
+    );
+  };
+
+  const handleMarkAllNoticesRead = () => {
+    setNotices((prev) => prev.map((n) => ({ ...n, isRead: true })));
+  };
+
+  const handleLinkStudentSuccess = (newChild: LinkedChild) => {
+    setChildrenList([...childrenList, newChild]);
+    setActiveChildId(newChild.id);
+  };
+
+  if (!fontsLoaded && !fontError) {
+    return (
+      <SafeAreaView style={styles.loadingContainer}>
+        <ExpoStatusBar style="dark" />
+        <ActivityIndicator size="large" color={colors.primary} />
+      </SafeAreaView>
+    );
+  }
 
   if (!isAuthenticated) {
     return (
@@ -46,22 +108,37 @@ export default function App() {
     );
   }
 
-  const handleLinkStudentSuccess = (newChild: LinkedChild) => {
-    setChildrenList([...childrenList, newChild]);
-    setActiveChildId(newChild.id);
-  };
+  if (showProfileScreen) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <ExpoStatusBar style="dark" />
+        <ProfileScreen
+          childrenList={childrenList}
+          activeChildId={activeChildId}
+          onSelectChild={(id) => setActiveChildId(id)}
+          onBack={() => setShowProfileScreen(false)}
+          onLogout={() => {
+            setShowProfileScreen(false);
+            setIsAuthenticated(false);
+          }}
+          onLinkStudentSuccess={handleLinkStudentSuccess}
+        />
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ExpoStatusBar style="dark" />
 
-      {/* Main Screen Container */}
+      {/* Main Content Area */}
       <View style={styles.screenContainer}>
         {activeTab === 'HOME' && (
           <HomeScreen
             child={activeChild}
             notices={notices}
             onOpenChildSwitcher={() => setShowChildSwitcher(true)}
+            onOpenProfile={() => setShowProfileScreen(true)}
             onNavigateTab={(tab) => setActiveTab(tab)}
           />
         )}
@@ -69,58 +146,65 @@ export default function App() {
           <AttendanceScreen
             child={activeChild}
             onOpenChildSwitcher={() => setShowChildSwitcher(true)}
+            onOpenProfile={() => setShowProfileScreen(true)}
           />
         )}
         {activeTab === 'RESULTS' && (
           <ResultsScreen
             child={activeChild}
             onOpenChildSwitcher={() => setShowChildSwitcher(true)}
+            onOpenProfile={() => setShowProfileScreen(true)}
           />
         )}
         {activeTab === 'NOTICES' && (
           <NoticesScreen
             notices={notices}
-            onOpenChildSwitcher={() => setShowChildSwitcher(true)}
-          />
-        )}
-        {activeTab === 'PROFILE' && (
-          <ProfileScreen
-            childrenList={childrenList}
-            onLogout={() => setIsAuthenticated(false)}
-            onLinkStudentSuccess={handleLinkStudentSuccess}
+            onMarkRead={handleMarkNoticeRead}
+            onMarkAllRead={handleMarkAllNoticesRead}
+            onOpenProfile={() => setShowProfileScreen(true)}
           />
         )}
       </View>
 
-      {/* Child Switcher Bottom Sheet Modal */}
+      {/* Child Switcher Material 3 Bottom Sheet */}
       <ChildSwitcherModal
         visible={showChildSwitcher}
         childrenList={childrenList}
         selectedChildId={activeChildId}
         onSelectChild={(id) => setActiveChildId(id)}
         onClose={() => setShowChildSwitcher(false)}
-        onLinkNewChild={() => setActiveTab('PROFILE')}
+        onLinkNewChild={() => setShowProfileScreen(true)}
       />
 
-      {/* Material 3 Bottom Navigation Bar */}
-      <View style={styles.bottomNav}>
-        {[
-          { key: 'HOME', label: 'Home', icon: '🏠' },
-          { key: 'ATTENDANCE', label: 'Attendance', icon: '📅' },
-          { key: 'RESULTS', label: 'Results', icon: '📊' },
-          { key: 'NOTICES', label: 'Notices', icon: '📢' },
-          { key: 'PROFILE', label: 'Profile', icon: '👤' },
-        ].map((tab) => {
+      {/* 4-Button Google Material 3 Bottom Dock */}
+      <View style={styles.bottomDock}>
+        {DOCK_TABS.map((tab) => {
           const isActive = activeTab === tab.key;
+          const showBadge = tab.key === 'NOTICES' && unreadCount > 0;
+
           return (
             <TouchableOpacity
               key={tab.key}
               style={styles.tabBtn}
-              onPress={() => setActiveTab(tab.key as AppTab)}
-              activeOpacity={0.7}
+              onPress={() => setActiveTab(tab.key)}
+              activeOpacity={0.75}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: isActive }}
+              accessibilityLabel={tab.label}
             >
-              <View style={[styles.tabIconBg, isActive && styles.tabIconBgActive]}>
-                <Text style={styles.tabIcon}>{tab.icon}</Text>
+              <View style={[styles.tabIndicator, isActive && styles.tabIndicatorActive]}>
+                <MaterialIcons
+                  name={tab.icon}
+                  size={22}
+                  color={isActive ? colors.onPrimaryContainer : colors.onSurfaceVariant}
+                />
+                {showBadge ? (
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>
+                      {unreadCount > 9 ? '9+' : unreadCount}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
               <Text
                 style={[
@@ -139,52 +223,79 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
+  loadingContainer: {
+    flex: 1,
+    backgroundColor: colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   safeArea: {
     flex: 1,
-    backgroundColor: '#fffbfe',
+    backgroundColor: colors.background,
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
   screenContainer: {
     flex: 1,
   },
-  bottomNav: {
+  bottomDock: {
     flexDirection: 'row',
-    height: 64,
-    backgroundColor: '#f7f2fa',
+    height: Platform.OS === 'ios' ? 80 : 74,
+    backgroundColor: colors.navBarSurface,
     borderTopWidth: 1,
-    borderTopColor: '#cac4d0',
+    borderTopColor: colors.outlineVariant,
     alignItems: 'center',
     justifyContent: 'space-around',
-    paddingBottom: Platform.OS === 'ios' ? 8 : 4,
+    paddingTop: 8,
+    paddingBottom: Platform.OS === 'ios' ? 16 : 10,
+    paddingHorizontal: 12,
   },
   tabBtn: {
     alignItems: 'center',
     justifyContent: 'center',
     flex: 1,
+    gap: 4,
   },
-  tabIconBg: {
-    width: 44,
-    height: 28,
-    borderRadius: 14,
+  tabIndicator: {
+    width: 64,
+    height: 32,
+    borderRadius: m3Shape.full,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 2,
+    position: 'relative',
   },
-  tabIconBgActive: {
-    backgroundColor: '#eaddff',
+  tabIndicatorActive: {
+    backgroundColor: colors.primaryContainer,
   },
-  tabIcon: {
-    fontSize: 16,
+  badge: {
+    position: 'absolute',
+    top: 2,
+    right: 12,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: colors.danger,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+    borderWidth: 1.5,
+    borderColor: colors.navBarSurface,
+  },
+  badgeText: {
+    fontFamily: m3FontFamily.bold,
+    color: '#ffffff',
+    fontSize: 9,
   },
   tabLabel: {
-    fontSize: 10,
-    fontWeight: '600',
+    fontFamily: m3FontFamily.medium,
+    fontSize: 12,
+    letterSpacing: 0.1,
   },
   tabLabelActive: {
-    color: '#21005d',
-    fontWeight: 'bold',
+    fontFamily: m3FontFamily.bold,
+    color: colors.onSurface,
   },
   tabLabelInactive: {
-    color: '#79747e',
+    fontFamily: m3FontFamily.medium,
+    color: colors.onSurfaceVariant,
   },
 });

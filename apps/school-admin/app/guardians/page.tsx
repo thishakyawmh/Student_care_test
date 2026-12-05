@@ -95,9 +95,6 @@ export default function GuardiansDirectoryPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#dadce0]">
         <div>
           <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Parent & Guardian Directory</h1>
-          <p className="text-sm text-[#5f6368] mt-1">
-            Emergency contact directory and verified mobile app caregiver links for Ananda College students.
-          </p>
         </div>
       </div>
 

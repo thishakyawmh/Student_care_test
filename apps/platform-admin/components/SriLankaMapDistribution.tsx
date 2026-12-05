@@ -602,7 +602,7 @@ export function SriLankaMapDistribution() {
             onClick={() => setViewMode('province')}
             className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all flex items-center gap-1.5 ${
               viewMode === 'province'
-                ? 'bg-white text-[#1a73e8] shadow-xs'
+                ? 'bg-white text-[#1a73e8] shadow-sm'
                 : 'text-[#5f6368] hover:text-[#202124]'
             }`}
           >
@@ -612,7 +612,7 @@ export function SriLankaMapDistribution() {
             onClick={() => setViewMode('district')}
             className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all flex items-center gap-1.5 ${
               viewMode === 'district'
-                ? 'bg-white text-[#1a73e8] shadow-xs'
+                ? 'bg-white text-[#1a73e8] shadow-sm'
                 : 'text-[#5f6368] hover:text-[#202124]'
             }`}
           >
@@ -626,7 +626,7 @@ export function SriLankaMapDistribution() {
         {/* Left Column: Authentic SVG Map */}
         <div className="lg:col-span-7 p-6 flex flex-col items-center justify-center bg-[#f8f9fa] relative select-none">
           {/* Instructions badge */}
-          <div className="absolute top-4 left-6 z-10 flex items-center gap-2 text-[11px] text-[#5f6368] bg-white px-3 py-1 rounded-full border border-[#dadce0] shadow-xs">
+          <div className="absolute top-4 left-6 z-10 flex items-center gap-2 text-[11px] text-[#5f6368] bg-white px-3 py-1 rounded-full border border-[#dadce0] shadow-sm">
             <span className="w-2 h-2 rounded-full bg-[#1a73e8] animate-pulse" />
             <span>Click any {viewMode === 'province' ? 'province' : 'district'} to inspect statistics</span>
           </div>
@@ -719,7 +719,7 @@ export function SriLankaMapDistribution() {
                             fill={isSelected ? '#1a73e8' : '#ffffff'}
                             fontSize="11"
                             fontWeight="500"
-                            fontFamily="'Google Sans', 'Google Sans Text', Roboto, sans-serif"
+                            fontFamily="var(--font-sans), 'Plus Jakarta Sans', 'Google Sans', Roboto, sans-serif"
                           >
                             {prov.schoolCount}
                           </text>
@@ -729,8 +729,8 @@ export function SriLankaMapDistribution() {
                             fill={isSelected ? '#174ea6' : '#202124'}
                             fontSize="12"
                             fontWeight="500"
-                            fontFamily="'Google Sans', 'Google Sans Text', Roboto, sans-serif"
-                            className="drop-shadow-xs"
+                            fontFamily="var(--font-sans), 'Plus Jakarta Sans', 'Google Sans', Roboto, sans-serif"
+                            className="drop-shadow-sm"
                           >
                             {prov.province}
                           </text>
@@ -788,7 +788,7 @@ export function SriLankaMapDistribution() {
                           fill="#ffffff"
                           fontSize="10"
                           fontWeight="500"
-                          fontFamily="'Google Sans', 'Google Sans Text', Roboto, sans-serif"
+                          fontFamily="var(--font-sans), 'Plus Jakarta Sans', 'Google Sans', Roboto, sans-serif"
                           className="pointer-events-none select-none"
                         >
                           {dist.schoolCount}
@@ -801,8 +801,8 @@ export function SriLankaMapDistribution() {
                           fill={isSelected ? '#1a73e8' : '#202124'}
                           fontSize="11"
                           fontWeight={isSelected ? 'bold' : '500'}
-                          fontFamily="'Google Sans', 'Google Sans Text', Roboto, sans-serif"
-                          className="pointer-events-none select-none drop-shadow-xs"
+                          fontFamily="var(--font-sans), 'Plus Jakarta Sans', 'Google Sans', Roboto, sans-serif"
+                          className="pointer-events-none select-none drop-shadow-sm"
                         >
                           {dist.district}
                         </text>

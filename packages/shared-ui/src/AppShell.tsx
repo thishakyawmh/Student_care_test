@@ -58,7 +58,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         <div className="flex flex-col flex-1 min-h-0 overflow-y-auto">
           <div className="h-[72px] px-4 border-b border-[#dadce0] flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-3 overflow-hidden">
-              <div className="w-10 h-10 rounded-xl bg-[#1a73e8] flex items-center justify-center text-white font-bold text-sm shadow-xs flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#1a73e8] flex items-center justify-center text-white font-bold text-sm shadow-sm flex-shrink-0">
                 SC
               </div>
               {!collapsed && (
@@ -206,7 +206,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 value={searchVal}
                 onChange={(e) => setSearchVal(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-72 pl-9 pr-4 py-2 text-xs bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:border-[#dadce0] focus:shadow-xs focus:outline-none transition-all"
+                className="w-72 pl-9 pr-4 py-2 text-xs bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:border-[#dadce0] focus:shadow-sm focus:outline-none transition-all"
               />
               <svg
                 className="w-4 h-4 text-[#5f6368] absolute left-3 top-2.5"

@@ -24,9 +24,6 @@ export default function SchoolSettingsPage() {
       {/* Header */}
       <div className="pb-4 border-b border-[#dadce0]">
         <h1 className="text-2xl font-bold text-[#202124] tracking-tight">School Configuration & Timetable</h1>
-        <p className="text-sm text-[#5f6368] mt-1">
-          Manage institutional details, morning roll call cutoff times, and automated guardian push notification rules.
-        </p>
       </div>
 
       {toastMessage && (

@@ -11,11 +11,30 @@ export default function SchoolDetailsPage() {
   const router = useRouter();
   const schoolId = params?.id as string;
 
-  const school = mockSchools.find((s) => s.id === schoolId) || mockSchools[0];
-  const [currentStatus, setCurrentStatus] = useState(school.status);
+  const school = mockSchools.find((s) => s.id === schoolId);
+  const [currentStatus, setCurrentStatus] = useState<'Active' | 'Pending' | 'Suspended'>(
+    school?.status ?? 'Active'
+  );
   const [showStatusModal, setShowStatusModal] = useState(false);
   const [pendingStatus, setPendingStatus] = useState<'Active' | 'Pending' | 'Suspended'>('Active');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  if (!school) {
+    return (
+      <div className="bg-white rounded-2xl border border-[#dadce0] p-8 text-center space-y-4 max-w-lg mx-auto my-12">
+        <h1 className="text-xl font-medium text-[#202124]">School Not Found</h1>
+        <p className="text-sm text-[#5f6368]">
+          No school record matches ID <span className="font-mono text-[#202124]">{schoolId}</span>.
+        </p>
+        <Link
+          href="/schools"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors"
+        >
+          Back to Schools Directory
+        </Link>
+      </div>
+    );
+  }
 
   const handleStatusChangeRequest = (newStatus: 'Active' | 'Pending' | 'Suspended') => {
     setPendingStatus(newStatus);
@@ -97,7 +116,11 @@ export default function SchoolDetailsPage() {
           )}
 
           <button
-            onClick={() => alert(`Direct school admin credentials generated for ${school.name}.`)}
+            type="button"
+            onClick={() => {
+              setToastMessage(`School admin access link generated for ${school.name}.`);
+              setTimeout(() => setToastMessage(null), 4000);
+            }}
             className="px-4 py-2 text-xs font-medium rounded-full bg-white border border-[#dadce0] text-[#202124] hover:bg-[#f1f3f4] transition-colors"
           >
             Manage Administrators
