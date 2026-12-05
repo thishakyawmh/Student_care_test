@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -11,11 +11,10 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
 import { m3Shape, m3Typography, m3FontFamily } from '../theme/tokens';
 import { MaterialTopBar } from '../components/MaterialTopBar';
-import { LinkedChild, ChildSubjectMark } from '../mock/parent-mock-data';
+import { LinkedChild, ChildSubjectMark, TermResult } from '../mock/parent-mock-data';
 
 interface ResultsScreenProps {
   child: LinkedChild;
-  onOpenChildSwitcher: () => void;
   onOpenProfile: () => void;
 }
 
@@ -36,9 +35,33 @@ function getGradeBadgeStyle(grade: ChildSubjectMark['grade']) {
 
 export const ResultsScreen: React.FC<ResultsScreenProps> = ({
   child,
-  onOpenChildSwitcher,
   onOpenProfile,
 }) => {
+  const [expandedTerms, setExpandedTerms] = useState<Record<string, boolean>>({});
+
+  const terms: TermResult[] = (
+    child.terms && child.terms.length > 0
+      ? [...child.terms]
+      : [
+          {
+            id: '2026-t1',
+            label: 'TERM 1 • 2026',
+            year: 2026,
+            termNumber: 1,
+            average: child.termAverage,
+            classRank: child.classRank,
+            marks: child.marks,
+          },
+        ]
+  ).sort((a, b) => b.year - a.year || b.termNumber - a.termNumber);
+
+  const toggleTerm = (termKey: string) => {
+    setExpandedTerms((prev) => ({
+      ...prev,
+      [termKey]: !prev[termKey],
+    }));
+  };
+
   return (
     <ScrollView
       style={styles.container}
@@ -47,86 +70,98 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
     >
       <MaterialTopBar
         title="Results"
-        subtitle="Term 1 examination report"
-        child={child}
-        onOpenChildSwitcher={onOpenChildSwitcher}
         onOpenProfile={onOpenProfile}
-        rightAction={
-          <TouchableOpacity
-            style={styles.downloadBtn}
-            onPress={() =>
-              Alert.alert('Report Downloaded', `Official Report Card for ${child.name} saved as PDF.`)
-            }
-            activeOpacity={0.8}
-          >
-            <MaterialIcons name="download" size={16} color={colors.onPrimaryContainer} />
-            <Text style={styles.downloadBtnText}>PDF</Text>
-          </TouchableOpacity>
-        }
       />
 
-      {/* Google Fit-inspired Hero Score Card */}
-      <View style={styles.heroCard}>
-        <View style={styles.heroHeader}>
-          <Text style={styles.termLabel}>TERM 1 • 2026</Text>
-          <View style={styles.verifiedBadge}>
-            <MaterialIcons name="verified" size={13} color={colors.success} />
-            <Text style={styles.verifiedText}>Verified</Text>
-          </View>
-        </View>
+      {terms.map((term) => {
+        const termKey = `${child.id}-${term.id}`;
+        const isExpanded = !!expandedTerms[termKey];
 
-        <View style={styles.overallStats}>
-          <View style={styles.overallStat}>
-            <Text style={styles.overallDisplayNum}>{child.termAverage}%</Text>
-            <Text style={styles.overallStatLabel}>Overall Average</Text>
-          </View>
-          <View style={styles.overallDivider} />
-          <View style={styles.overallStat}>
-            <Text style={styles.overallRankNum}>{child.classRank}</Text>
-            <Text style={styles.overallStatLabel}>Class Rank</Text>
-          </View>
-        </View>
+        return (
+          <View key={term.id} style={styles.heroCard}>
+            <View style={styles.heroHeader}>
+              <Text style={styles.termLabel}>{term.label}</Text>
+              <TouchableOpacity
+                style={styles.downloadBtn}
+                onPress={() =>
+                  Alert.alert(
+                    'Report Downloaded',
+                    `Official ${term.label} Report Card for ${child.name} saved as PDF.`
+                  )
+                }
+                activeOpacity={0.8}
+              >
+                <MaterialIcons name="download" size={14} color={colors.onPrimaryContainer} />
+                <Text style={styles.downloadBtnText} numberOfLines={1}>
+                  Download Report
+                </Text>
+              </TouchableOpacity>
+            </View>
 
-        <View style={styles.remarkBox}>
-          <MaterialIcons name="format-quote" size={18} color={colors.primary} />
-          <Text style={styles.teacherNote}>
-            {child.teacherName}: Consistently conscientious and participates enthusiastically in group science projects.
-          </Text>
-        </View>
-      </View>
-
-      {/* Subject Breakdown */}
-      <View style={styles.subjectsContainer}>
-        <Text style={styles.sectionTitle}>Subjects ({child.marks.length})</Text>
-
-        {child.marks.map((m) => {
-          const badge = getGradeBadgeStyle(m.grade);
-          return (
-            <View key={m.subject} style={styles.subjectCard}>
-              <View style={styles.subjectHeader}>
-                <Text style={styles.subjectName}>{m.subject}</Text>
-                <View style={styles.scoreRow}>
-                  <Text style={styles.scoreText}>{m.marks}/100</Text>
-                  <View style={[styles.gradeBadge, { backgroundColor: badge.bg }]}>
-                    <Text style={[styles.gradeText, { color: badge.fg }]}>{m.grade}</Text>
-                  </View>
-                </View>
+            <View style={styles.overallStats}>
+              <View style={styles.overallStat}>
+                <Text style={styles.overallDisplayNum}>{term.average}%</Text>
+                <Text style={styles.overallStatLabel}>Overall Average</Text>
               </View>
+              <View style={styles.overallDivider} />
+              <View style={styles.overallStat}>
+                <Text style={styles.overallRankNum}>{term.classRank}</Text>
+                <Text style={styles.overallStatLabel}>Class Rank</Text>
+              </View>
+            </View>
 
-              <View style={styles.progressBarBg}>
-                <View
-                  style={[
-                    styles.progressBarFill,
-                    { width: `${m.marks}%`, backgroundColor: badge.bar },
-                  ]}
+            {/* Expandable Subject Breakdown inside Term Card */}
+            <TouchableOpacity
+              style={styles.expandToggle}
+              onPress={() => toggleTerm(termKey)}
+              activeOpacity={0.75}
+            >
+              <View style={styles.expandLeft}>
+                <MaterialIcons name="menu-book" size={16} color={colors.primary} />
+                <Text style={styles.expandTitle}>Subjects ({term.marks.length})</Text>
+              </View>
+              <View style={styles.expandRight}>
+                <Text style={styles.expandHint}>{isExpanded ? 'Hide' : 'View marks'}</Text>
+                <MaterialIcons
+                  name={isExpanded ? 'expand-less' : 'expand-more'}
+                  size={20}
+                  color={colors.onSurfaceVariant}
                 />
               </View>
+            </TouchableOpacity>
 
-              {m.remarks ? <Text style={styles.subjectRemarks}>{m.remarks}</Text> : null}
-            </View>
-          );
-        })}
-      </View>
+            {isExpanded && (
+              <View style={styles.subjectsList}>
+                {term.marks.map((m) => {
+                  const badge = getGradeBadgeStyle(m.grade);
+                  return (
+                    <View key={m.subject} style={styles.subjectRow}>
+                      <View style={styles.subjectHeader}>
+                        <Text style={styles.subjectName}>{m.subject}</Text>
+                        <View style={styles.scoreRow}>
+                          <Text style={styles.scoreText}>{m.marks}/100</Text>
+                          <View style={[styles.gradeBadge, { backgroundColor: badge.bg }]}>
+                            <Text style={[styles.gradeText, { color: badge.fg }]}>{m.grade}</Text>
+                          </View>
+                        </View>
+                      </View>
+
+                      <View style={styles.progressBarBg}>
+                        <View
+                          style={[
+                            styles.progressBarFill,
+                            { width: `${m.marks}%`, backgroundColor: badge.bar },
+                          ]}
+                        />
+                      </View>
+                    </View>
+                  );
+                })}
+              </View>
+            )}
+          </View>
+        );
+      })}
     </ScrollView>
   );
 };
@@ -144,45 +179,34 @@ const styles = StyleSheet.create({
   downloadBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    justifyContent: 'center',
+    gap: 5,
     backgroundColor: colors.primaryContainer,
-    paddingHorizontal: 13,
-    paddingVertical: 8,
+    paddingHorizontal: 11,
+    paddingVertical: 6,
     borderRadius: m3Shape.full,
   },
   downloadBtnText: {
-    ...m3Typography.labelLarge,
-    fontSize: 12,
+    ...m3Typography.labelSmall,
+    fontSize: 11.5,
     color: colors.onPrimaryContainer,
   },
   heroCard: {
     backgroundColor: colors.surface,
     borderRadius: m3Shape.extraLarge,
     padding: 20,
-    gap: 16,
+    gap: 14,
   },
   heroHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    gap: 8,
   },
   termLabel: {
     ...m3Typography.labelSmall,
     color: colors.onSurfaceVariant,
     letterSpacing: 0.8,
-  },
-  verifiedBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: colors.successSurface,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: m3Shape.full,
-  },
-  verifiedText: {
-    ...m3Typography.labelSmall,
-    color: colors.success,
   },
   overallStats: {
     flexDirection: 'row',
@@ -217,34 +241,42 @@ const styles = StyleSheet.create({
     height: 36,
     backgroundColor: colors.outlineVariant,
   },
-  remarkBox: {
+  expandToggle: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 8,
-    backgroundColor: colors.secondaryContainer,
-    borderRadius: m3Shape.medium,
-    padding: 14,
-  },
-  teacherNote: {
-    ...m3Typography.bodySmall,
-    fontSize: 12.5,
-    flex: 1,
-    color: colors.onSurface,
-    lineHeight: 18,
-  },
-  subjectsContainer: {
-    gap: 10,
-  },
-  sectionTitle: {
-    ...m3Typography.titleSmall,
-    color: colors.onSurfaceVariant,
-    paddingHorizontal: 2,
-  },
-  subjectCard: {
-    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.surfaceContainerLow,
     borderRadius: m3Shape.large,
-    padding: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  expandLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  expandTitle: {
+    ...m3Typography.titleSmall,
+    fontSize: 13.5,
+    color: colors.onSurface,
+  },
+  expandRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  expandHint: {
+    ...m3Typography.labelSmall,
+    color: colors.onSurfaceVariant,
+  },
+  subjectsList: {
     gap: 10,
+  },
+  subjectRow: {
+    backgroundColor: colors.surfaceContainerLow,
+    borderRadius: m3Shape.medium,
+    padding: 12,
+    gap: 8,
   },
   subjectHeader: {
     flexDirection: 'row',
@@ -254,7 +286,7 @@ const styles = StyleSheet.create({
   },
   subjectName: {
     ...m3Typography.titleSmall,
-    fontSize: 14.5,
+    fontSize: 14,
     color: colors.onSurface,
     flex: 1,
   },
@@ -265,31 +297,27 @@ const styles = StyleSheet.create({
   },
   scoreText: {
     ...m3Typography.titleSmall,
+    fontSize: 13.5,
     color: colors.onSurface,
     fontVariant: ['tabular-nums'],
   },
   gradeBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 3,
+    paddingHorizontal: 9,
+    paddingVertical: 2,
     borderRadius: m3Shape.full,
   },
   gradeText: {
     fontFamily: m3FontFamily.bold,
-    fontSize: 12,
+    fontSize: 11.5,
   },
   progressBarBg: {
-    height: 7,
-    backgroundColor: colors.surfaceContainerLow,
+    height: 6,
+    backgroundColor: colors.surface,
     borderRadius: 4,
     overflow: 'hidden',
   },
   progressBarFill: {
     height: '100%',
     borderRadius: 4,
-  },
-  subjectRemarks: {
-    ...m3Typography.bodySmall,
-    color: colors.onSurfaceVariant,
-    lineHeight: 17,
   },
 });

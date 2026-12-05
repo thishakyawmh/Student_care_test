@@ -117,7 +117,7 @@ export default function PlatformDashboardPage() {
           </div>
 
           <div className="mt-6 pt-4 border-t border-[#dadce0] flex items-center justify-between text-xs text-[#5f6368]">
-            <span>Data source: Ministry of Education Sri Lanka Annual Sync</span>
+            <span>Data source: Student Care Platform Annual Sync</span>
             <Link href="/schools" className="text-[#1a73e8] font-medium hover:underline">
               View all schools by province →
             </Link>

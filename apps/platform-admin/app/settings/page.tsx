@@ -259,7 +259,7 @@ export default function PlatformSettingsPage() {
         <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-[#dadce0]">
             <h2 className="text-base font-medium text-[#202124]">Audit Trail</h2>
-            <span className="text-xs font-mono text-[#5f6368]">Immutable MoE Log (Last 30 Days)</span>
+            <span className="text-xs font-mono text-[#5f6368]">Immutable Audit Log (Last 30 Days)</span>
           </div>
 
           <div className="divide-y divide-[#f1f3f4] text-xs">

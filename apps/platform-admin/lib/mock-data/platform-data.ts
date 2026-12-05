@@ -36,7 +36,7 @@ export const mockAlerts: PlatformAlert[] = [
     id: 'alt-01',
     severity: 'warning',
     title: 'School Verification Pending',
-    description: 'Maliyadeva College (Kurunegala) submitted registration documents for MoE accreditation verification.',
+    description: 'Maliyadeva College (Kurunegala) submitted registration documents for school accreditation verification.',
     timestamp: '2 hours ago',
     actionLabel: 'Review Application',
     actionHref: '/schools?filter=Pending',
@@ -377,11 +377,11 @@ export const mockPlatformUsers: PlatformUserItem[] = [
   {
     id: 'usr-001',
     name: 'Dr. Priyantha Jayasuriya',
-    email: 'p.jayasuriya@moe.gov.lk',
+    email: 'p.jayasuriya@studentcare.lk',
     role: 'SUPER_ADMIN',
     status: 'ACTIVE',
     phone: '+94 77 123 4567',
-    department: 'Ministry of Education ICT Div.',
+    department: 'Platform Operations ICT Div.',
     lastActive: '5 mins ago',
   },
   {
@@ -427,7 +427,7 @@ export const mockPlatformUsers: PlatformUserItem[] = [
   {
     id: 'usr-006',
     name: 'Sarath Fonseka',
-    email: 'sarath.f@moe.gov.lk',
+    email: 'sarath.f@studentcare.lk',
     role: 'AUDITOR',
     status: 'SUSPENDED',
     phone: '+94 72 901 2345',

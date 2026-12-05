@@ -141,7 +141,7 @@ export default function PlatformUsersPage() {
         <div>
           <h1 className="text-2xl font-normal text-[#202124]">Platform Users & Permissions</h1>
           <p className="text-sm text-[#5f6368]">
-            Manage platform-level staff, ministry auditors, and assign role-based access controls.
+            Manage platform-level staff, system auditors, and assign role-based access controls.
           </p>
         </div>
         <button
@@ -167,7 +167,7 @@ export default function PlatformUsersPage() {
         <div className="p-4 bg-white border border-[#dadce0] rounded-2xl text-xs space-y-1 shadow-none">
           <span className="font-medium text-[#c5221f]">Super Administrator</span>
           <p className="text-[#5f6368] text-[11px]">
-            Unrestricted governance, security policies, and access to all ministry audit logs.
+            Unrestricted governance, security policies, and access to all platform audit logs.
           </p>
         </div>
         <div className="p-4 bg-white border border-[#dadce0] rounded-2xl text-xs space-y-1 shadow-none">
@@ -310,10 +310,10 @@ export default function PlatformUsersPage() {
               </div>
 
               <InputField
-                label="Department / Ministry Unit"
+                label="Department / Unit"
                 value={inviteDept}
                 onChange={(e) => setInviteDept(e.target.value)}
-                placeholder="e.g., Ministry of Education ICT Unit"
+                placeholder="e.g., Platform Operations & ICT Unit"
               />
 
               <div className="pt-4 border-t border-[#dadce0] flex items-center justify-end gap-2.5">

@@ -137,7 +137,7 @@ function AccountActivationContent() {
               className="mt-0.5 rounded border-[#dadce0] text-[#1a73e8] focus:ring-[#1a73e8]"
             />
             <span>
-              I agree to abide by the Ministry of Education Sri Lanka data governance and student privacy regulations.
+              I agree to abide by the Student Care platform data governance and student privacy regulations.
             </span>
           </label>
 
@@ -151,7 +151,7 @@ function AccountActivationContent() {
       </div>
 
       <p className="mt-6 text-xs text-[#5f6368] text-center">
-        Student Care • Ministry of Education Sri Lanka
+        Student Care • Sri Lanka
       </p>
     </div>
   );

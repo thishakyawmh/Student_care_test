@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
-  TextInput,
-  Alert,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
@@ -16,48 +14,117 @@ import { LinkedChild } from '../mock/parent-mock-data';
 
 interface AttendanceScreenProps {
   child: LinkedChild;
-  onOpenChildSwitcher: () => void;
   onOpenProfile: () => void;
 }
 
+type DayStatus = 'PRESENT' | 'LATE' | 'ABSENT' | 'WEEKEND';
+
+interface CalendarDay {
+  day: number;
+  status: DayStatus;
+  scanTime: string;
+}
+
+const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const MONTH_NAMES = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+const MONTH_SHORT = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+
 export const AttendanceScreen: React.FC<AttendanceScreenProps> = ({
   child,
-  onOpenChildSwitcher,
   onOpenProfile,
 }) => {
-  const [showLeaveForm, setShowLeaveForm] = useState(false);
-  const [leaveReason, setLeaveReason] = useState<'Medical' | 'Sickness' | 'Family'>('Medical');
-  const [leaveNotes, setLeaveNotes] = useState('');
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [calendarYear, setCalendarYear] = useState(2026);
+  const [calendarMonth, setCalendarMonth] = useState(1); // 0 = Jan, 1 = Feb
   const [selectedDay, setSelectedDay] = useState<number>(6);
 
-  const daysInMonth = Array.from({ length: 20 }, (_, i) => {
-    const day = i + 1;
-    let status: 'PRESENT' | 'ABSENT' | 'LATE' = 'PRESENT';
-    let scanTime = `07:${14 + ((day * 3) % 15)} AM`;
-    if (day === 6) {
-      status = 'LATE';
-      scanTime = '07:44 AM';
-    }
-    if (day === 14) {
-      status = 'ABSENT';
-      scanTime = 'No gate scan';
-    }
-    return { day, status, scanTime };
-  });
+  const { weeks, daysInMonth, presentCount, lateCount, absentCount } = useMemo(() => {
+    const firstDayOfWeek = new Date(calendarYear, calendarMonth, 1).getDay();
+    const totalDays = new Date(calendarYear, calendarMonth + 1, 0).getDate();
 
-  const activeDayRecord = daysInMonth.find((d) => d.day === selectedDay) || daysInMonth[0];
+    const computedDays: CalendarDay[] = Array.from({ length: totalDays }, (_, i) => {
+      const day = i + 1;
+      const dayOfWeek = (firstDayOfWeek + i) % 7;
+      if (dayOfWeek === 0 || dayOfWeek === 6) {
+        return { day, status: 'WEEKEND', scanTime: 'Weekend' };
+      }
 
-  const handleSubmitLeave = () => {
-    if (!leaveNotes.trim()) {
-      Alert.alert('Note Required', 'Please enter a brief note for the classroom teacher.');
-      return;
+      // Deterministic mock attendance per month
+      if (calendarYear === 2026 && calendarMonth === 1) {
+        if (day === 6) return { day, status: 'LATE', scanTime: '07:44 AM' };
+        if (day === 17) return { day, status: 'ABSENT', scanTime: 'No gate scan' };
+      } else {
+        const seed = (calendarYear * 31 + calendarMonth * 17 + day) % 23;
+        if (seed === 4) return { day, status: 'LATE', scanTime: '07:42 AM' };
+        if (seed === 11) return { day, status: 'ABSENT', scanTime: 'No gate scan' };
+      }
+
+      return {
+        day,
+        status: 'PRESENT',
+        scanTime: `07:${10 + ((day * 3) % 15)} AM`,
+      };
+    });
+
+    const cells: Array<CalendarDay | null> = [
+      ...Array.from({ length: (firstDayOfWeek + 6) % 7 }, () => null),
+      ...computedDays,
+    ];
+    while (cells.length % 7 !== 0) {
+      cells.push(null);
     }
-    setShowLeaveForm(false);
-    setLeaveNotes('');
-    setToastMessage(`Leave notice submitted to ${child.teacherName}.`);
-    setTimeout(() => setToastMessage(null), 4000);
+
+    const groupedWeeks: Array<Array<CalendarDay | null>> = [];
+    for (let i = 0; i < cells.length; i += 7) {
+      groupedWeeks.push(cells.slice(i, i + 7));
+    }
+
+    return {
+      weeks: groupedWeeks,
+      daysInMonth: computedDays,
+      presentCount: computedDays.filter((d) => d.status === 'PRESENT').length,
+      lateCount: computedDays.filter((d) => d.status === 'LATE').length,
+      absentCount: computedDays.filter((d) => d.status === 'ABSENT').length,
+    };
+  }, [calendarYear, calendarMonth]);
+
+  const selectFirstSchoolDay = (year: number, month: number) => {
+    const firstDay = new Date(year, month, 1).getDay();
+    for (let d = 1; d <= 7; d++) {
+      const dow = (firstDay + d - 1) % 7;
+      if (dow !== 0 && dow !== 6) {
+        setSelectedDay(d);
+        return;
+      }
+    }
+    setSelectedDay(1);
   };
+
+  const handlePrevMonth = () => {
+    const nextMonth = calendarMonth === 0 ? 11 : calendarMonth - 1;
+    const nextYear = calendarMonth === 0 ? calendarYear - 1 : calendarYear;
+    setCalendarMonth(nextMonth);
+    setCalendarYear(nextYear);
+    selectFirstSchoolDay(nextYear, nextMonth);
+  };
+
+  const handleNextMonth = () => {
+    const nextMonth = calendarMonth === 11 ? 0 : calendarMonth + 1;
+    const nextYear = calendarMonth === 11 ? calendarYear + 1 : calendarYear;
+    setCalendarMonth(nextMonth);
+    setCalendarYear(nextYear);
+    selectFirstSchoolDay(nextYear, nextMonth);
+  };
+
+  const activeDayRecord =
+    daysInMonth.find((d) => d.day === selectedDay) ||
+    daysInMonth.find((d) => d.status !== 'WEEKEND') ||
+    daysInMonth[0];
 
   return (
     <ScrollView
@@ -67,182 +134,143 @@ export const AttendanceScreen: React.FC<AttendanceScreenProps> = ({
     >
       <MaterialTopBar
         title="Attendance"
-        subtitle="Biometric roll call & leave notes"
-        child={child}
-        onOpenChildSwitcher={onOpenChildSwitcher}
         onOpenProfile={onOpenProfile}
-        rightAction={
-          <TouchableOpacity
-            style={[styles.fabBtn, showLeaveForm && styles.fabBtnActive]}
-            onPress={() => setShowLeaveForm(!showLeaveForm)}
-            activeOpacity={0.8}
-          >
-            <MaterialIcons
-              name={showLeaveForm ? 'close' : 'edit-calendar'}
-              size={17}
-              color={colors.onPrimaryContainer}
-            />
-            <Text style={styles.fabBtnText}>
-              {showLeaveForm ? 'Close' : 'Leave'}
-            </Text>
-          </TouchableOpacity>
-        }
       />
 
-      {toastMessage ? (
-        <View style={styles.toast}>
-          <MaterialIcons name="check-circle" size={18} color={colors.success} />
-          <Text style={styles.toastText}>{toastMessage}</Text>
-        </View>
-      ) : null}
-
-      {/* Expandable Material 3 Leave Request Card */}
-      {showLeaveForm ? (
-        <View style={styles.card}>
-          <View style={styles.formHeaderRow}>
-            <View style={styles.formIconBadge}>
-              <MaterialIcons name="edit-note" size={20} color={colors.primary} />
-            </View>
-            <View style={styles.formHeaderText}>
-              <Text style={styles.formTitle}>Submit Absence Note</Text>
-              <Text style={styles.formDesc}>
-                Direct alert to {child.teacherName}
-              </Text>
-            </View>
-          </View>
-
-          <Text style={styles.inputLabel}>Reason Category</Text>
-          <View style={styles.reasonsRow}>
-            {(['Medical', 'Sickness', 'Family'] as const).map((r) => {
-              const isSelected = leaveReason === r;
-              return (
-                <TouchableOpacity
-                  key={r}
-                  style={[styles.reasonChip, isSelected && styles.reasonChipActive]}
-                  onPress={() => setLeaveReason(r)}
-                  activeOpacity={0.75}
-                >
-                  {isSelected ? (
-                    <MaterialIcons name="check" size={14} color={colors.onPrimaryContainer} />
-                  ) : null}
-                  <Text style={[styles.reasonChipText, isSelected && styles.reasonChipTextActive]}>
-                    {r}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-
-          <Text style={styles.inputLabel}>Teacher Note</Text>
-          <TextInput
-            style={styles.textArea}
-            multiline
-            numberOfLines={3}
-            placeholder="e.g., Medical appointment scheduled for tomorrow morning..."
-            placeholderTextColor={colors.textMuted}
-            value={leaveNotes}
-            onChangeText={setLeaveNotes}
-          />
-
-          <TouchableOpacity
-            style={styles.submitLeaveBtn}
-            onPress={handleSubmitLeave}
-            activeOpacity={0.85}
-          >
-            <MaterialIcons name="send" size={16} color={colors.onPrimary} />
-            <Text style={styles.submitLeaveBtnText}>Send Leave Notification</Text>
-          </TouchableOpacity>
-        </View>
-      ) : null}
-
-      {/* Google Fit-style Tonal Metrics Row */}
+      {/* Compact Google Fit-style Metrics Row */}
       <View style={styles.statsRow}>
         <View style={styles.statBox}>
           <Text style={styles.statBoxNum}>{child.attendanceRate}%</Text>
           <Text style={styles.statBoxLabel}>Term Rate</Text>
         </View>
         <View style={styles.statBox}>
-          <Text style={[styles.statBoxNum, { color: colors.success }]}>18</Text>
+          <Text style={[styles.statBoxNum, { color: colors.success }]}>{presentCount}</Text>
           <Text style={styles.statBoxLabel}>Present</Text>
         </View>
         <View style={styles.statBox}>
-          <Text style={[styles.statBoxNum, { color: colors.warning }]}>1</Text>
+          <Text style={[styles.statBoxNum, { color: colors.warning }]}>{lateCount}</Text>
           <Text style={styles.statBoxLabel}>Late</Text>
         </View>
         <View style={styles.statBox}>
-          <Text style={[styles.statBoxNum, { color: colors.danger }]}>1</Text>
+          <Text style={[styles.statBoxNum, { color: colors.danger }]}>{absentCount}</Text>
           <Text style={styles.statBoxLabel}>Absent</Text>
         </View>
       </View>
 
-      {/* Monthly Roll Call Calendar Card */}
+      {/* Compact Single-View Monthly Calendar Card */}
       <View style={styles.card}>
         <View style={styles.calendarHeader}>
-          <View>
-            <Text style={styles.monthTitle}>February 2026</Text>
-            <Text style={styles.monthSubtitle}>Tap any school day for gate scan time</Text>
-          </View>
+          <TouchableOpacity
+            style={styles.navBtn}
+            onPress={handlePrevMonth}
+            activeOpacity={0.75}
+            accessibilityRole="button"
+            accessibilityLabel="Previous month"
+          >
+            <MaterialIcons name="chevron-left" size={20} color={colors.onSurface} />
+          </TouchableOpacity>
+
+          <Text style={styles.monthTitle}>
+            {MONTH_NAMES[calendarMonth]} {calendarYear}
+          </Text>
+
+          <TouchableOpacity
+            style={styles.navBtn}
+            onPress={handleNextMonth}
+            activeOpacity={0.75}
+            accessibilityRole="button"
+            accessibilityLabel="Next month"
+          >
+            <MaterialIcons name="chevron-right" size={20} color={colors.onSurface} />
+          </TouchableOpacity>
+        </View>
+
+        {/* Weekday Headers */}
+        <View style={styles.weekRow}>
+          {WEEKDAYS.map((label, idx) => (
+            <View key={idx} style={styles.daySlot}>
+              <Text style={styles.weekdayText}>{label}</Text>
+            </View>
+          ))}
+        </View>
+
+        {/* Calendar Rows (Numbers Only, Compact Circles) */}
+        <View style={styles.calendarGrid}>
+          {weeks.map((week, wIdx) => (
+            <View key={wIdx} style={styles.weekRow}>
+              {week.map((d, cIdx) => {
+                if (!d) {
+                  return <View key={`empty-${wIdx}-${cIdx}`} style={styles.daySlot} />;
+                }
+
+                const isSelected = d.day === selectedDay;
+                const isWeekend = d.status === 'WEEKEND';
+
+                const circleStyle =
+                  d.status === 'PRESENT'
+                    ? { backgroundColor: colors.successSurface, color: colors.success }
+                    : d.status === 'LATE'
+                    ? { backgroundColor: colors.warningSurface, color: colors.warning }
+                    : d.status === 'ABSENT'
+                    ? { backgroundColor: colors.dangerSurface, color: colors.danger }
+                    : { backgroundColor: 'transparent', color: colors.textMuted };
+
+                return (
+                  <View key={d.day} style={styles.daySlot}>
+                    <TouchableOpacity
+                      disabled={isWeekend}
+                      onPress={() => setSelectedDay(d.day)}
+                      activeOpacity={0.75}
+                      style={[
+                        styles.dayCircle,
+                        { backgroundColor: circleStyle.backgroundColor },
+                        isSelected && styles.dayCircleSelected,
+                      ]}
+                    >
+                      <Text style={[styles.dayNum, { color: circleStyle.color }]}>
+                        {d.day}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                );
+              })}
+            </View>
+          ))}
+        </View>
+
+        {/* Status Legend at Bottom of Calendar */}
+        <View style={styles.legendRow}>
           <View style={styles.legend}>
             <View style={styles.legendItem}>
               <View style={[styles.legendDot, { backgroundColor: colors.success }]} />
-              <Text style={styles.legendText}>P</Text>
+              <Text style={styles.legendText}>Present</Text>
             </View>
             <View style={styles.legendItem}>
               <View style={[styles.legendDot, { backgroundColor: colors.warning }]} />
-              <Text style={styles.legendText}>L</Text>
+              <Text style={styles.legendText}>Late</Text>
             </View>
             <View style={styles.legendItem}>
               <View style={[styles.legendDot, { backgroundColor: colors.danger }]} />
-              <Text style={styles.legendText}>A</Text>
+              <Text style={styles.legendText}>Absent</Text>
             </View>
           </View>
         </View>
+      </View>
 
-        <View style={styles.grid}>
-          {daysInMonth.map((d) => {
-            const isSelected = d.day === selectedDay;
-            const palette =
-              d.status === 'PRESENT'
-                ? { bg: colors.successSurface, text: colors.success }
-                : d.status === 'LATE'
-                ? { bg: colors.warningSurface, text: colors.warning }
-                : { bg: colors.dangerSurface, text: colors.danger };
-
-            return (
-              <TouchableOpacity
-                key={d.day}
-                onPress={() => setSelectedDay(d.day)}
-                activeOpacity={0.75}
-                style={[
-                  styles.dayCell,
-                  { backgroundColor: palette.bg },
-                  isSelected && styles.dayCellSelected,
-                ]}
-              >
-                <Text style={[styles.dayNum, { color: palette.text }]}>{d.day}</Text>
-                <Text style={[styles.dayStatus, { color: palette.text }]}>{d.status[0]}</Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        {/* Google Clock-style Selected Day Readout */}
-        <View style={styles.dayDetailStrip}>
-          <View style={styles.dayDetailLeft}>
-            <View style={styles.dayDetailIcon}>
-              <MaterialIcons name="fingerprint" size={20} color={colors.primary} />
-            </View>
-            <View>
-              <Text style={styles.dayDetailTitle}>
-                Feb {activeDayRecord.day}, 2026 • {activeDayRecord.status}
-              </Text>
-              <Text style={styles.dayDetailSub}>
-                Biometric Gate Scan
-              </Text>
-            </View>
+      {/* Selected Day Gate Scan Card (Outside Calendar) */}
+      <View style={styles.dayDetailCard}>
+        <View style={styles.dayDetailLeft}>
+          <View style={styles.dayDetailIcon}>
+            <MaterialIcons name="fingerprint" size={20} color={colors.primary} />
           </View>
-          <Text style={styles.dayDetailTime}>{activeDayRecord.scanTime}</Text>
+          <View>
+            <Text style={styles.dayDetailTitle}>
+              {MONTH_SHORT[calendarMonth]} {activeDayRecord.day}, {calendarYear} • {activeDayRecord.status}
+            </Text>
+            <Text style={styles.dayDetailSub}>Biometric Gate Scan</Text>
+          </View>
         </View>
+        <Text style={styles.dayDetailTime}>{activeDayRecord.scanTime}</Text>
       </View>
     </ScrollView>
   );
@@ -254,127 +282,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
-    padding: 20,
-    paddingBottom: 28,
-    gap: 16,
-  },
-  fabBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: colors.primaryContainer,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: m3Shape.full,
-  },
-  fabBtnActive: {
-    backgroundColor: colors.surfaceContainer,
-  },
-  fabBtnText: {
-    ...m3Typography.labelLarge,
-    fontSize: 12,
-    color: colors.onPrimaryContainer,
-  },
-  toast: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: colors.successSurface,
-    padding: 14,
-    borderRadius: m3Shape.large,
-  },
-  toastText: {
-    ...m3Typography.labelLarge,
-    fontSize: 12,
-    color: colors.success,
-    flex: 1,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: m3Shape.extraLarge,
     padding: 18,
-    gap: 14,
-  },
-  formHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  formIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: colors.secondaryContainer,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  formHeaderText: {
-    flex: 1,
-    gap: 1,
-  },
-  formTitle: {
-    ...m3Typography.titleMedium,
-    color: colors.onSurface,
-  },
-  formDesc: {
-    ...m3Typography.bodySmall,
-    color: colors.onSurfaceVariant,
-  },
-  inputLabel: {
-    ...m3Typography.labelLarge,
-    fontSize: 12,
-    color: colors.onSurfaceVariant,
-  },
-  reasonsRow: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  reasonChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: m3Shape.small,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.outline,
-  },
-  reasonChipActive: {
-    backgroundColor: colors.primaryContainer,
-    borderColor: colors.primaryContainer,
-  },
-  reasonChipText: {
-    ...m3Typography.labelLarge,
-    fontSize: 12,
-    color: colors.onSurfaceVariant,
-  },
-  reasonChipTextActive: {
-    color: colors.onPrimaryContainer,
-  },
-  textArea: {
-    backgroundColor: colors.surfaceContainerLow,
-    borderWidth: 1,
-    borderColor: colors.outline,
-    borderRadius: m3Shape.medium,
-    padding: 12,
-    ...m3Typography.bodyMedium,
-    color: colors.onSurface,
-    minHeight: 78,
-    textAlignVertical: 'top',
-  },
-  submitLeaveBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    backgroundColor: colors.primary,
-    paddingVertical: 13,
-    borderRadius: m3Shape.full,
-  },
-  submitLeaveBtnText: {
-    ...m3Typography.labelLarge,
-    color: colors.onPrimary,
+    paddingBottom: 24,
+    gap: 12,
   },
   statsRow: {
     flexDirection: 'row',
@@ -384,13 +294,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.surface,
     borderRadius: m3Shape.large,
-    paddingVertical: 14,
+    paddingVertical: 11,
     alignItems: 'center',
-    gap: 2,
+    gap: 1,
   },
   statBoxNum: {
-    ...m3Typography.titleLarge,
-    fontSize: 18,
+    ...m3Typography.titleMedium,
+    fontSize: 17,
     color: colors.onSurface,
     fontVariant: ['tabular-nums'],
   },
@@ -400,33 +310,46 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: colors.onSurfaceVariant,
   },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: m3Shape.extraLarge,
+    padding: 16,
+    gap: 12,
+  },
   calendarHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  navBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: colors.surfaceContainerLow,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   monthTitle: {
     ...m3Typography.titleMedium,
     color: colors.onSurface,
+    textAlign: 'center',
   },
-  monthSubtitle: {
-    ...m3Typography.bodySmall,
-    color: colors.onSurfaceVariant,
-    marginTop: 2,
+  legendRow: {
+    borderTopWidth: 1,
+    borderTopColor: colors.outlineVariant,
+    paddingTop: 10,
+    alignItems: 'center',
   },
   legend: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    backgroundColor: colors.surfaceContainerLow,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: m3Shape.full,
+    gap: 14,
   },
   legendItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 5,
   },
   legendDot: {
     width: 7,
@@ -434,44 +357,52 @@ const styles = StyleSheet.create({
     borderRadius: 3.5,
   },
   legendText: {
-    fontFamily: m3FontFamily.bold,
-    fontSize: 10,
+    fontFamily: m3FontFamily.semiBold,
+    fontSize: 11,
     color: colors.onSurfaceVariant,
   },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
+  calendarGrid: {
+    gap: 6,
   },
-  dayCell: {
-    width: '17.6%',
-    aspectRatio: 1,
-    borderRadius: m3Shape.medium,
+  weekRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  daySlot: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dayCellSelected: {
+  weekdayText: {
+    fontFamily: m3FontFamily.semiBold,
+    fontSize: 11,
+    color: colors.onSurfaceVariant,
+    paddingBottom: 2,
+  },
+  dayCircle: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dayCircleSelected: {
     borderWidth: 2,
     borderColor: colors.primary,
   },
   dayNum: {
-    fontFamily: m3FontFamily.bold,
-    fontSize: 14,
+    fontFamily: m3FontFamily.semiBold,
+    fontSize: 13,
     fontVariant: ['tabular-nums'],
   },
-  dayStatus: {
-    fontFamily: m3FontFamily.bold,
-    fontSize: 9,
-    marginTop: 1,
-  },
-  dayDetailStrip: {
+  dayDetailCard: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: colors.surfaceContainerLow,
-    borderRadius: m3Shape.large,
-    padding: 14,
-    gap: 10,
+    backgroundColor: colors.surface,
+    borderRadius: m3Shape.extraLarge,
+    padding: 16,
+    gap: 12,
   },
   dayDetailLeft: {
     flexDirection: 'row',
@@ -480,9 +411,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   dayDetailIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
     backgroundColor: colors.secondaryContainer,
     alignItems: 'center',
     justifyContent: 'center',

@@ -204,7 +204,7 @@ export default function SchoolDetailsPage() {
           </div>
         </div>
 
-        {/* Ministry of Education Zonal Hierarchy */}
+        {/* Zonal Hierarchy */}
         <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
           <h2 className="text-base font-medium text-[#202124] border-b border-[#dadce0] pb-2">
             Education Jurisdiction & Zone

@@ -47,7 +47,7 @@ export default function SchoolSettingsPage() {
               onChange={(e) => setSchoolName(e.target.value)}
             />
             <InputField
-              label="School Code (MoE)"
+              label="School Code"
               value={schoolCode}
               disabled
               helperText="Managed by Platform Administrator"

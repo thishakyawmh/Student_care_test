@@ -99,7 +99,7 @@ export default function SchoolReportsPage() {
               type: 'PDF Format',
             },
             {
-              title: 'MoE Western Province Annual Compliance Census',
+              title: 'Western Province Annual Compliance Census',
               desc: 'Verified institutional numbers, teacher-student ratios, and zonal demographic allocations.',
               type: 'Government Data Export',
             },

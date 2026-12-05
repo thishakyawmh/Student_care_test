@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
 import { m3Shape, m3Typography, m3FontFamily } from '../theme/tokens';
 import { MaterialTopBar } from '../components/MaterialTopBar';
+import { StudentProfileModal } from '../components/StudentProfileModal';
 import { LinkedChild, ParentNotice } from '../mock/parent-mock-data';
 import type { DockTab } from '../../App';
 
@@ -67,6 +68,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenProfile,
   onNavigateTab,
 }) => {
+  const [showStudentProfile, setShowStudentProfile] = useState(false);
   const emergencyNotice = notices.find((n) => n.priority === 'EMERGENCY');
   const latestNotice = notices[1] || notices[0];
   const unreadCount = notices.filter((n) => !n.isRead).length;
@@ -115,14 +117,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             {child.name}
           </Text>
           <Text style={styles.studentGrade} numberOfLines={1}>
-            {child.section} • Roll #{child.rollNo}
+            {child.section} • {child.admissionNo}
           </Text>
-          <View style={styles.studentSchoolRow}>
-            <MaterialIcons name="account-balance" size={13} color={colors.primary} />
-            <Text style={styles.studentSchool} numberOfLines={1}>
-              {child.schoolName}
-            </Text>
-          </View>
+          <Text style={styles.studentSchool} numberOfLines={1}>
+            {child.schoolName}
+          </Text>
         </View>
 
         <View style={styles.switchPill}>
@@ -130,47 +129,46 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </View>
       </TouchableOpacity>
 
-      {/* Google Safety + Fit + Clock Hero Card */}
-      <View style={styles.heroCard}>
+      {/* Morning Roll Call Card (Material 3 Two-Zone Expressive Card) */}
+      <TouchableOpacity
+        style={styles.heroCard}
+        onPress={() => onNavigateTab('ATTENDANCE')}
+        activeOpacity={0.85}
+      >
         <View style={styles.heroHeaderRow}>
           <View style={styles.heroStatusLeft}>
             <View style={[styles.safetyShieldCircle, { backgroundColor: safety.bg }]}>
-              <MaterialIcons name={safety.icon} size={24} color={safety.fg} />
+              <MaterialIcons name="fingerprint" size={24} color={safety.fg} />
             </View>
             <View style={styles.heroTitleGroup}>
+              <Text style={styles.heroOverline}>TODAY&apos;S ROLL CALL</Text>
               <Text style={styles.heroHeadline}>{safety.headline}</Text>
-              <Text style={[styles.heroStatusSub, { color: safety.fg }]}>
-                {safety.pill}
-              </Text>
             </View>
           </View>
 
-          {/* Google Fit-style Circular Attendance Ring */}
-          <View style={styles.fitRingOuter}>
-            <View style={styles.fitRingInner}>
-              <Text style={styles.fitRingValue}>{child.attendanceRate}%</Text>
-              <Text style={styles.fitRingLabel}>Term</Text>
-            </View>
+          <View style={styles.timeBadge}>
+            <MaterialIcons name="access-time" size={14} color={colors.primary} />
+            <Text style={styles.timeBadgeText}>{child.todayTime}</Text>
           </View>
         </View>
 
-        {/* Google Clock-inspired Display Time + School Details Strip */}
-        <View style={styles.clockStrip}>
-          <View style={styles.clockTimeBlock}>
-            <Text style={styles.clockOverline}>GATE SCAN TIME</Text>
-            <Text style={styles.clockDisplayTime}>{child.todayTime}</Text>
-          </View>
-          <View style={styles.clockDivider} />
-          <View style={styles.clockSchoolBlock}>
-            <Text style={styles.clockSchoolName} numberOfLines={1}>
-              {child.schoolName}
-            </Text>
-            <Text style={styles.clockTeacher} numberOfLines={1}>
-              Class Teacher: {child.teacherName}
-            </Text>
+        <View style={styles.heroMetricsRow}>
+          <View style={styles.heroMetricBox}>
+            <View style={styles.metricHeaderRow}>
+              <Text style={styles.metricLabel}>Term Rate</Text>
+              <Text style={styles.metricValue}>{child.attendanceRate}%</Text>
+            </View>
+            <View style={styles.metricTrack}>
+              <View
+                style={[
+                  styles.metricFill,
+                  { width: `${Math.min(100, child.attendanceRate)}%`, backgroundColor: safety.fg },
+                ]}
+              />
+            </View>
           </View>
         </View>
-      </View>
+      </TouchableOpacity>
 
       {/* Google Safety-inspired 2x2 Tonal Feature Tiles */}
       <View style={styles.sectionBlock}>
@@ -178,9 +176,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <View style={styles.tileGrid}>
           {[
             {
-              title: 'Report Absence',
-              subtitle: 'Send leave note',
-              icon: 'event-busy' as const,
+              title: 'Attendance',
+              subtitle: 'Monthly roll call & logs',
+              icon: 'event-available' as const,
               iconColor: colors.primary,
               iconBg: colors.primaryContainer,
               tileBg: colors.surface,
@@ -237,6 +235,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </View>
             </TouchableOpacity>
           ))}
+
+          <TouchableOpacity
+            style={styles.fullWidthTile}
+            onPress={() => setShowStudentProfile(true)}
+            activeOpacity={0.8}
+          >
+            <View style={styles.fullWidthTileLeft}>
+              <View style={[styles.tileIconCircle, { backgroundColor: colors.secondaryContainer }]}>
+                <MaterialIcons name="badge" size={22} color={colors.primary} />
+              </View>
+              <View style={[styles.tileTextBlock, { flex: 1 }]}>
+                <Text style={styles.tileTitle} numberOfLines={1}>
+                  Student Profile
+                </Text>
+                <Text style={styles.tileSubtitle} numberOfLines={1}>
+                  {child.name} • Adm {child.admissionNo}
+                </Text>
+              </View>
+            </View>
+            <MaterialIcons name="chevron-right" size={22} color={colors.onSurfaceVariant} />
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -320,6 +339,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </Text>
         </TouchableOpacity>
       ) : null}
+
+      <StudentProfileModal
+        visible={showStudentProfile}
+        child={child}
+        onClose={() => setShowStudentProfile(false)}
+        onSwitchStudent={onOpenChildSwitcher}
+      />
     </ScrollView>
   );
 };
@@ -382,17 +408,11 @@ const styles = StyleSheet.create({
     fontFamily: m3FontFamily.medium,
     color: colors.onSurfaceVariant,
   },
-  studentSchoolRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    marginTop: 1,
-  },
   studentSchool: {
     ...m3Typography.bodySmall,
     fontFamily: m3FontFamily.semiBold,
     color: colors.primary,
-    flex: 1,
+    marginTop: 1,
   },
   switchPill: {
     width: 34,
@@ -450,14 +470,14 @@ const styles = StyleSheet.create({
   heroCard: {
     backgroundColor: colors.surface,
     borderRadius: m3Shape.extraLarge,
-    padding: 20,
-    gap: 16,
+    padding: 18,
+    gap: 14,
   },
   heroHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
+    gap: 10,
   },
   heroStatusLeft: {
     flexDirection: 'row',
@@ -466,86 +486,81 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   safetyShieldCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     alignItems: 'center',
     justifyContent: 'center',
   },
   heroTitleGroup: {
     flex: 1,
-    gap: 2,
+    gap: 1,
   },
-  heroHeadline: {
-    ...m3Typography.titleLarge,
-    color: colors.onSurface,
-  },
-  heroStatusSub: {
-    ...m3Typography.labelLarge,
-    fontSize: 12,
-  },
-  fitRingOuter: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    borderWidth: 4,
-    borderColor: colors.success,
-    backgroundColor: colors.successSurface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  fitRingInner: {
-    alignItems: 'center',
-  },
-  fitRingValue: {
-    fontFamily: m3FontFamily.bold,
-    fontSize: 13,
-    color: colors.success,
-    fontVariant: ['tabular-nums'],
-  },
-  fitRingLabel: {
-    fontFamily: m3FontFamily.semiBold,
-    fontSize: 9,
-    color: colors.success,
-  },
-  clockStrip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.surfaceContainerLow,
-    borderRadius: m3Shape.large,
-    padding: 14,
-    gap: 14,
-  },
-  clockTimeBlock: {
-    gap: 2,
-  },
-  clockOverline: {
+  heroOverline: {
     ...m3Typography.labelSmall,
     fontSize: 10,
     color: colors.onSurfaceVariant,
+    letterSpacing: 0.7,
   },
-  clockDisplayTime: {
+  heroHeadline: {
     ...m3Typography.titleLarge,
-    fontSize: 22,
+    fontSize: 19,
+    color: colors.onSurface,
+  },
+  timeBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: colors.secondaryContainer,
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+    borderRadius: m3Shape.full,
+  },
+  timeBadgeText: {
+    fontFamily: m3FontFamily.bold,
+    fontSize: 13,
     color: colors.primary,
     fontVariant: ['tabular-nums'],
   },
-  clockDivider: {
-    width: 1,
-    height: 36,
-    backgroundColor: colors.outlineVariant,
+  heroMetricsRow: {
+    flexDirection: 'row',
+    gap: 10,
   },
-  clockSchoolBlock: {
+  heroMetricBox: {
     flex: 1,
-    gap: 3,
+    backgroundColor: colors.surfaceContainerLow,
+    borderRadius: m3Shape.large,
+    padding: 13,
+    justifyContent: 'space-between',
+    gap: 8,
   },
-  clockSchoolName: {
-    ...m3Typography.titleSmall,
-    color: colors.onSurface,
+  metricHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: 4,
   },
-  clockTeacher: {
+  metricLabel: {
     ...m3Typography.bodySmall,
+    fontFamily: m3FontFamily.medium,
+    fontSize: 11,
     color: colors.onSurfaceVariant,
+  },
+  metricValue: {
+    fontFamily: m3FontFamily.bold,
+    fontSize: 16,
+    color: colors.onSurface,
+    fontVariant: ['tabular-nums'],
+  },
+  metricTrack: {
+    height: 6,
+    backgroundColor: colors.surfaceContainer,
+    borderRadius: 3,
+    overflow: 'hidden',
+  },
+  metricFill: {
+    height: '100%',
+    borderRadius: 3,
   },
   sectionBlock: {
     gap: 10,
@@ -565,6 +580,22 @@ const styles = StyleSheet.create({
     borderRadius: m3Shape.large,
     padding: 16,
     gap: 12,
+  },
+  fullWidthTile: {
+    width: '100%',
+    backgroundColor: colors.surface,
+    borderRadius: m3Shape.large,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  fullWidthTileLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    flex: 1,
   },
   tileIconCircle: {
     width: 42,

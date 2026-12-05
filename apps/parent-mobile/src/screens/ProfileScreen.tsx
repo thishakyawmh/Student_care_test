@@ -7,10 +7,14 @@ import {
   ScrollView,
   TextInput,
   Alert,
+  Modal,
+  Pressable,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
-import { m3Shape, m3Typography, m3FontFamily } from '../theme/tokens';
+import { m3Shape, m3Elevation, m3Typography, m3FontFamily } from '../theme/tokens';
 import { mockParentUser, LinkedChild } from '../mock/parent-mock-data';
 
 interface ProfileScreenProps {
@@ -20,6 +24,7 @@ interface ProfileScreenProps {
   onBack: () => void;
   onLogout: () => void;
   onLinkStudentSuccess: (newChild: LinkedChild) => void;
+  initialOpenLinkModal?: boolean;
 }
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({
@@ -29,16 +34,37 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onBack,
   onLogout,
   onLinkStudentSuccess,
+  initialOpenLinkModal = false,
 }) => {
-  const [showLinkForm, setShowLinkForm] = useState(false);
+  const [showLinkModal, setShowLinkModal] = useState(initialOpenLinkModal);
+  const [schoolId, setSchoolId] = useState('');
   const [admissionNo, setAdmissionNo] = useState('');
-  const [dob, setDob] = useState('');
+  const [parentNic, setParentNic] = useState('');
+  const [linkError, setLinkError] = useState<string | null>(null);
   const [selectedLanguage, setSelectedLanguage] = useState<'English' | 'Sinhala' | 'Tamil'>('English');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  const openLinkModal = () => {
+    setLinkError(null);
+    setShowLinkModal(true);
+  };
+
+  const closeLinkModal = () => {
+    setShowLinkModal(false);
+    setLinkError(null);
+  };
+
   const handleLinkStudent = () => {
+    if (!schoolId.trim()) {
+      setLinkError('Please enter the School ID.');
+      return;
+    }
     if (!admissionNo.trim()) {
-      Alert.alert('Admission Number Required', 'Please enter student admission number.');
+      setLinkError('Please enter the student Admission Number.');
+      return;
+    }
+    if (!parentNic.trim()) {
+      setLinkError('Please enter the Linked Parent NIC Number.');
       return;
     }
 
@@ -46,10 +72,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       id: `child-${Date.now()}`,
       name: 'Kusal Mendis Gunaratne',
       admissionNo: admissionNo.trim().toUpperCase(),
-      schoolName: 'Ananda College, Colombo 10',
+      schoolName: `School (${schoolId.trim().toUpperCase()})`,
       grade: 'Grade 4',
       section: 'Grade 4B',
-      rollNo: 15,
       teacherName: 'Mrs. Sujatha Perera',
       attendanceRate: 91.2,
       todayStatus: 'PRESENT',
@@ -64,9 +89,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     };
 
     onLinkStudentSuccess(newChild);
-    setShowLinkForm(false);
+    setShowLinkModal(false);
+    setSchoolId('');
     setAdmissionNo('');
-    setDob('');
+    setParentNic('');
+    setLinkError(null);
     setToastMessage(`Student profile for ${newChild.name} linked successfully.`);
     setTimeout(() => setToastMessage(null), 4000);
   };
@@ -113,6 +140,15 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
         {/* Google Account Identity Card */}
         <View style={styles.card}>
+          {mockParentUser.emailVerified && mockParentUser.email ? (
+            <View
+              style={styles.verifiedCornerBadge}
+              accessibilityLabel="Email verified account"
+            >
+              <MaterialIcons name="verified" size={18} color={colors.success} />
+            </View>
+          ) : null}
+
           <View style={styles.profileHeader}>
             <View style={styles.avatar}>
               <Text style={styles.avatarText}>SS</Text>
@@ -125,14 +161,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </Text>
             </View>
           </View>
-
-          <View style={styles.verifiedRow}>
-            <View style={styles.verifiedBadgePill}>
-              <MaterialIcons name="verified-user" size={14} color={colors.success} />
-              <Text style={styles.verifiedBadge}>Verified Caregiver</Text>
-            </View>
-            <Text style={styles.govTag}>MoE Sri Lanka</Text>
-          </View>
         </View>
 
         {/* Linked Students Grouped Card */}
@@ -143,54 +171,17 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </Text>
             <TouchableOpacity
               style={styles.linkToggleBtn}
-              onPress={() => setShowLinkForm(!showLinkForm)}
+              onPress={openLinkModal}
               activeOpacity={0.75}
             >
               <MaterialIcons
-                name={showLinkForm ? 'close' : 'person-add-alt-1'}
+                name="person-add-alt-1"
                 size={15}
                 color={colors.onPrimaryContainer}
               />
-              <Text style={styles.linkText}>
-                {showLinkForm ? 'Cancel' : 'Link Child'}
-              </Text>
+              <Text style={styles.linkText}>Link Child</Text>
             </TouchableOpacity>
           </View>
-
-          {showLinkForm ? (
-            <View style={styles.linkForm}>
-              <Text style={styles.formTitle}>Link Student Profile</Text>
-              <Text style={styles.formDesc}>
-                Enter the admission number issued by your child&apos;s school office.
-              </Text>
-
-              <Text style={styles.inputLabel}>Admission Number *</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="e.g., AC-2021-4871"
-                placeholderTextColor={colors.textMuted}
-                value={admissionNo}
-                onChangeText={setAdmissionNo}
-              />
-
-              <Text style={styles.inputLabel}>Date of Birth (YYYY-MM-DD)</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="e.g., 2016-01-28"
-                placeholderTextColor={colors.textMuted}
-                value={dob}
-                onChangeText={setDob}
-              />
-
-              <TouchableOpacity
-                style={styles.submitBtn}
-                onPress={handleLinkStudent}
-                activeOpacity={0.85}
-              >
-                <Text style={styles.submitBtnText}>Verify & Link Student</Text>
-              </TouchableOpacity>
-            </View>
-          ) : null}
 
           <View style={styles.childrenList}>
             {childrenList.map((c) => {
@@ -273,6 +264,111 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           Student Care • v0.1.0
         </Text>
       </ScrollView>
+
+      {/* Link Child Popup Dialog */}
+      <Modal
+        visible={showLinkModal}
+        transparent
+        animationType="fade"
+        onRequestClose={closeLinkModal}
+      >
+        <KeyboardAvoidingView
+          style={styles.modalBackdrop}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
+          <Pressable style={styles.modalBackdropPress} onPress={closeLinkModal}>
+            <Pressable style={styles.modalCard} onPress={(e) => e.stopPropagation()}>
+              <View style={styles.modalHeader}>
+                <View style={styles.modalHeaderText}>
+                  <Text style={styles.modalTitle}>Link Child</Text>
+                  <Text style={styles.formDesc}>
+                    Enter your school and verification details to link a student.
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  style={styles.modalCloseBtn}
+                  onPress={closeLinkModal}
+                  accessibilityRole="button"
+                  accessibilityLabel="Close link child dialog"
+                >
+                  <MaterialIcons name="close" size={20} color={colors.onSurfaceVariant} />
+                </TouchableOpacity>
+              </View>
+
+              {linkError ? (
+                <View style={styles.errorBanner}>
+                  <MaterialIcons name="error-outline" size={16} color={colors.danger} />
+                  <Text style={styles.errorBannerText}>{linkError}</Text>
+                </View>
+              ) : null}
+
+              <View style={styles.modalFields}>
+                <View style={styles.fieldGroup}>
+                  <Text style={styles.inputLabel}>School ID *</Text>
+                  <TextInput
+                    style={styles.input}
+                    placeholder="e.g., SCH-COL-001"
+                    placeholderTextColor={colors.textMuted}
+                    value={schoolId}
+                    onChangeText={(text) => {
+                      setSchoolId(text);
+                      if (linkError) setLinkError(null);
+                    }}
+                    autoCapitalize="characters"
+                  />
+                </View>
+
+                <View style={styles.fieldGroup}>
+                  <Text style={styles.inputLabel}>Admission Number *</Text>
+                  <TextInput
+                    style={styles.input}
+                    placeholder="e.g., AC-2021-4871"
+                    placeholderTextColor={colors.textMuted}
+                    value={admissionNo}
+                    onChangeText={(text) => {
+                      setAdmissionNo(text);
+                      if (linkError) setLinkError(null);
+                    }}
+                    autoCapitalize="characters"
+                  />
+                </View>
+
+                <View style={styles.fieldGroup}>
+                  <Text style={styles.inputLabel}>Linked Parent NIC Number *</Text>
+                  <TextInput
+                    style={styles.input}
+                    placeholder="e.g., 198212401822"
+                    placeholderTextColor={colors.textMuted}
+                    value={parentNic}
+                    onChangeText={(text) => {
+                      setParentNic(text);
+                      if (linkError) setLinkError(null);
+                    }}
+                    autoCapitalize="characters"
+                  />
+                </View>
+              </View>
+
+              <View style={styles.modalActions}>
+                <TouchableOpacity
+                  style={styles.cancelModalBtn}
+                  onPress={closeLinkModal}
+                  activeOpacity={0.75}
+                >
+                  <Text style={styles.cancelModalBtnText}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.submitBtn}
+                  onPress={handleLinkStudent}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.submitBtnText}>Verify & Link</Text>
+                </TouchableOpacity>
+              </View>
+            </Pressable>
+          </Pressable>
+        </KeyboardAvoidingView>
+      </Modal>
     </View>
   );
 };
@@ -355,6 +451,18 @@ const styles = StyleSheet.create({
   profileDetails: {
     flex: 1,
     gap: 2,
+    paddingRight: 32,
+  },
+  verifiedCornerBadge: {
+    position: 'absolute',
+    top: 14,
+    right: 14,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: colors.successSurface,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   name: {
     ...m3Typography.titleMedium,
@@ -362,32 +470,6 @@ const styles = StyleSheet.create({
   },
   metaLine: {
     ...m3Typography.bodySmall,
-    color: colors.onSurfaceVariant,
-  },
-  verifiedRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderTopWidth: 1,
-    borderTopColor: colors.outlineVariant,
-    paddingTop: 12,
-  },
-  verifiedBadgePill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: colors.successSurface,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: m3Shape.full,
-  },
-  verifiedBadge: {
-    ...m3Typography.labelSmall,
-    color: colors.success,
-  },
-  govTag: {
-    ...m3Typography.bodySmall,
-    fontSize: 11,
     color: colors.onSurfaceVariant,
   },
   sectionHeader: {
@@ -414,15 +496,63 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.onPrimaryContainer,
   },
-  linkForm: {
-    backgroundColor: colors.surfaceContainerLow,
-    borderRadius: m3Shape.large,
-    padding: 14,
-    gap: 8,
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(31, 31, 31, 0.45)',
   },
-  formTitle: {
-    ...m3Typography.titleSmall,
+  modalBackdropPress: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 20,
+  },
+  modalCard: {
+    backgroundColor: colors.surface,
+    borderRadius: m3Shape.extraLarge,
+    padding: 20,
+    gap: 14,
+    ...m3Elevation.level2,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: 10,
+  },
+  modalHeaderText: {
+    flex: 1,
+  },
+  modalTitle: {
+    ...m3Typography.titleLarge,
+    fontSize: 19,
     color: colors.onSurface,
+  },
+  modalCloseBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: colors.surfaceContainerLow,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  errorBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.dangerSurface,
+    borderRadius: m3Shape.medium,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+  },
+  errorBannerText: {
+    ...m3Typography.bodySmall,
+    color: colors.danger,
+    flex: 1,
+  },
+  modalFields: {
+    gap: 12,
+  },
+  fieldGroup: {
+    gap: 5,
   },
   formDesc: {
     ...m3Typography.bodySmall,
@@ -435,7 +565,7 @@ const styles = StyleSheet.create({
     color: colors.onSurfaceVariant,
   },
   input: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceContainerLow,
     borderWidth: 1,
     borderColor: colors.outline,
     borderRadius: m3Shape.medium,
@@ -444,12 +574,29 @@ const styles = StyleSheet.create({
     ...m3Typography.bodyMedium,
     color: colors.onSurface,
   },
+  modalActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 4,
+  },
+  cancelModalBtn: {
+    paddingHorizontal: 16,
+    paddingVertical: 11,
+    borderRadius: m3Shape.full,
+    backgroundColor: colors.surfaceContainerLow,
+  },
+  cancelModalBtnText: {
+    ...m3Typography.labelLarge,
+    color: colors.onSurfaceVariant,
+  },
   submitBtn: {
     backgroundColor: colors.primary,
-    paddingVertical: 12,
+    paddingHorizontal: 20,
+    paddingVertical: 11,
     borderRadius: m3Shape.full,
     alignItems: 'center',
-    marginTop: 4,
   },
   submitBtnText: {
     ...m3Typography.labelLarge,

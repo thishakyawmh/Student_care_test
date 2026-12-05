@@ -160,7 +160,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
 
           <View style={styles.footer}>
             <MaterialIcons name="verified" size={14} color={colors.success} />
-            <Text style={styles.footerText}>Ministry of Education • Sri Lanka</Text>
+            <Text style={styles.footerText}>Student Care • Sri Lanka</Text>
           </View>
         </View>
       </ScrollView>

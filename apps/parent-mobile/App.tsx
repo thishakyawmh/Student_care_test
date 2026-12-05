@@ -65,6 +65,7 @@ export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [activeTab, setActiveTab] = useState<DockTab>('HOME');
   const [showProfileScreen, setShowProfileScreen] = useState(false);
+  const [openLinkChildOnProfile, setOpenLinkChildOnProfile] = useState(false);
   const [childrenList, setChildrenList] = useState<LinkedChild[]>(mockLinkedChildren);
   const [activeChildId, setActiveChildId] = useState<string>('child-01');
   const [notices, setNotices] = useState<ParentNotice[]>(mockParentNotices);
@@ -116,12 +117,17 @@ export default function App() {
           childrenList={childrenList}
           activeChildId={activeChildId}
           onSelectChild={(id) => setActiveChildId(id)}
-          onBack={() => setShowProfileScreen(false)}
+          onBack={() => {
+            setShowProfileScreen(false);
+            setOpenLinkChildOnProfile(false);
+          }}
           onLogout={() => {
             setShowProfileScreen(false);
+            setOpenLinkChildOnProfile(false);
             setIsAuthenticated(false);
           }}
           onLinkStudentSuccess={handleLinkStudentSuccess}
+          initialOpenLinkModal={openLinkChildOnProfile}
         />
       </SafeAreaView>
     );
@@ -145,14 +151,12 @@ export default function App() {
         {activeTab === 'ATTENDANCE' && (
           <AttendanceScreen
             child={activeChild}
-            onOpenChildSwitcher={() => setShowChildSwitcher(true)}
             onOpenProfile={() => setShowProfileScreen(true)}
           />
         )}
         {activeTab === 'RESULTS' && (
           <ResultsScreen
             child={activeChild}
-            onOpenChildSwitcher={() => setShowChildSwitcher(true)}
             onOpenProfile={() => setShowProfileScreen(true)}
           />
         )}
@@ -173,7 +177,10 @@ export default function App() {
         selectedChildId={activeChildId}
         onSelectChild={(id) => setActiveChildId(id)}
         onClose={() => setShowChildSwitcher(false)}
-        onLinkNewChild={() => setShowProfileScreen(true)}
+        onLinkNewChild={() => {
+          setOpenLinkChildOnProfile(true);
+          setShowProfileScreen(true);
+        }}
       />
 
       {/* 4-Button Google Material 3 Bottom Dock */}

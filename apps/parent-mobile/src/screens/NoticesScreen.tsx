@@ -44,48 +44,48 @@ export const NoticesScreen: React.FC<NoticesScreenProps> = ({
     >
       <MaterialTopBar
         title="Notices"
-        subtitle="School circulars & urgent alerts"
         onOpenProfile={onOpenProfile}
-        rightAction={
-          unreadCount > 0 ? (
-            <TouchableOpacity
-              style={styles.markReadBtn}
-              onPress={onMarkAllRead}
-              activeOpacity={0.75}
-            >
-              <MaterialIcons name="done-all" size={16} color={colors.onPrimaryContainer} />
-              <Text style={styles.markReadText}>Mark read</Text>
-            </TouchableOpacity>
-          ) : null
-        }
       />
 
-      {/* Google Files-inspired Filter Chips */}
-      <View style={styles.filterRow}>
-        {(
-          [
-            { key: 'ALL', label: `All (${notices.length})` },
-            { key: 'UNREAD', label: `Unread (${unreadCount})` },
-            { key: 'EMERGENCY', label: 'Urgent' },
-          ] as const
-        ).map((f) => {
-          const isSelected = filter === f.key;
-          return (
-            <TouchableOpacity
-              key={f.key}
-              style={[styles.filterChip, isSelected && styles.filterChipActive]}
-              onPress={() => setFilter(f.key)}
-              activeOpacity={0.75}
-            >
-              {isSelected ? (
-                <MaterialIcons name="check" size={14} color={colors.onPrimaryContainer} />
-              ) : null}
-              <Text style={[styles.filterChipText, isSelected && styles.filterChipTextActive]}>
-                {f.label}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
+      {/* Google Files-inspired Filter Chips + Mark Read */}
+      <View style={styles.filterHeaderRow}>
+        <View style={styles.filterRow}>
+          {(
+            [
+              { key: 'ALL', label: `All (${notices.length})` },
+              { key: 'UNREAD', label: `Unread (${unreadCount})` },
+              { key: 'EMERGENCY', label: 'Urgent' },
+            ] as const
+          ).map((f) => {
+            const isSelected = filter === f.key;
+            return (
+              <TouchableOpacity
+                key={f.key}
+                style={[styles.filterChip, isSelected && styles.filterChipActive]}
+                onPress={() => setFilter(f.key)}
+                activeOpacity={0.75}
+              >
+                {isSelected ? (
+                  <MaterialIcons name="check" size={14} color={colors.onPrimaryContainer} />
+                ) : null}
+                <Text style={[styles.filterChipText, isSelected && styles.filterChipTextActive]}>
+                  {f.label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+
+        {unreadCount > 0 ? (
+          <TouchableOpacity
+            style={styles.markReadBtn}
+            onPress={onMarkAllRead}
+            activeOpacity={0.75}
+          >
+            <MaterialIcons name="done-all" size={15} color={colors.primary} />
+            <Text style={styles.markReadText}>Read all</Text>
+          </TouchableOpacity>
+        ) : null}
       </View>
 
       {/* Circulars List */}
@@ -186,19 +186,25 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
     gap: 14,
   },
+  filterHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    flexWrap: 'wrap',
+  },
   markReadBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    backgroundColor: colors.primaryContainer,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
     borderRadius: m3Shape.full,
   },
   markReadText: {
     ...m3Typography.labelLarge,
     fontSize: 12,
-    color: colors.onPrimaryContainer,
+    color: colors.primary,
   },
   filterRow: {
     flexDirection: 'row',

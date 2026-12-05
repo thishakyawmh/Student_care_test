@@ -215,7 +215,7 @@ export default function RegisterSchoolPage() {
                 error={errors.name}
               />
               <InputField
-                label="School Code (MoE / Board) *"
+                label="School Code *"
                 value={formData.code}
                 onChange={(e) => updateField('code', e.target.value)}
                 placeholder="e.g., KUR-MALI-01"
@@ -413,7 +413,7 @@ export default function RegisterSchoolPage() {
                   className="mt-0.5 rounded border-[#dadce0] text-[#1a73e8] focus:ring-[#1a73e8]"
                 />
                 <span>
-                  I confirm this institution holds valid Ministry of Education Sri Lanka registration and agree to adhere to the National Student Care data privacy standards.
+                  I confirm this institution holds valid school registration and agree to adhere to the National Student Care data privacy standards.
                 </span>
               </label>
               {errors.agreedToTerms && (

@@ -87,7 +87,7 @@ export const ChildSwitcherModal: React.FC<ChildSwitcherModalProps> = ({
                     <Text style={styles.childName}>{child.name}</Text>
                     <Text style={styles.schoolText}>{child.schoolName}</Text>
                     <Text style={styles.metaText}>
-                      {child.section} • Roll #{child.rollNo} • {child.admissionNo}
+                      {child.section} • {child.admissionNo}
                     </Text>
                   </View>
 
