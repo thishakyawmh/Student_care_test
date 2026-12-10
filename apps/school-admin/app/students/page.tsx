@@ -87,12 +87,12 @@ export default function StudentsDirectoryPage() {
         <div className="flex flex-col">
           <Link
             href={`/students/${stu.admissionNo}`}
-            className="font-medium text-sm text-[#202124] hover:text-[#1a73e8] transition-colors"
+            className="font-medium text-sm text-[#1f1f1f] hover:text-[#0b57d0] transition-colors"
           >
             {stu.name}
           </Link>
-          <div className="flex items-center gap-2 mt-0.5 text-xs text-[#5f6368]">
-            <span className="font-mono bg-[#f1f3f4] px-2 py-0.5 rounded-full border border-[#dadce0]">
+          <div className="flex items-center gap-2 mt-0.5 text-xs text-[#444746]">
+            <span className="font-mono bg-[#f0f4f9] px-2 py-0.5 rounded-full border border-[#e2e7ee]">
               {stu.admissionNo}
             </span>
             <span>•</span>
@@ -105,7 +105,7 @@ export default function StudentsDirectoryPage() {
       key: 'section',
       header: 'Grade & Stream',
       render: (stu) => (
-        <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#e8f0fe] text-[#1a73e8]">
+        <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#d3e3fd] text-[#041e49]">
           {stu.section}
         </span>
       ),
@@ -115,8 +115,8 @@ export default function StudentsDirectoryPage() {
       header: 'Guardian & Contact',
       render: (stu) => (
         <div className="flex flex-col text-xs">
-          <span className="font-medium text-[#202124]">{stu.guardianName}</span>
-          <span className="text-[#5f6368] font-mono">{stu.guardianPhone}</span>
+          <span className="font-medium text-[#1f1f1f]">{stu.guardianName}</span>
+          <span className="text-[#444746] font-mono">{stu.guardianPhone}</span>
         </div>
       ),
     },
@@ -159,7 +159,7 @@ export default function StudentsDirectoryPage() {
       render: (stu) => (
         <Link
           href={`/students/${stu.admissionNo}`}
-          className="px-3.5 py-1 text-xs font-medium text-[#1a73e8] bg-[#e8f0fe] hover:bg-[#d2e3fc] rounded-full transition-colors"
+          className="px-3.5 py-1 text-xs font-medium text-[#0b57d0] bg-[#d3e3fd] hover:bg-[#c2d7fa] rounded-full transition-colors"
         >
           Profile →
         </Link>
@@ -170,13 +170,13 @@ export default function StudentsDirectoryPage() {
   return (
     <div className="space-y-6">
       {/* Title & Add Student Action */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Student Directory</h1>
+          <h1 className="text-[26px] font-medium text-[#1f1f1f] tracking-tight">Student Directory</h1>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0b57d0] text-white text-sm font-medium rounded-full hover:bg-[#0842a0] transition-colors shadow-none"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -186,14 +186,14 @@ export default function StudentsDirectoryPage() {
       </div>
 
       {toastMessage && (
-        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
+        <div className="p-3.5 bg-[#d3e3fd] text-[#041e49] text-xs font-medium rounded-2xl border border-[#c2d7fa] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8]">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#0b57d0]">✕</button>
         </div>
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-[#dadce0] flex flex-col md:flex-row items-center justify-between gap-3 shadow-none">
+      <div className="bg-white p-4 rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] flex flex-col md:flex-row items-center justify-between gap-3 shadow-none">
         <div className="relative w-full md:w-96">
           <input
             type="text"
@@ -203,10 +203,10 @@ export default function StudentsDirectoryPage() {
               setCurrentPage(1);
             }}
             placeholder="Search student name, admission no, or guardian..."
-            className="w-full pl-9 pr-4 py-2 text-sm bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 transition-all"
+            className="w-full pl-9 pr-4 py-2 text-sm bg-[#f0f4f9] border border-transparent rounded-full text-[#1f1f1f] placeholder-[#747775] focus:bg-white focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20 transition-all"
           />
           <svg
-            className="w-4 h-4 text-[#5f6368] absolute left-3 top-3"
+            className="w-4 h-4 text-[#444746] absolute left-3 top-3"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -216,7 +216,7 @@ export default function StudentsDirectoryPage() {
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto">
-          <span className="text-xs font-medium text-[#5f6368]">Grade:</span>
+          <span className="text-xs font-medium text-[#444746]">Grade:</span>
           {['ALL', 'Grade 04', 'Grade 07', 'Grade 10', 'Grade 12'].map((g) => (
             <button
               key={g}
@@ -226,8 +226,8 @@ export default function StudentsDirectoryPage() {
               }}
               className={`px-3 py-1 text-xs font-medium rounded-full transition-colors ${
                 selectedGrade === g
-                  ? 'bg-[#1a73e8] text-white shadow-none'
-                  : 'bg-[#f1f3f4] text-[#5f6368] hover:bg-[#e8f0fe] hover:text-[#1a73e8]'
+                  ? 'bg-[#0b57d0] text-white shadow-none'
+                  : 'bg-[#f0f4f9] text-[#444746] hover:bg-[#d3e3fd] hover:text-[#0b57d0]'
               }`}
             >
               {g === 'ALL' ? 'All Grades' : g}
@@ -262,13 +262,13 @@ export default function StudentsDirectoryPage() {
           <div
             role="dialog"
             aria-modal="true"
-            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-google-modal space-y-4"
+            className="bg-white rounded-[28px] border border-[#e2e7ee] w-full max-w-lg p-6 shadow-google-modal space-y-4"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
-              <h2 className="text-base font-medium text-[#202124]">Enroll New Student</h2>
+            <div className="flex items-center justify-between pb-3 border-b border-[#e2e7ee]">
+              <h2 className="text-base font-medium text-[#1f1f1f]">Enroll New Student</h2>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-[#5f6368] hover:text-[#202124] p-1 rounded-full hover:bg-[#f1f3f4]"
+                className="text-[#444746] hover:text-[#1f1f1f] p-1 rounded-full hover:bg-[#e2e7ee]"
               >
                 ✕
               </button>
@@ -297,7 +297,7 @@ export default function StudentsDirectoryPage() {
                 />
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-[#5f6368]">Class Stream</label>
+                  <label className="text-xs font-medium text-[#444746]">Class Stream</label>
                   <select
                     value={newSection}
                     onChange={(e) => {
@@ -308,7 +308,7 @@ export default function StudentsDirectoryPage() {
                       else if (val.startsWith('10')) setNewGrade('Grade 10');
                       else if (val.startsWith('12')) setNewGrade('Grade 12');
                     }}
-                    className="px-3 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                    className="px-3 py-2 text-xs bg-white border border-[#e2e7ee] rounded-lg text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20"
                   >
                     <option value="04B">Grade 04B (Mrs. S. Perera)</option>
                     <option value="07A">Grade 07A (Mr. B. Dissanayake)</option>
@@ -332,17 +332,17 @@ export default function StudentsDirectoryPage() {
                 placeholder="+94 77 123 4567"
               />
 
-              <div className="pt-4 border-t border-[#dadce0] flex items-center justify-end gap-2.5">
+              <div className="pt-4 border-t border-[#e2e7ee] flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-5 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
+                  className="px-5 py-2 border border-[#e2e7ee] text-[#1f1f1f] text-xs font-medium rounded-full hover:bg-[#e2e7ee]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
+                  className="px-5 py-2 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0]"
                 >
                   Enroll Student
                 </button>

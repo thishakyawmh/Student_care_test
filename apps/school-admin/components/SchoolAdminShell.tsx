@@ -141,17 +141,18 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
   };
 
   const breadcrumbs = getBreadcrumbs();
+  const isDashboard = pathname === '/';
 
   if (isSignedOut) {
     return (
-      <div className="min-h-screen bg-[#f8f9fa] flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white rounded-3xl border border-[#dadce0] p-8 shadow-sm text-center space-y-5">
-          <div className="w-12 h-12 rounded-xl bg-[#1a73e8] flex items-center justify-center text-white font-semibold text-base mx-auto">
+      <div className="min-h-screen bg-[#f0f4f9] flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white rounded-[28px] border border-[#e2e7ee] p-8 shadow-[0_4px_16px_rgba(60,64,67,0.08)] text-center space-y-5">
+          <div className="w-12 h-12 rounded-2xl bg-[#0b57d0] flex items-center justify-center text-white font-semibold text-base mx-auto">
             SC
           </div>
           <div className="space-y-1.5">
-            <h1 className="text-xl font-semibold text-[#202124]">Signed Out</h1>
-            <p className="text-xs text-[#5f6368]">
+            <h1 className="text-xl font-medium text-[#1f1f1f]">Signed Out</h1>
+            <p className="text-xs text-[#444746]">
               You have signed out of the Ananda College School Admin portal.
             </p>
           </div>
@@ -161,7 +162,7 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
               setIsSignedOut(false);
               router.push('/');
             }}
-            className="w-full py-2.5 bg-[#1a73e8] hover:bg-[#1557b0] text-white text-sm font-medium rounded-full transition-colors"
+            className="w-full py-2.5 bg-[#0b57d0] hover:bg-[#0842a0] text-white text-sm font-medium rounded-full transition-colors"
           >
             Sign Back In as Principal
           </button>
@@ -171,7 +172,7 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
   }
 
   return (
-    <div className="h-screen w-full flex overflow-hidden bg-[#f8f9fa] text-[#202124]">
+    <div className="h-screen w-full flex overflow-hidden bg-[#f0f4f9] text-[#1f1f1f]">
       {/* Mobile Backdrop */}
       {mobileOpen && (
         <div
@@ -183,23 +184,23 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
 
       {/* Responsive Left Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 lg:static h-screen flex-shrink-0 bg-white border-r border-[#dadce0] flex flex-col justify-between transition-all duration-200 z-50 lg:z-30 select-none ${
+        className={`fixed inset-y-0 left-0 lg:static h-screen flex-shrink-0 bg-[#f0f4f9] border-r border-[#e2e7ee] lg:border-r-0 flex flex-col justify-between transition-all duration-200 z-50 lg:z-30 select-none ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         } ${isCollapsed ? 'w-20' : 'w-64'}`}
       >
         <div className="flex flex-col flex-1 min-h-0 overflow-y-auto">
           {/* Brand header */}
-          <div className="h-[72px] px-4 border-b border-[#dadce0] flex items-center justify-between flex-shrink-0">
+          <div className="h-[72px] px-4 flex items-center justify-between flex-shrink-0">
             <Link href="/" className="flex items-center gap-3 overflow-hidden group">
-              <div className="w-10 h-10 rounded-xl bg-[#1a73e8] flex items-center justify-center text-white font-medium text-base shadow-none group-hover:bg-[#1557b0] transition-colors flex-shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#0b57d0] flex items-center justify-center text-white font-medium text-base shadow-sm group-hover:bg-[#0842a0] transition-colors flex-shrink-0">
                 SC
               </div>
               {!isCollapsed && (
                 <div className="flex flex-col truncate">
-                  <span className="font-medium text-sm text-[#202124] leading-tight truncate">
+                  <span className="font-medium text-sm text-[#1f1f1f] leading-tight truncate">
                     Student Care
                   </span>
-                  <span className="text-[10px] font-medium text-[#1a73e8] tracking-wider uppercase">
+                  <span className="text-[10px] font-semibold text-[#0b57d0] tracking-wider uppercase">
                     School Admin
                   </span>
                 </div>
@@ -209,7 +210,7 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
               type="button"
               onClick={() => setIsCollapsed(!isCollapsed)}
               aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              className="hidden lg:inline-flex p-1.5 rounded-full text-[#5f6368] hover:bg-[#f1f3f4] transition-colors"
+              className="hidden lg:inline-flex p-2 rounded-full text-[#444746] hover:bg-[#e1e6ed] transition-colors"
               title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -223,7 +224,7 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
           </div>
 
           {/* Navigation Links */}
-          <nav className="p-3 space-y-1">
+          <nav className="px-3 py-2 space-y-1">
             {navItems.map((item) => {
               const isActive =
                 item.href === '/'
@@ -234,14 +235,14 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full font-medium text-sm transition-all ${
+                  className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-full font-medium text-sm transition-all ${
                     isActive
-                      ? 'bg-[#e8f0fe] text-[#1a73e8]'
-                      : 'text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124]'
+                      ? 'bg-[#d3e3fd] text-[#041e49] font-semibold'
+                      : 'text-[#444746] hover:bg-[#e2e7ee]/80 hover:text-[#1f1f1f]'
                   }`}
                   title={isCollapsed ? item.label : undefined}
                 >
-                  <span className={isActive ? 'text-[#1a73e8]' : 'text-[#5f6368]'}>
+                  <span className={isActive ? 'text-[#041e49]' : 'text-[#444746]'}>
                     {item.icon}
                   </span>
                   {!isCollapsed && <span className="truncate">{item.label}</span>}
@@ -252,22 +253,22 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
         </div>
 
         {/* User Card at bottom */}
-        <div className="p-3 border-t border-[#dadce0] flex-shrink-0">
+        <div className="p-3 flex-shrink-0">
           <div
-            className={`p-2.5 rounded-2xl bg-[#f8f9fa] border border-[#dadce0] flex items-center ${
+            className={`p-2.5 rounded-2xl bg-white border border-[#e2e7ee] shadow-[0_1px_2px_rgba(60,64,67,0.06)] flex items-center ${
               isCollapsed ? 'justify-center' : 'justify-between'
             }`}
           >
             <div className="flex items-center gap-2.5 truncate">
-              <div className="w-8 h-8 rounded-full bg-[#1a73e8] text-white flex items-center justify-center font-medium text-xs flex-shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-medium text-xs flex-shrink-0">
                 LD
               </div>
               {!isCollapsed && (
                 <div className="flex flex-col truncate">
-                  <span className="text-xs font-medium text-[#202124] truncate">
+                  <span className="text-xs font-medium text-[#1f1f1f] truncate">
                     Mr. Lal Dissanayake
                   </span>
-                  <span className="text-[10px] text-[#5f6368] truncate">
+                  <span className="text-[10px] text-[#444746] truncate">
                     Principal & Administrator
                   </span>
                 </div>
@@ -280,7 +281,7 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
                 aria-label="Log out"
                 onClick={() => setShowLogoutModal(true)}
                 title="Log out"
-                className="p-1.5 text-[#5f6368] hover:text-[#c5221f] hover:bg-[#fce8e6] rounded-full transition-colors flex-shrink-0"
+                className="p-1.5 text-[#444746] hover:text-[#b3261e] hover:bg-[#fce8e6] rounded-full transition-colors flex-shrink-0"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -292,63 +293,78 @@ export const SchoolAdminShell: React.FC<SchoolAdminShellProps> = ({ children }) 
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
-        {/* Header */}
-        <header className="h-[72px] bg-white border-b border-[#dadce0] px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-20 flex-shrink-0">
-          {/* Mobile menu + Breadcrumbs */}
-          <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto bg-[#f8fafd] lg:rounded-tl-[28px] lg:border-l lg:border-t lg:border-[#e2e7ee]">
+        {/* Header (Dashboard only on desktop) */}
+        {isDashboard ? (
+          <header className="h-[72px] bg-[#f8fafd]/90 backdrop-blur-md border-b border-[#e2e7ee] px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-20 flex-shrink-0">
+            {/* Mobile menu + Breadcrumbs */}
+            <div className="flex items-center gap-2.5 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open navigation menu"
+                className="lg:hidden p-2 rounded-full text-[#444746] hover:bg-[#e2e7ee] hover:text-[#1f1f1f] transition-colors flex-shrink-0"
+              >
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+              <div className="flex items-center gap-2 text-sm text-[#444746] truncate">
+                {breadcrumbs.map((crumb, idx) => (
+                  <React.Fragment key={crumb}>
+                    {idx > 0 && <span className="text-[#c4c7c5]">/</span>}
+                    <span
+                      className={
+                        idx === breadcrumbs.length - 1
+                          ? 'text-lg font-medium text-[#1f1f1f] tracking-tight'
+                          : 'hover:text-[#1f1f1f]'
+                      }
+                    >
+                      {crumb}
+                    </span>
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+
+            {/* School Identity & Separate Code in Corner */}
+            <div className="flex items-center gap-2.5 select-none flex-shrink-0">
+              {/* School Code (Separate Chip) */}
+              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#e2e7ee] rounded-full text-xs font-mono font-medium text-[#444746]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#137333]" title="Portal Active" />
+                <span>COL-ANANDA-01</span>
+              </div>
+
+              {/* School Profile Card (Logo Vertically Centered + Name & District) */}
+              <div className="flex items-center gap-2.5 px-3 py-1.5 bg-white border border-[#e2e7ee] rounded-full shadow-[0_1px_2px_rgba(60,64,67,0.06)] hover:border-[#c4c7c5] transition-colors">
+                <div className="w-8 h-8 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-medium text-xs flex-shrink-0">
+                  AC
+                </div>
+                <div className="flex flex-col justify-center">
+                  <span className="text-xs font-medium text-[#1f1f1f] leading-tight">
+                    Ananda College
+                  </span>
+                  <span className="text-[11px] text-[#444746] leading-tight mt-0.5">
+                    Colombo
+                  </span>
+                </div>
+              </div>
+            </div>
+          </header>
+        ) : (
+          <div className="lg:hidden px-4 pt-3 flex items-center">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 rounded-full text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124] transition-colors flex-shrink-0"
+              className="p-2 rounded-full text-[#444746] hover:bg-[#e2e7ee] hover:text-[#1f1f1f] transition-colors"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <div className="flex items-center gap-2 text-sm text-[#5f6368] truncate">
-            {breadcrumbs.map((crumb, idx) => (
-              <React.Fragment key={crumb}>
-                {idx > 0 && <span className="text-[#dadce0]">/</span>}
-                <span
-                  className={
-                    idx === breadcrumbs.length - 1
-                      ? 'text-lg font-semibold text-[#202124] tracking-tight'
-                      : 'hover:text-[#202124]'
-                  }
-                >
-                  {crumb}
-                </span>
-              </React.Fragment>
-            ))}
-            </div>
           </div>
-
-          {/* School Identity & Separate Code in Corner */}
-          <div className="flex items-center gap-2.5 select-none flex-shrink-0">
-            {/* School Code (Separate Chip) */}
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f8f9fa] border border-[#dadce0] rounded-full text-xs font-mono font-medium text-[#5f6368]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#137333]" title="Portal Active" />
-              <span>COL-ANANDA-01</span>
-            </div>
-
-            {/* School Profile Card (Logo Vertically Centered + Name & District) */}
-            <div className="flex items-center gap-2.5 px-3 py-1.5 bg-white border border-[#dadce0] rounded-full hover:border-[#c6c8cc] transition-colors">
-              <div className="w-8 h-8 rounded-full bg-[#1a73e8] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                AC
-              </div>
-              <div className="flex flex-col justify-center">
-                <span className="text-xs font-semibold text-[#202124] leading-tight">
-                  Ananda College
-                </span>
-                <span className="text-[11px] text-[#5f6368] leading-tight mt-0.5">
-                  Colombo
-                </span>
-              </div>
-            </div>
-          </div>
-        </header>
+        )}
 
         {/* Child Page Content */}
         <main className="flex-1 p-6 md:p-8 max-w-[1500px] w-full mx-auto">

@@ -47,11 +47,11 @@ export function DataTable<T>({
   className = '',
 }: DataTableProps<T>): React.ReactElement {
   return (
-    <div className={`w-full bg-white rounded-2xl border border-[#dadce0] overflow-hidden flex flex-col font-sans ${className}`}>
+    <div className={`w-full bg-white rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] overflow-hidden flex flex-col font-sans ${className}`}>
       <div className="w-full overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#f8f9fa] border-b border-[#dadce0] text-xs font-medium text-[#5f6368] uppercase tracking-wider">
+            <tr className="bg-[#f8fafd] border-b border-[#e2e7ee] text-[11px] font-semibold text-[#444746] uppercase tracking-wider">
               {columns.map((col) => (
                 <th
                   key={col.key}
@@ -65,7 +65,7 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#f1f3f4] text-sm text-[#202124]">
+          <tbody className="divide-y divide-[#eff3f8] text-sm text-[#1f1f1f]">
             {isLoading ? (
               <tr>
                 <td colSpan={columns.length} className="px-4 py-12 text-center text-[#5f6368]">
@@ -106,7 +106,7 @@ export function DataTable<T>({
                     key={key}
                     onClick={() => isClickable && onRowClick(item)}
                     className={`transition-colors ${
-                      isClickable ? 'cursor-pointer hover:bg-[#f8f9fa]' : 'hover:bg-[#f8f9fa]/50'
+                      isClickable ? 'cursor-pointer hover:bg-[#f0f4f9]/75' : 'hover:bg-[#f8fafd]'
                     }`}
                   >
                     {columns.map((col) => (
@@ -128,17 +128,17 @@ export function DataTable<T>({
       </div>
 
       {pagination && (
-        <div className="px-4 py-3 border-t border-[#dadce0] bg-[#f8f9fa] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5f6368]">
+        <div className="px-4 py-3 border-t border-[#e2e7ee] bg-[#f8fafd] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#444746]">
           <div>
             Showing{' '}
-            <span className="font-medium text-[#202124]">
+            <span className="font-medium text-[#1f1f1f]">
               {(pagination.currentPage - 1) * pagination.itemsPerPage + 1}
             </span>{' '}
             to{' '}
-            <span className="font-medium text-[#202124]">
+            <span className="font-medium text-[#1f1f1f]">
               {Math.min(pagination.currentPage * pagination.itemsPerPage, pagination.totalItems)}
             </span>{' '}
-            of <span className="font-medium text-[#202124]">{pagination.totalItems}</span> entries
+            of <span className="font-medium text-[#1f1f1f]">{pagination.totalItems}</span> entries
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -147,11 +147,11 @@ export function DataTable<T>({
               aria-label="Previous page"
               onClick={() => pagination.onPageChange(pagination.currentPage - 1)}
               disabled={pagination.currentPage <= 1}
-              className="px-3 py-1.5 rounded-full border border-[#dadce0] text-[#1a73e8] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed font-medium transition-colors"
+              className="px-3.5 py-1.5 rounded-full border border-[#c4c7c5] text-[#0b57d0] hover:bg-[#edf2fa] disabled:opacity-40 disabled:cursor-not-allowed font-medium transition-colors"
             >
               Previous
             </button>
-            <span className="px-2 font-medium text-[#202124]">
+            <span className="px-2 font-medium text-[#1f1f1f] tabular-nums">
               {pagination.currentPage} / {pagination.totalPages || 1}
             </span>
             <button
@@ -159,7 +159,7 @@ export function DataTable<T>({
               aria-label="Next page"
               onClick={() => pagination.onPageChange(pagination.currentPage + 1)}
               disabled={pagination.currentPage >= pagination.totalPages}
-              className="px-3 py-1.5 rounded-full border border-[#dadce0] text-[#1a73e8] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed font-medium transition-colors"
+              className="px-3.5 py-1.5 rounded-full border border-[#c4c7c5] text-[#0b57d0] hover:bg-[#edf2fa] disabled:opacity-40 disabled:cursor-not-allowed font-medium transition-colors"
             >
               Next
             </button>

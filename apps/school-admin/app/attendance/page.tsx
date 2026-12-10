@@ -213,10 +213,10 @@ export default function DailyAttendancePage() {
   return (
     <div className="space-y-6">
       {/* Header with Date Selection in place of Tablet/Teacher Mode */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#dadce0]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Daily Attendance Register</h1>
+            <h1 className="text-[26px] font-medium text-[#1f1f1f] tracking-tight">Daily Attendance Register</h1>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#e6f4ea] text-[#137333] border border-[#ceead6]">
               <span className="w-2 h-2 rounded-full bg-[#137333] animate-pulse" />
               Live
@@ -225,33 +225,33 @@ export default function DailyAttendancePage() {
         </div>
 
         {/* Date Selection Control in place of Tablet/Teacher Mode button (Simulate Scan removed) */}
-        <div className="flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-[#dadce0] shadow-none">
-          <svg className="w-4 h-4 text-[#5f6368]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-[#e2e7ee] shadow-none">
+          <svg className="w-4 h-4 text-[#444746]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-          <label className="text-xs font-medium text-[#5f6368]">Date:</label>
+          <label className="text-xs font-medium text-[#444746]">Date:</label>
           <input
             type="date"
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
-            className="text-xs font-medium text-[#202124] bg-transparent focus:outline-none cursor-pointer"
+            className="text-xs font-medium text-[#1f1f1f] bg-transparent focus:outline-none cursor-pointer"
           />
         </div>
       </div>
 
       {toastMessage && (
-        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
+        <div className="p-3.5 bg-[#d3e3fd] text-[#041e49] text-xs font-medium rounded-2xl border border-[#c2d7fa] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8] hover:opacity-75">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#0b57d0] hover:opacity-75">✕</button>
         </div>
       )}
 
       {/* Summary KPI Strip - Present Students Only */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Card 1: Total Scans */}
-        <div className="bg-white border border-[#dadce0] rounded-2xl p-5 shadow-none hover:border-[#1a73e8]/40 transition-all flex flex-col justify-between">
+        <div className="bg-white border border-[#e2e7ee] rounded-2xl p-5 shadow-none hover:border-[#0b57d0]/40 transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#5f6368] uppercase tracking-wider">
+            <span className="text-xs font-medium text-[#444746] uppercase tracking-wider">
               Total Scans Captured Today
             </span>
             <div className="w-9 h-9 rounded-full bg-[#e6f4ea] flex items-center justify-center flex-shrink-0">
@@ -261,45 +261,45 @@ export default function DailyAttendancePage() {
             </div>
           </div>
           <div className="flex items-baseline gap-3 my-3">
-            <span className="text-3xl font-normal text-[#202124] tracking-tight">{presentCount}</span>
+            <span className="text-3xl font-normal text-[#1f1f1f] tracking-tight">{presentCount}</span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#e6f4ea] text-[#137333] border border-[#ceead6]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#137333]" />
               In School
             </span>
           </div>
-          <p className="text-xs text-[#5f6368] pt-2 border-t border-[#f1f3f4]">
+          <p className="text-xs text-[#444746] pt-2 border-t border-[#eff3f8]">
             Verified biometric scans recorded at gate readers
           </p>
         </div>
 
         {/* Card 2: Currently in School */}
-        <div className="bg-white border border-[#dadce0] rounded-2xl p-5 shadow-none hover:border-[#1a73e8]/40 transition-all flex flex-col justify-between">
+        <div className="bg-white border border-[#e2e7ee] rounded-2xl p-5 shadow-none hover:border-[#0b57d0]/40 transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#5f6368] uppercase tracking-wider">
+            <span className="text-xs font-medium text-[#444746] uppercase tracking-wider">
               Currently in School
             </span>
-            <div className="w-9 h-9 rounded-full bg-[#e8f0fe] flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-[#1a73e8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="w-9 h-9 rounded-full bg-[#d3e3fd] flex items-center justify-center flex-shrink-0">
+              <svg className="w-5 h-5 text-[#0b57d0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
               </svg>
             </div>
           </div>
           <div className="flex items-baseline gap-3 my-3">
-            <span className="text-3xl font-normal text-[#1a73e8] tracking-tight">{currentlyInSchoolCount}</span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#e8f0fe] text-[#1a73e8] border border-[#d2e3fc]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1a73e8]" />
+            <span className="text-3xl font-normal text-[#0b57d0] tracking-tight">{currentlyInSchoolCount}</span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49] border border-[#c2d7fa]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0b57d0]" />
               On Premise
             </span>
           </div>
-          <p className="text-xs text-[#5f6368] pt-2 border-t border-[#f1f3f4]">
+          <p className="text-xs text-[#444746] pt-2 border-t border-[#eff3f8]">
             Awaiting afternoon departure checkout scan
           </p>
         </div>
 
         {/* Card 3: Scan Errors Occurred */}
-        <div className="bg-white border border-[#dadce0] rounded-2xl p-5 shadow-none hover:border-[#1a73e8]/40 transition-all flex flex-col justify-between">
+        <div className="bg-white border border-[#e2e7ee] rounded-2xl p-5 shadow-none hover:border-[#0b57d0]/40 transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#5f6368] uppercase tracking-wider">
+            <span className="text-xs font-medium text-[#444746] uppercase tracking-wider">
               Scan Errors Occurred
             </span>
             <div className="w-9 h-9 rounded-full bg-[#fce8e6] flex items-center justify-center flex-shrink-0">
@@ -315,24 +315,24 @@ export default function DailyAttendancePage() {
               Discrepancies
             </span>
           </div>
-          <p className="text-xs text-[#5f6368] pt-2 border-t border-[#f1f3f4]">
+          <p className="text-xs text-[#444746] pt-2 border-t border-[#eff3f8]">
             Sensor lag / unverified departures flagged for review
           </p>
         </div>
       </div>
 
       {/* Real-time Scan Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-[#dadce0] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-none">
+      <div className="bg-white p-4 rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-none">
         <div className="relative w-full flex-1 max-w-3xl">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by student name, admission no, or roll #..."
-            className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#f1f3f4] border border-transparent rounded-full focus:bg-white focus:border-[#1a73e8] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/20 transition-all text-[#202124]"
+            className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#f0f4f9] border border-transparent rounded-full focus:bg-white focus:border-[#0b57d0] focus:outline-none focus:ring-2 focus:ring-[#0b57d0]/20 transition-all text-[#1f1f1f]"
           />
           <svg
-            className="w-4 h-4 text-[#5f6368] absolute left-3.5 top-3"
+            className="w-4 h-4 text-[#444746] absolute left-3.5 top-3"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -341,17 +341,17 @@ export default function DailyAttendancePage() {
           </svg>
         </div>
 
-        <div className="text-xs text-[#5f6368] flex-shrink-0">
-          Showing <strong className="text-[#202124]">{filteredRecords.length}</strong> present records
+        <div className="text-xs text-[#444746] flex-shrink-0">
+          Showing <strong className="text-[#1f1f1f]">{filteredRecords.length}</strong> present records
         </div>
       </div>
 
       {/* Real-Time Attendance Register Table */}
-      <div className="bg-white rounded-2xl border border-[#dadce0] overflow-hidden shadow-none">
+      <div className="bg-white rounded-2xl border border-[#e2e7ee] overflow-hidden shadow-none">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#f8f9fa] text-[#5f6368] font-medium uppercase border-b border-[#dadce0]">
+              <tr className="bg-[#f8fafd] text-[#444746] font-medium uppercase border-b border-[#e2e7ee]">
                 <th className="p-3.5 w-16">Roll</th>
                 <th className="p-3.5 w-36">Admission No</th>
                 <th className="p-3.5">Student Name</th>
@@ -360,20 +360,20 @@ export default function DailyAttendancePage() {
                 <th className="p-3.5 text-right w-44">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#f1f3f4] text-[#202124]">
+            <tbody className="divide-y divide-[#eff3f8] text-[#1f1f1f]">
               {filteredRecords.map((stu, index) => (
                 <tr
                   key={stu.id}
-                  className={`hover:bg-[#f8f9fa] transition-colors ${index === 0 ? 'bg-[#e8f0fe]/30' : ''
+                  className={`hover:bg-[#f0f4f9] transition-colors ${index === 0 ? 'bg-[#d3e3fd]/30' : ''
                     }`}
                 >
                   {/* Roll */}
-                  <td className="p-3.5 font-mono text-[#5f6368] font-medium">
+                  <td className="p-3.5 font-mono text-[#444746] font-medium">
                     #{stu.rollNo}
                   </td>
 
                   {/* Admission No */}
-                  <td className="p-3.5 font-mono text-[#202124] font-medium">
+                  <td className="p-3.5 font-mono text-[#1f1f1f] font-medium">
                     {stu.admissionNo}
                   </td>
 
@@ -382,11 +382,11 @@ export default function DailyAttendancePage() {
                     <div className="flex flex-col">
                       <Link
                         href={`/students/${stu.studentId}`}
-                        className="font-medium text-sm text-[#202124] hover:text-[#1a73e8] transition-colors"
+                        className="font-medium text-sm text-[#1f1f1f] hover:text-[#0b57d0] transition-colors"
                       >
                         {stu.name}
                       </Link>
-                      <span className="text-[11px] text-[#5f6368] mt-0.5">
+                      <span className="text-[11px] text-[#444746] mt-0.5">
                         {stu.grade} • Stream {stu.section}
                       </span>
                     </div>
@@ -395,7 +395,7 @@ export default function DailyAttendancePage() {
                   {/* Arrival: Captured time with green indicator dot */}
                   <td className="p-3.5">
                     <div className="inline-flex items-center gap-2">
-                      <span className="font-mono text-xs font-medium text-[#202124]">
+                      <span className="font-mono text-xs font-medium text-[#1f1f1f]">
                         {stu.arrivalTime}
                       </span>
                       {stu.arrivalNotified && (
@@ -411,7 +411,7 @@ export default function DailyAttendancePage() {
                   <td className="p-3.5">
                     {stu.departureTime ? (
                       <div className="inline-flex items-center gap-2">
-                        <span className="font-mono text-xs font-medium text-[#202124]">
+                        <span className="font-mono text-xs font-medium text-[#1f1f1f]">
                           {stu.departureTime}
                         </span>
                         {stu.departureNotified && (
@@ -423,8 +423,8 @@ export default function DailyAttendancePage() {
                       </div>
                     ) : (
                       <div className="inline-flex items-center gap-2">
-                        <span className="text-xs font-mono text-[#5f6368]">--:--</span>
-                        <span className="text-[10px] text-[#1a73e8] bg-[#e8f0fe] px-2 py-0.5 rounded-full font-medium">
+                        <span className="text-xs font-mono text-[#444746]">--:--</span>
+                        <span className="text-[10px] text-[#0b57d0] bg-[#d3e3fd] px-2 py-0.5 rounded-full font-medium">
                           In School
                         </span>
                       </div>
@@ -436,7 +436,7 @@ export default function DailyAttendancePage() {
                     <button
                       onClick={() => openAdjustmentModal(stu)}
                       title="Change attendance status and scan times"
-                      className="w-8 h-8 rounded-full inline-flex items-center justify-center text-[#5f6368] hover:text-[#1a73e8] hover:bg-[#e8f0fe] transition-colors border border-transparent hover:border-[#dadce0]"
+                      className="w-8 h-8 rounded-full inline-flex items-center justify-center text-[#444746] hover:text-[#0b57d0] hover:bg-[#d3e3fd] transition-colors border border-transparent hover:border-[#e2e7ee]"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -448,7 +448,7 @@ export default function DailyAttendancePage() {
 
               {filteredRecords.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="p-8 text-center text-[#5f6368] text-xs">
+                  <td colSpan={6} className="p-8 text-center text-[#444746] text-xs">
                     No present biometric attendance records found for {selectedDate}.
                   </td>
                 </tr>
@@ -469,40 +469,40 @@ export default function DailyAttendancePage() {
           <div
             role="dialog"
             aria-modal="true"
-            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-google-modal space-y-4"
+            className="bg-white rounded-[28px] border border-[#e2e7ee] w-full max-w-lg p-6 shadow-google-modal space-y-4"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#e2e7ee]">
               <div>
-                <h2 className="text-base font-medium text-[#202124]">Change Status & Scan Times</h2>
-                <p className="text-xs text-[#5f6368] mt-0.5">
+                <h2 className="text-base font-medium text-[#1f1f1f]">Change Status & Scan Times</h2>
+                <p className="text-xs text-[#444746] mt-0.5">
                   Administrative adjustment for attendance status, arrival time, or departure time.
                 </p>
               </div>
               <button
                 onClick={() => setSelectedRecordForAdjustment(null)}
-                className="text-[#5f6368] hover:text-[#202124] p-1.5 rounded-full hover:bg-[#f1f3f4] transition-colors"
+                className="text-[#444746] hover:text-[#1f1f1f] p-1.5 rounded-full hover:bg-[#e2e7ee] transition-colors"
               >
                 ✕
               </button>
             </div>
 
-            <div className="bg-[#f8f9fa] p-3 rounded-2xl border border-[#dadce0] flex items-center justify-between text-xs">
+            <div className="bg-[#f8fafd] p-3 rounded-2xl border border-[#e2e7ee] flex items-center justify-between text-xs">
               <div>
-                <span className="font-medium text-[#202124] block">{selectedRecordForAdjustment.name}</span>
-                <span className="text-[#5f6368] font-mono">
+                <span className="font-medium text-[#1f1f1f] block">{selectedRecordForAdjustment.name}</span>
+                <span className="text-[#444746] font-mono">
                   {selectedRecordForAdjustment.admissionNo} • Roll #{selectedRecordForAdjustment.rollNo} • {selectedRecordForAdjustment.grade} {selectedRecordForAdjustment.section}
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[#5f6368] block">Reader Terminal:</span>
-                <span className="font-medium text-[#202124]">{selectedRecordForAdjustment.terminal}</span>
+                <span className="text-[#444746] block">Reader Terminal:</span>
+                <span className="font-medium text-[#1f1f1f]">{selectedRecordForAdjustment.terminal}</span>
               </div>
             </div>
 
             <div className="space-y-3.5">
               {/* Status Selection */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-[#5f6368]">Attendance Status *</label>
+                <label className="text-xs font-medium text-[#444746]">Attendance Status *</label>
                 <div className="grid grid-cols-2 gap-2">
                   {(
                     [
@@ -517,8 +517,8 @@ export default function DailyAttendancePage() {
                       type="button"
                       onClick={() => setAdjustedStatus(opt.value)}
                       className={`p-2.5 rounded-xl border text-xs font-medium text-left transition-colors ${adjustedStatus === opt.value
-                          ? 'border-[#1a73e8] bg-[#e8f0fe] text-[#1a73e8]'
-                          : 'border-[#dadce0] bg-white text-[#202124] hover:bg-[#f8f9fa]'
+                          ? 'border-[#0b57d0] bg-[#d3e3fd] text-[#041e49]'
+                          : 'border-[#e2e7ee] bg-white text-[#1f1f1f] hover:bg-[#f0f4f9]'
                         }`}
                     >
                       {opt.label}
@@ -531,14 +531,14 @@ export default function DailyAttendancePage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-medium text-[#5f6368]">Arrival Time *</label>
+                    <label className="text-xs font-medium text-[#444746]">Arrival Time *</label>
                     <button
                       type="button"
                       onClick={() => {
                         const now = new Date();
                         setAdjustedArrivalTime(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
                       }}
-                      className="text-[10px] text-[#1a73e8] hover:underline"
+                      className="text-[10px] text-[#0b57d0] hover:underline"
                     >
                       Set Now
                     </button>
@@ -548,13 +548,13 @@ export default function DailyAttendancePage() {
                     value={adjustedArrivalTime}
                     onChange={(e) => setAdjustedArrivalTime(e.target.value)}
                     placeholder="e.g. 07:15 AM"
-                    className="px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/20 focus:border-[#1a73e8]"
+                    className="px-3.5 py-2 text-xs bg-white border border-[#e2e7ee] rounded-lg text-[#1f1f1f] focus:outline-none focus:ring-2 focus:ring-[#0b57d0]/20 focus:border-[#0b57d0]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-medium text-[#5f6368]">Departure Time</label>
+                    <label className="text-xs font-medium text-[#444746]">Departure Time</label>
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
@@ -562,15 +562,15 @@ export default function DailyAttendancePage() {
                           const now = new Date();
                           setAdjustedDepartureTime(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
                         }}
-                        className="text-[10px] text-[#1a73e8] hover:underline"
+                        className="text-[10px] text-[#0b57d0] hover:underline"
                       >
                         Set Now
                       </button>
-                      <span className="text-[#dadce0]">•</span>
+                      <span className="text-[#c4c7c5]">•</span>
                       <button
                         type="button"
                         onClick={() => setAdjustedDepartureTime('')}
-                        className="text-[10px] text-[#5f6368] hover:underline"
+                        className="text-[10px] text-[#444746] hover:underline"
                       >
                         Clear
                       </button>
@@ -581,18 +581,18 @@ export default function DailyAttendancePage() {
                     value={adjustedDepartureTime}
                     onChange={(e) => setAdjustedDepartureTime(e.target.value)}
                     placeholder="e.g. 01:45 PM"
-                    className="px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/20 focus:border-[#1a73e8]"
+                    className="px-3.5 py-2 text-xs bg-white border border-[#e2e7ee] rounded-lg text-[#1f1f1f] focus:outline-none focus:ring-2 focus:ring-[#0b57d0]/20 focus:border-[#0b57d0]"
                   />
                 </div>
               </div>
 
               {/* Reason */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-[#5f6368]">Adjustment Reason</label>
+                <label className="text-xs font-medium text-[#444746]">Adjustment Reason</label>
                 <select
                   value={adjustmentReason}
                   onChange={(e) => setAdjustmentReason(e.target.value)}
-                  className="px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/20 focus:border-[#1a73e8]"
+                  className="px-3.5 py-2 text-xs bg-white border border-[#e2e7ee] rounded-lg text-[#1f1f1f] focus:outline-none focus:ring-2 focus:ring-[#0b57d0]/20 focus:border-[#0b57d0]"
                 >
                   <option value="Biometric Reader Sensor Lag">Biometric Reader Sensor Lag</option>
                   <option value="Scanner Clock Synchronization Drift">Scanner Clock Synchronization Drift</option>
@@ -608,29 +608,29 @@ export default function DailyAttendancePage() {
                   type="checkbox"
                   checked={notifyParentOnAdjustment}
                   onChange={(e) => setNotifyParentOnAdjustment(e.target.checked)}
-                  className="mt-0.5 rounded border-[#dadce0] text-[#1a73e8] focus:ring-[#1a73e8]"
+                  className="mt-0.5 rounded border-[#e2e7ee] text-[#0b57d0] focus:ring-[#0b57d0]"
                 />
                 <div className="text-xs">
-                  <span className="font-medium text-[#202124] block">Dispatch Update Push Notification</span>
-                  <span className="text-[#5f6368]">
+                  <span className="font-medium text-[#1f1f1f] block">Dispatch Update Push Notification</span>
+                  <span className="text-[#444746]">
                     Inform the connected parental account of this timing and status correction.
                   </span>
                 </div>
               </label>
             </div>
 
-            <div className="pt-4 border-t border-[#dadce0] flex items-center justify-end gap-2.5">
+            <div className="pt-4 border-t border-[#e2e7ee] flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setSelectedRecordForAdjustment(null)}
-                className="px-4 py-2 border border-[#dadce0] text-[#5f6368] hover:text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4] transition-colors"
+                className="px-4 py-2 border border-[#e2e7ee] text-[#444746] hover:text-[#1f1f1f] text-xs font-medium rounded-full hover:bg-[#e2e7ee] transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleSaveAdjustment}
-                className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
+                className="px-5 py-2 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0] transition-colors shadow-none"
               >
                 Save Changes
               </button>

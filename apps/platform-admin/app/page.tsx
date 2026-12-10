@@ -18,9 +18,9 @@ export default function PlatformDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Page Header */}
-      <div className="pb-3 border-b border-[#dadce0]">
-        <h1 className="text-2xl font-normal text-[#202124]">Dashboard</h1>
-        <p className="text-sm text-[#5f6368]">
+      <div>
+        <h1 className="text-[26px] font-medium text-[#1f1f1f] tracking-tight">Dashboard</h1>
+        <p className="text-sm text-[#444746] mt-0.5">
           National Student Care operational metrics across Sri Lankan provincial education authorities.
         </p>
       </div>
@@ -82,16 +82,16 @@ export default function PlatformDashboardPage() {
       {/* Main Section: Province Distribution & Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Province Distribution Column */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none flex flex-col justify-between">
+        <div className="lg:col-span-2 bg-white rounded-3xl border border-[#e2e7ee] p-6 shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-base font-medium text-[#202124]">Provincial Distribution</h2>
-                <p className="text-xs text-[#5f6368]">
+                <h2 className="text-base font-medium text-[#1f1f1f]">Provincial Distribution</h2>
+                <p className="text-xs text-[#444746]">
                   Student population and participating school count across all 9 provinces.
                 </p>
               </div>
-              <span className="text-xs font-medium px-3 py-1 bg-[#e8f0fe] text-[#1a73e8] rounded-full">
+              <span className="text-xs font-medium px-3 py-1 bg-[#d3e3fd] text-[#041e49] rounded-full">
                 9 Provinces Active
               </span>
             </div>
@@ -100,14 +100,14 @@ export default function PlatformDashboardPage() {
               {mockProvinces.map((prov) => (
                 <div key={prov.province} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-[#202124]">{prov.province} Province</span>
-                    <span className="text-[#5f6368]">
+                    <span className="font-medium text-[#1f1f1f]">{prov.province} Province</span>
+                    <span className="text-[#444746]">
                       {prov.schoolCount} schools • {prov.studentCount.toLocaleString()} students ({prov.percentage}%)
                     </span>
                   </div>
-                  <div className="w-full bg-[#f1f3f4] h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-[#e2e7ee] h-2 rounded-full overflow-hidden">
                     <div
-                      className="bg-[#1a73e8] h-full rounded-full transition-all duration-500"
+                      className="bg-[#0b57d0] h-full rounded-full transition-all duration-500"
                       style={{ width: `${prov.percentage * 3}%` }}
                     />
                   </div>
@@ -116,33 +116,33 @@ export default function PlatformDashboardPage() {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#dadce0] flex items-center justify-between text-xs text-[#5f6368]">
+          <div className="mt-6 pt-4 border-t border-[#eff3f8] flex items-center justify-between text-xs text-[#444746]">
             <span>Data source: Student Care Platform Annual Sync</span>
-            <Link href="/schools" className="text-[#1a73e8] font-medium hover:underline">
+            <Link href="/schools" className="text-[#0b57d0] font-medium hover:underline">
               View all schools by province →
             </Link>
           </div>
         </div>
 
         {/* Recent Platform Activity */}
-        <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none flex flex-col justify-between">
+        <div className="bg-white rounded-3xl border border-[#e2e7ee] p-6 shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-medium text-[#202124]">Audit & Activity</h2>
-              <Link href="/settings" className="text-xs text-[#1a73e8] font-medium hover:underline">
+              <h2 className="text-base font-medium text-[#1f1f1f]">Audit & Activity</h2>
+              <Link href="/settings" className="text-xs text-[#0b57d0] font-medium hover:underline">
                 View Log
               </Link>
             </div>
 
-            <div className="divide-y divide-[#f1f3f4]">
+            <div className="divide-y divide-[#eff3f8]">
               {mockRecentActivities.map((act) => (
                 <div key={act.id} className="py-3 first:pt-0 last:pb-0 text-xs">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-[#202124]">{act.actorName}</span>
-                    <span className="text-[#5f6368]">{act.timestamp}</span>
+                    <span className="font-medium text-[#1f1f1f]">{act.actorName}</span>
+                    <span className="text-[#444746]">{act.timestamp}</span>
                   </div>
-                  <p className="text-[#5f6368] mb-1">{act.description}</p>
-                  <span className="inline-block px-2.5 py-0.5 bg-[#f1f3f4] text-[#5f6368] rounded-full text-[10px] font-mono border border-[#dadce0]">
+                  <p className="text-[#444746] mb-1">{act.description}</p>
+                  <span className="inline-block px-2.5 py-0.5 bg-[#f0f4f9] text-[#444746] rounded-full text-[10px] font-mono border border-[#e2e7ee]">
                     {act.target}
                   </span>
                 </div>
@@ -150,10 +150,10 @@ export default function PlatformDashboardPage() {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#dadce0]">
+          <div className="mt-6 pt-4 border-t border-[#eff3f8]">
             <Link
               href="/schools?filter=Pending"
-              className="w-full py-2.5 px-4 bg-[#e8f0fe] text-[#1a73e8] hover:bg-[#d2e3fc] rounded-full text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full py-2.5 px-4 bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa] rounded-full text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
             >
               <span>Review {pendingSchools.length} Pending School Applications</span>
               <span>→</span>

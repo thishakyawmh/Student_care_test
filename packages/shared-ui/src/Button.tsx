@@ -28,11 +28,11 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantStyles = {
-    primary: 'bg-[#1a73e8] text-white hover:bg-[#1557b0] hover:shadow-sm active:bg-[#174ea6] focus:ring-[#1a73e8] disabled:bg-[#dadce0] disabled:text-[#5f6368]',
-    secondary: 'bg-white border border-[#dadce0] text-[#1a73e8] hover:bg-[#f8f9fa] hover:border-[#1a73e8] active:bg-[#f1f3f4] focus:ring-[#1a73e8] disabled:text-[#dadce0]',
-    danger: 'bg-[#d93025] text-white hover:bg-[#b31412] active:bg-[#a50e0e] focus:ring-[#d93025] disabled:bg-[#fce8e6] disabled:text-[#c5221f]',
-    pill: 'bg-[#e8f0fe] text-[#1a73e8] hover:bg-[#d2e3fc] active:bg-[#aecbfa] rounded-full px-3.5 py-1 text-xs h-7 font-medium',
-    outline: 'bg-transparent border border-[#dadce0] text-[#202124] hover:bg-[#f8f9fa] hover:border-[#202124]',
+    primary: 'bg-[#0b57d0] text-white hover:bg-[#0842a0] hover:shadow-[0_1px_3px_0_rgba(11,87,208,0.3)] active:bg-[#062e6f] focus:ring-[#0b57d0] disabled:bg-[#e3e3e3] disabled:text-[#747775]',
+    secondary: 'bg-white border border-[#c4c7c5] text-[#0b57d0] hover:bg-[#edf2fa] hover:border-[#0b57d0] active:bg-[#d3e3fd] focus:ring-[#0b57d0] disabled:text-[#c4c7c5]',
+    danger: 'bg-[#b3261e] text-white hover:bg-[#8c1d18] active:bg-[#601410] focus:ring-[#b3261e] disabled:bg-[#fce8e6] disabled:text-[#c5221f]',
+    pill: 'bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa] active:bg-[#a8c7fa] rounded-full px-3.5 py-1 text-xs h-7 font-medium',
+    outline: 'bg-transparent border border-[#c4c7c5] text-[#1f1f1f] hover:bg-[#f0f4f9] hover:border-[#747775]',
   };
 
   return (

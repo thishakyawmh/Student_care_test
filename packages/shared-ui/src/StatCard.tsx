@@ -28,13 +28,13 @@ export const StatCard: React.FC<StatCardProps> = ({
     if (!trend) return null;
     if (typeof trend === 'string') {
       const trendColors: Record<string, string> = {
-        positive: 'text-[#137333]',
-        negative: 'text-[#c5221f]',
-        warning: 'text-[#b06000]',
-        neutral: 'text-[#5f6368]',
+        positive: 'bg-[#e6f4ea] text-[#137333]',
+        negative: 'bg-[#fce8e6] text-[#c5221f]',
+        warning: 'bg-[#fef7e0] text-[#b06000]',
+        neutral: 'bg-[#f0f4f9] text-[#444746]',
       };
       return (
-        <span className={`text-xs font-medium ${trendColors[trend] || 'text-[#5f6368]'}`}>
+        <span className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full ${trendColors[trend] || 'bg-[#f0f4f9] text-[#444746]'}`}>
           {displaySubtext || trend}
         </span>
       );
@@ -42,8 +42,8 @@ export const StatCard: React.FC<StatCardProps> = ({
 
     return (
       <span
-        className={`text-xs font-medium flex items-center gap-1 ${
-          trend.isPositive ? 'text-[#137333]' : 'text-[#c5221f]'
+        className={`text-[11px] font-medium inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full ${
+          trend.isPositive ? 'bg-[#e6f4ea] text-[#137333]' : 'bg-[#fce8e6] text-[#c5221f]'
         }`}
       >
         <span>{trend.isPositive ? '↑' : '↓'}</span>
@@ -54,24 +54,24 @@ export const StatCard: React.FC<StatCardProps> = ({
 
   return (
     <div
-      className={`bg-white border border-[#dadce0] rounded-2xl p-5 md:p-6 shadow-none hover:shadow-md transition-all duration-200 flex flex-col justify-between ${className}`}
+      className={`bg-white border border-[#e2e7ee] rounded-3xl p-5 md:p-6 shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] hover:shadow-[0_4px_12px_0_rgba(60,64,67,0.1)] hover:border-[#d3e3fd] transition-all duration-200 flex flex-col justify-between ${className}`}
     >
-      <div className="flex items-center justify-between text-[#5f6368] mb-2">
-        <span className="text-xs font-medium uppercase tracking-wider text-[#5f6368] font-sans">
+      <div className="flex items-center justify-between text-[#444746] mb-3">
+        <span className="text-xs font-medium tracking-wide text-[#444746] font-sans">
           {displayLabel}
         </span>
         {icon && (
-          <span className="p-2 rounded-xl bg-[#e8f0fe] text-[#1a73e8] flex items-center justify-center">
+          <span className="w-10 h-10 rounded-2xl bg-[#d3e3fd] text-[#0b57d0] flex items-center justify-center flex-shrink-0">
             {icon}
           </span>
         )}
       </div>
 
-      <div className="text-3xl font-normal text-[#202124] my-1 tracking-tight font-sans">
+      <div className="text-[32px] leading-tight font-medium text-[#1f1f1f] my-1 tracking-tight tabular-nums font-sans">
         {value}
       </div>
 
-      <div className="flex items-center justify-between text-xs text-[#5f6368] mt-3 pt-3 border-t border-[#f1f3f4]">
+      <div className="flex items-center justify-between gap-2 text-xs text-[#444746] mt-3 pt-3 border-t border-[#eff3f8]">
         {displaySubtext && <span className="truncate">{displaySubtext}</span>}
         {renderTrend()}
       </div>

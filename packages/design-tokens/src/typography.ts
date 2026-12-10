@@ -1,11 +1,10 @@
 export const typography = {
   fontFamily: {
     sans: [
-      'var(--font-sans)',
-      'Plus Jakarta Sans',
       'Google Sans',
       'Google Sans Text',
-      'Product Sans',
+      'var(--font-sans)',
+      'Plus Jakarta Sans',
       'Roboto',
       '-apple-system',
       'BlinkMacSystemFont',

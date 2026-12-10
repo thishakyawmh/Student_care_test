@@ -24,9 +24,9 @@ const DIVISIONS: Division[] = [
     grades: [1, 2, 3, 4, 5],
     classCount: 30,
     studentCount: 1200,
-    badgeColor: 'bg-[#e8f0fe] text-[#1a73e8] border border-[#d2e3fc]',
-    iconBg: 'bg-[#e8f0fe]',
-    iconColor: 'text-[#1a73e8]',
+    badgeColor: 'bg-[#d3e3fd] text-[#041e49] border border-[#c2d7fa]',
+    iconBg: 'bg-[#d3e3fd]',
+    iconColor: 'text-[#0b57d0]',
   },
   {
     id: 'secondary',
@@ -528,7 +528,7 @@ function ManageClassesContent() {
   return (
     <div className="space-y-6">
       {/* Header and Integrated Navigation */}
-      <div className="pb-4 border-b border-[#dadce0]">
+      <div>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             {/* Top row: Google Material 3 Pill Back Button + Breadcrumbs Path */}
@@ -551,10 +551,10 @@ function ManageClassesContent() {
                       setLocalDivision(null);
                     }
                   }}
-                  className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#dadce0] text-xs font-medium text-[#5f6368] hover:text-[#1a73e8] hover:bg-[#e8f0fe] hover:border-[#d2e3fc] transition-all shadow-none cursor-pointer select-none"
+                  className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#e2e7ee] text-xs font-medium text-[#444746] hover:text-[#041e49] hover:bg-[#d3e3fd] hover:border-[#c2d7fa] transition-all shadow-[0_1px_2px_rgba(60,64,67,0.06)] cursor-pointer select-none"
                 >
                   <svg
-                    className="w-3.5 h-3.5 text-[#5f6368] group-hover:text-[#1a73e8] group-hover:-translate-x-0.5 transition-all"
+                    className="w-3.5 h-3.5 text-[#444746] group-hover:text-[#041e49] group-hover:-translate-x-0.5 transition-all"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -565,7 +565,7 @@ function ManageClassesContent() {
                 </Link>
 
                 {/* Path placed right next to Back button styled as a matching pill container */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#dadce0] text-xs font-medium text-[#5f6368] shadow-none">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#e2e7ee] text-xs font-medium text-[#444746] shadow-[0_1px_2px_rgba(60,64,67,0.06)]">
                   <Link
                     href="/academics"
                     onClick={() => {
@@ -573,19 +573,19 @@ function ManageClassesContent() {
                       setLocalGrade(null);
                       setLocalClass(null);
                     }}
-                    className="hover:text-[#1a73e8] transition-colors"
+                    className="hover:text-[#0b57d0] transition-colors"
                   >
                     Manage Classes
                   </Link>
 
-                  <span className="text-[#dadce0]">/</span>
+                  <span className="text-[#c4c7c5]">/</span>
                   <Link
                     href={`/academics?division=${activeDivisionData.id}`}
                     onClick={() => {
                       setLocalGrade(null);
                       setLocalClass(null);
                     }}
-                    className={`hover:text-[#1a73e8] transition-colors ${!activeGradeNum ? 'text-[#202124] font-semibold' : ''
+                    className={`hover:text-[#0b57d0] transition-colors ${!activeGradeNum ? 'text-[#1f1f1f] font-semibold' : ''
                       }`}
                   >
                     {activeDivisionData.name}
@@ -593,11 +593,11 @@ function ManageClassesContent() {
 
                   {activeGradeNum && (
                     <>
-                      <span className="text-[#dadce0]">/</span>
+                      <span className="text-[#c4c7c5]">/</span>
                       <Link
                         href={`/academics?division=${activeDivisionData.id}&grade=${activeGradeNum}`}
                         onClick={() => setLocalClass(null)}
-                        className={`hover:text-[#1a73e8] transition-colors ${!activeClassData ? 'text-[#202124] font-semibold' : ''
+                        className={`hover:text-[#0b57d0] transition-colors ${!activeClassData ? 'text-[#1f1f1f] font-semibold' : ''
                           }`}
                       >
                         Grade {formatGrade(activeGradeNum)}
@@ -607,8 +607,8 @@ function ManageClassesContent() {
 
                   {activeClassData && (
                     <>
-                      <span className="text-[#dadce0]">/</span>
-                      <span className="text-[#202124] font-semibold">
+                      <span className="text-[#c4c7c5]">/</span>
+                      <span className="text-[#1f1f1f] font-semibold">
                         {activeClassData.name}
                       </span>
                     </>
@@ -617,7 +617,7 @@ function ManageClassesContent() {
               </div>
             )}
 
-            <h1 className={`text-2xl font-bold text-[#202124] tracking-tight ${activeDivisionData ? 'mt-3.5' : ''}`}>
+            <h1 className={`text-[26px] font-medium text-[#1f1f1f] tracking-tight ${activeDivisionData ? 'mt-3.5' : ''}`}>
               {!activeDivisionData
                 ? 'Manage Classes'
                 : !activeGradeNum
@@ -643,7 +643,7 @@ function ManageClassesContent() {
                 setLocalDivision(div.id);
                 setLocalGrade(null);
               }}
-              className="bg-white border border-[#dadce0] rounded-2xl p-6 shadow-none hover:border-[#1a73e8] hover:shadow-sm cursor-pointer transition-all duration-200 flex flex-col justify-between group block text-left"
+              className="bg-white border border-[#e2e7ee] rounded-3xl p-6 shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] hover:border-[#d3e3fd] hover:shadow-[0_4px_12px_0_rgba(60,64,67,0.1)] hover:-translate-y-0.5 cursor-pointer transition-all duration-200 flex flex-col justify-between group block text-left"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -651,7 +651,7 @@ function ManageClassesContent() {
                     {div.gradesSpan}
                   </span>
                   <div
-                    className={`w-10 h-10 rounded-full ${div.iconBg} flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform`}
+                    className={`w-11 h-11 rounded-2xl ${div.iconBg} flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform`}
                   >
                     <svg className={`w-5 h-5 ${div.iconColor}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path
@@ -664,17 +664,17 @@ function ManageClassesContent() {
                   </div>
                 </div>
 
-                <h2 className="text-xl font-normal text-[#202124] group-hover:text-[#1a73e8] transition-colors">
+                <h2 className="text-xl font-medium text-[#1f1f1f] group-hover:text-[#0b57d0] transition-colors">
                   {div.name}
                 </h2>
               </div>
 
-              <div className="pt-5 mt-6 border-t border-[#f1f3f4] flex items-center justify-between">
-                <div className="text-xs text-[#5f6368]">
-                  <strong className="text-[#202124] font-medium">{div.grades.length} Grades</strong> •{' '}
+              <div className="pt-4 mt-6 border-t border-[#eff3f8] flex items-center justify-between">
+                <div className="text-xs text-[#444746]">
+                  <strong className="text-[#1f1f1f] font-medium">{div.grades.length} Grades</strong> •{' '}
                   {div.classCount} Classes
                 </div>
-                <span className="text-xs font-medium text-[#1a73e8] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                <span className="text-xs font-medium text-[#041e49] bg-[#d3e3fd]/60 group-hover:bg-[#d3e3fd] px-3 py-1 rounded-full flex items-center gap-1 transition-colors">
                   <span>View Grades</span>
                   <span>→</span>
                 </span>
@@ -698,16 +698,16 @@ function ManageClassesContent() {
                 key={grade}
                 href={`/academics?division=${activeDivisionData.id}&grade=${grade}`}
                 onClick={() => setLocalGrade(grade)}
-                className="bg-white border border-[#dadce0] rounded-2xl p-6 shadow-none hover:border-[#1a73e8] hover:shadow-sm cursor-pointer transition-all duration-200 flex flex-col justify-between group block text-left"
+                className="bg-white border border-[#e2e7ee] rounded-3xl p-6 shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] hover:border-[#d3e3fd] hover:shadow-[0_4px_12px_0_rgba(60,64,67,0.1)] hover:-translate-y-0.5 cursor-pointer transition-all duration-200 flex flex-col justify-between group block text-left"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-normal text-[#202124] group-hover:text-[#1a73e8] transition-colors">
+                    <h3 className="text-xl font-medium text-[#1f1f1f] group-hover:text-[#0b57d0] transition-colors">
                       Grade {formattedGrade}
                     </h3>
-                    <div className="w-8 h-8 rounded-full bg-[#f8f9fa] group-hover:bg-[#e8f0fe] flex items-center justify-center transition-colors">
+                    <div className="w-9 h-9 rounded-2xl bg-[#f0f4f9] group-hover:bg-[#d3e3fd] flex items-center justify-center transition-colors">
                       <svg
-                        className="w-4 h-4 text-[#5f6368] group-hover:text-[#1a73e8] group-hover:translate-x-0.5 transition-all"
+                        className="w-4 h-4 text-[#444746] group-hover:text-[#041e49] group-hover:translate-x-0.5 transition-all"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -718,12 +718,12 @@ function ManageClassesContent() {
                   </div>
                 </div>
 
-                <div className="pt-4 mt-6 border-t border-[#f1f3f4] flex items-center justify-between text-xs">
-                  <div className="text-[#5f6368]">
-                    <strong className="text-[#202124] font-medium">{classCount} Classes</strong> •{' '}
+                <div className="pt-4 mt-6 border-t border-[#eff3f8] flex items-center justify-between text-xs">
+                  <div className="text-[#444746]">
+                    <strong className="text-[#1f1f1f] font-medium">{classCount} Classes</strong> •{' '}
                     {classCount * 40} Students
                   </div>
-                  <span className="text-xs font-medium text-[#1a73e8] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                  <span className="text-xs font-medium text-[#041e49] bg-[#d3e3fd]/60 group-hover:bg-[#d3e3fd] px-3 py-1 rounded-full flex items-center gap-1 transition-colors">
                     <span>Manage Classes</span>
                     <span>→</span>
                   </span>
@@ -742,14 +742,14 @@ function ManageClassesContent() {
           {currentGradeClasses.map((cls) => (
             <div
               key={cls.id}
-              className="bg-white border border-[#dadce0] rounded-2xl p-5 shadow-none hover:border-[#1a73e8]/40 transition-all flex flex-col justify-between"
+              className="bg-white border border-[#e2e7ee] rounded-2xl p-5 shadow-none hover:border-[#0b57d0]/40 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3.5">
                   <Link
                     href={`/academics?division=${activeDivisionData.id}&grade=${activeGradeNum}&class=${cls.id}`}
                     onClick={() => handleManageClass(cls)}
-                    className="inline-flex items-center px-3 py-1 rounded-lg bg-[#e8f0fe] text-[#1a73e8] font-semibold text-sm border border-[#d2e3fc] tracking-tight hover:bg-[#d2e3fc] transition-colors cursor-pointer"
+                    className="inline-flex items-center px-3 py-1 rounded-lg bg-[#d3e3fd] text-[#041e49] font-semibold text-sm border border-[#c2d7fa] tracking-tight hover:bg-[#c2d7fa] transition-colors cursor-pointer"
                   >
                     {cls.name}
                   </Link>
@@ -759,27 +759,27 @@ function ManageClassesContent() {
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between text-[#5f6368]">
+                  <div className="flex items-center justify-between text-[#444746]">
                     <span>Class Teacher:</span>
-                    <span className="font-medium text-[#202124]">{cls.classTeacher}</span>
+                    <span className="font-medium text-[#1f1f1f]">{cls.classTeacher}</span>
                   </div>
 
-                  <div className="flex items-center justify-between text-[#5f6368]">
+                  <div className="flex items-center justify-between text-[#444746]">
                     <span>Capacity:</span>
-                    <span className="font-medium text-[#202124]">{cls.studentCount} Students</span>
+                    <span className="font-medium text-[#1f1f1f]">{cls.studentCount} Students</span>
                   </div>
                 </div>
               </div>
 
               {/* Bottom Actions: Manage + Edit + Delete */}
-              <div className="pt-4 mt-5 border-t border-[#f1f3f4] flex items-center gap-2">
+              <div className="pt-4 mt-5 border-t border-[#eff3f8] flex items-center gap-2">
                 <Link
                   href={`/academics?division=${activeDivisionData.id}&grade=${activeGradeNum}&class=${cls.id}`}
                   onClick={(e) => {
                     e.stopPropagation();
                     handleManageClass(cls);
                   }}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full bg-[#1a73e8] text-white text-xs font-medium hover:bg-[#1557b0] transition-colors shadow-none select-none cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full bg-[#0b57d0] text-white text-xs font-medium hover:bg-[#0842a0] transition-colors shadow-none select-none cursor-pointer"
                 >
                   <span>Manage</span>
                 </Link>
@@ -790,7 +790,7 @@ function ManageClassesContent() {
                     handleOpenEdit(cls);
                   }}
                   title={`Edit ${cls.name}`}
-                  className="w-8 h-8 rounded-full border border-[#dadce0] hover:border-[#1a73e8] hover:text-[#1a73e8] hover:bg-[#e8f0fe] flex items-center justify-center text-[#5f6368] transition-colors select-none cursor-pointer flex-shrink-0"
+                  className="w-8 h-8 rounded-full border border-[#e2e7ee] hover:border-[#0b57d0] hover:text-[#0b57d0] hover:bg-[#d3e3fd] flex items-center justify-center text-[#444746] transition-colors select-none cursor-pointer flex-shrink-0"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -803,7 +803,7 @@ function ManageClassesContent() {
                     setClassToDelete(cls);
                   }}
                   title={`Delete ${cls.name}`}
-                  className="w-8 h-8 rounded-full border border-[#dadce0] hover:border-[#f28b82] hover:text-[#c5221f] hover:bg-[#fce8e6] flex items-center justify-center text-[#5f6368] transition-colors select-none cursor-pointer flex-shrink-0"
+                  className="w-8 h-8 rounded-full border border-[#e2e7ee] hover:border-[#f28b82] hover:text-[#c5221f] hover:bg-[#fce8e6] flex items-center justify-center text-[#444746] transition-colors select-none cursor-pointer flex-shrink-0"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -886,11 +886,11 @@ function ManageClassesContent() {
                   key={tab.id}
                   onClick={() => setActiveClassTab(tab.id)}
                   className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full font-medium text-xs sm:text-sm transition-all cursor-pointer select-none border ${isActive
-                    ? 'bg-[#1a73e8] text-white border-[#1a73e8] shadow-sm'
-                    : 'bg-white text-[#5f6368] border-[#dadce0] hover:bg-[#f8f9fa] hover:text-[#202124] hover:border-[#c6c8cc]'
+                    ? 'bg-[#0b57d0] text-white border-[#0b57d0] shadow-sm'
+                    : 'bg-white text-[#444746] border-[#e2e7ee] hover:bg-[#f0f4f9] hover:text-[#1f1f1f] hover:border-[#c6c8cc]'
                     }`}
                 >
-                  <span className={`transition-colors ${isActive ? 'text-white' : 'text-[#5f6368] group-hover:text-[#202124]'}`}>
+                  <span className={`transition-colors ${isActive ? 'text-white' : 'text-[#444746] group-hover:text-[#1f1f1f]'}`}>
                     {tab.icon}
                   </span>
                   <span>{tab.label}</span>
@@ -898,7 +898,7 @@ function ManageClassesContent() {
                     <span
                       className={`text-[11px] px-2 py-0.5 rounded-full font-semibold transition-colors ${isActive
                         ? 'bg-white/25 text-white'
-                        : 'bg-[#f1f3f4] text-[#5f6368] group-hover:bg-[#e8eaed] group-hover:text-[#202124]'
+                        : 'bg-[#f0f4f9] text-[#444746] group-hover:bg-[#e8eaed] group-hover:text-[#1f1f1f]'
                         }`}
                     >
                       {tab.badge}
@@ -916,11 +916,11 @@ function ManageClassesContent() {
             <div className="space-y-5">
               {/* Daily Attendance Summary Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-white border border-[#dadce0] rounded-2xl p-4 flex items-center justify-between shadow-none">
+                <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 flex items-center justify-between shadow-none">
                   <div>
-                    <span className="text-xs text-[#5f6368]">Present Today</span>
-                    <div className="text-2xl font-normal text-[#202124] mt-1">
-                      7 <span className="text-xs text-[#5f6368]">/ 8 Students</span>
+                    <span className="text-xs text-[#444746]">Present Today</span>
+                    <div className="text-[26px] font-medium text-[#1f1f1f] tracking-tight mt-1">
+                      7 <span className="text-xs text-[#444746]">/ 8 Students</span>
                     </div>
                   </div>
                   <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#e6f4ea] text-[#137333] border border-[#ceead6]">
@@ -928,9 +928,9 @@ function ManageClassesContent() {
                   </span>
                 </div>
 
-                <div className="bg-white border border-[#dadce0] rounded-2xl p-4 flex items-center justify-between shadow-none">
+                <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 flex items-center justify-between shadow-none">
                   <div>
-                    <span className="text-xs text-[#5f6368]">Absent Today</span>
+                    <span className="text-xs text-[#444746]">Absent Today</span>
                     <div className="text-2xl font-normal text-[#c5221f] mt-1">1</div>
                   </div>
                   <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#fce8e6] text-[#c5221f] border border-[#fad2cf]">
@@ -938,9 +938,9 @@ function ManageClassesContent() {
                   </span>
                 </div>
 
-                <div className="bg-white border border-[#dadce0] rounded-2xl p-4 flex items-center justify-between shadow-none">
+                <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 flex items-center justify-between shadow-none">
                   <div>
-                    <span className="text-xs text-[#5f6368]">Late Arrivals</span>
+                    <span className="text-xs text-[#444746]">Late Arrivals</span>
                     <div className="text-2xl font-normal text-[#b06000] mt-1">1</div>
                   </div>
                   <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#fef7e0] text-[#b06000] border border-[#feefc3]">
@@ -950,17 +950,17 @@ function ManageClassesContent() {
               </div>
 
               {/* Filter / Search Bar */}
-              <div className="bg-white p-4 rounded-2xl border border-[#dadce0] flex flex-col md:flex-row items-center justify-between gap-4 shadow-none">
+              <div className="bg-white p-4 rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] flex flex-col md:flex-row items-center justify-between gap-4 shadow-none">
                 <div className="relative w-full md:max-w-xl flex-1">
                   <input
                     type="text"
                     value={studentSearch}
                     onChange={(e) => setStudentSearch(e.target.value)}
                     placeholder="Search by student name or roll #..."
-                    className="w-full pl-9 pr-4 py-2 text-xs bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 transition-all"
+                    className="w-full pl-9 pr-4 py-2 text-xs bg-[#f0f4f9] border border-transparent rounded-full text-[#1f1f1f] placeholder-[#747775] focus:bg-white focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20 transition-all"
                   />
                   <svg
-                    className="w-3.5 h-3.5 text-[#5f6368] absolute left-3 top-3"
+                    className="w-3.5 h-3.5 text-[#444746] absolute left-3 top-3"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -970,21 +970,21 @@ function ManageClassesContent() {
                 </div>
 
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <span className="text-xs text-[#5f6368] font-medium">Date:</span>
+                  <span className="text-xs text-[#444746] font-medium">Date:</span>
                   <input
                     type="date"
                     value={attendanceDate}
                     onChange={(e) => setAttendanceDate(e.target.value)}
-                    className="px-3 py-1.5 text-xs bg-[#f1f3f4] border border-[#dadce0] rounded-full text-[#202124] focus:outline-none focus:border-[#1a73e8] cursor-pointer"
+                    className="px-3 py-1.5 text-xs bg-[#f0f4f9] border border-[#e2e7ee] rounded-full text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] cursor-pointer"
                   />
                 </div>
               </div>
 
               {/* Attendance Register Table */}
-              <div className="bg-white border border-[#dadce0] rounded-2xl overflow-hidden shadow-none">
+              <div className="bg-white border border-[#e2e7ee] rounded-2xl overflow-hidden shadow-none">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#f8f9fa] border-b border-[#dadce0] text-[#5f6368] font-medium">
+                    <thead className="bg-[#f8fafd] border-b border-[#e2e7ee] text-[#444746] font-medium">
                       <tr>
                         <th className="px-5 py-3">Roll #</th>
                         <th className="px-4 py-3">Student Name</th>
@@ -995,7 +995,7 @@ function ManageClassesContent() {
                         <th className="px-5 py-3 text-right">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#dadce0]">
+                    <tbody className="divide-y divide-[#eff3f8]">
                       {classStudents
                         .filter(
                           (s) =>
@@ -1004,14 +1004,14 @@ function ManageClassesContent() {
                             String(s.rollNo).includes(studentSearch)
                         )
                         .map((stu) => (
-                          <tr key={stu.id} className="hover:bg-[#f8f9fa]/80 transition-colors">
-                            <td className="px-5 py-3.5 font-mono text-[#5f6368]">
+                          <tr key={stu.id} className="hover:bg-[#f0f4f9]/80 transition-colors">
+                            <td className="px-5 py-3.5 font-mono text-[#444746]">
                               #{String(stu.rollNo).padStart(2, '0')}
                             </td>
-                            <td className="px-4 py-3.5 font-medium text-[#202124]">
+                            <td className="px-4 py-3.5 font-medium text-[#1f1f1f]">
                               {stu.name}
                             </td>
-                            <td className="px-4 py-3.5 font-mono text-[#5f6368]">
+                            <td className="px-4 py-3.5 font-mono text-[#444746]">
                               {stu.admissionNo}
                             </td>
                             <td className="px-4 py-3.5">
@@ -1041,7 +1041,7 @@ function ManageClassesContent() {
                             </td>
                             <td className="px-4 py-3.5">
                               {stu.arrivalTime ? (
-                                <span className="inline-flex items-center gap-1.5 font-mono text-[#202124]">
+                                <span className="inline-flex items-center gap-1.5 font-mono text-[#1f1f1f]">
                                   <span className="w-1.5 h-1.5 rounded-full bg-[#137333]" />
                                   {stu.arrivalTime}
                                 </span>
@@ -1051,7 +1051,7 @@ function ManageClassesContent() {
                             </td>
                             <td className="px-4 py-3.5">
                               {stu.departureTime ? (
-                                <span className="inline-flex items-center gap-1.5 font-mono text-[#202124]">
+                                <span className="inline-flex items-center gap-1.5 font-mono text-[#1f1f1f]">
                                   <span className="w-1.5 h-1.5 rounded-full bg-[#137333]" />
                                   {stu.departureTime}
                                 </span>
@@ -1068,7 +1068,7 @@ function ManageClassesContent() {
                                   setAdjustedStatus(stu.status);
                                 }}
                                 title="Adjust Attendance"
-                                className="w-7 h-7 inline-flex items-center justify-center rounded-full border border-[#dadce0] hover:border-[#1a73e8] hover:text-[#1a73e8] hover:bg-[#e8f0fe] text-[#5f6368] transition-colors"
+                                className="w-7 h-7 inline-flex items-center justify-center rounded-full border border-[#e2e7ee] hover:border-[#0b57d0] hover:text-[#0b57d0] hover:bg-[#d3e3fd] text-[#444746] transition-colors"
                               >
                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -1090,34 +1090,34 @@ function ManageClassesContent() {
           {activeClassTab === 'grades' && (
             <div className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-white border border-[#dadce0] rounded-2xl p-4 shadow-none">
-                  <span className="text-xs text-[#5f6368]">Class Average</span>
-                  <div className="text-2xl font-normal text-[#202124] mt-1">84.8%</div>
+                <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 shadow-none">
+                  <span className="text-xs text-[#444746]">Class Average</span>
+                  <div className="text-[26px] font-medium text-[#1f1f1f] tracking-tight mt-1">84.8%</div>
                   <span className="text-[11px] text-[#137333] mt-1 block">Term 1 Evaluation</span>
                 </div>
-                <div className="bg-white border border-[#dadce0] rounded-2xl p-4 shadow-none">
-                  <span className="text-xs text-[#5f6368]">Highest Overall Score</span>
-                  <div className="text-2xl font-normal text-[#1a73e8] mt-1">98%</div>
-                  <span className="text-[11px] text-[#5f6368] mt-1 block">Ravindu Vaas Perera (Math)</span>
+                <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 shadow-none">
+                  <span className="text-xs text-[#444746]">Highest Overall Score</span>
+                  <div className="text-2xl font-normal text-[#0b57d0] mt-1">98%</div>
+                  <span className="text-[11px] text-[#444746] mt-1 block">Ravindu Vaas Perera (Math)</span>
                 </div>
-                <div className="bg-white border border-[#dadce0] rounded-2xl p-4 shadow-none">
-                  <span className="text-xs text-[#5f6368]">Pass Rate</span>
+                <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 shadow-none">
+                  <span className="text-xs text-[#444746]">Pass Rate</span>
                   <div className="text-2xl font-normal text-[#137333] mt-1">100%</div>
-                  <span className="text-[11px] text-[#5f6368] mt-1 block">All students above threshold</span>
+                  <span className="text-[11px] text-[#444746] mt-1 block">All students above threshold</span>
                 </div>
               </div>
 
               {/* Exam Marks Table */}
-              <div className="bg-white border border-[#dadce0] rounded-2xl overflow-hidden shadow-none">
-                <div className="p-4 border-b border-[#dadce0] flex items-center justify-between">
-                  <h3 className="text-sm font-medium text-[#202124]">
+              <div className="bg-white border border-[#e2e7ee] rounded-2xl overflow-hidden shadow-none">
+                <div className="p-4 border-b border-[#e2e7ee] flex items-center justify-between">
+                  <h3 className="text-sm font-medium text-[#1f1f1f]">
                     Term 1 Subject Exam Marks ({activeClassData.name})
                   </h3>
-                  <span className="text-xs text-[#5f6368]">Academic Year 2026</span>
+                  <span className="text-xs text-[#444746]">Academic Year 2026</span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#f8f9fa] border-b border-[#dadce0] text-[#5f6368] font-medium">
+                    <thead className="bg-[#f8fafd] border-b border-[#e2e7ee] text-[#444746] font-medium">
                       <tr>
                         <th className="px-5 py-3">Roll #</th>
                         <th className="px-4 py-3">Student Name</th>
@@ -1129,39 +1129,39 @@ function ManageClassesContent() {
                         <th className="px-5 py-3 text-right">Rank</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#dadce0]">
+                    <tbody className="divide-y divide-[#eff3f8]">
                       {classStudents.map((stu, idx) => {
                         const avg = Math.round((stu.mathMark + stu.scienceMark + stu.englishMark + stu.sinhalaMark) / 4);
                         return (
-                          <tr key={stu.id} className="hover:bg-[#f8f9fa]/80 transition-colors">
-                            <td className="px-5 py-3.5 font-mono text-[#5f6368]">
+                          <tr key={stu.id} className="hover:bg-[#f0f4f9]/80 transition-colors">
+                            <td className="px-5 py-3.5 font-mono text-[#444746]">
                               #{String(stu.rollNo).padStart(2, '0')}
                             </td>
-                            <td className="px-4 py-3.5 font-medium text-[#202124]">{stu.name}</td>
+                            <td className="px-4 py-3.5 font-medium text-[#1f1f1f]">{stu.name}</td>
                             <td className="px-4 py-3.5 text-center font-mono">
-                              <span className="px-2 py-0.5 rounded bg-[#f1f3f4] font-medium text-[#202124]">
+                              <span className="px-2 py-0.5 rounded bg-[#f0f4f9] font-medium text-[#1f1f1f]">
                                 {stu.mathMark}
                               </span>
                             </td>
                             <td className="px-4 py-3.5 text-center font-mono">
-                              <span className="px-2 py-0.5 rounded bg-[#f1f3f4] font-medium text-[#202124]">
+                              <span className="px-2 py-0.5 rounded bg-[#f0f4f9] font-medium text-[#1f1f1f]">
                                 {stu.scienceMark}
                               </span>
                             </td>
                             <td className="px-4 py-3.5 text-center font-mono">
-                              <span className="px-2 py-0.5 rounded bg-[#f1f3f4] font-medium text-[#202124]">
+                              <span className="px-2 py-0.5 rounded bg-[#f0f4f9] font-medium text-[#1f1f1f]">
                                 {stu.englishMark}
                               </span>
                             </td>
                             <td className="px-4 py-3.5 text-center font-mono">
-                              <span className="px-2 py-0.5 rounded bg-[#f1f3f4] font-medium text-[#202124]">
+                              <span className="px-2 py-0.5 rounded bg-[#f0f4f9] font-medium text-[#1f1f1f]">
                                 {stu.sinhalaMark}
                               </span>
                             </td>
-                            <td className="px-4 py-3.5 text-center font-medium text-[#1a73e8] font-mono">
+                            <td className="px-4 py-3.5 text-center font-medium text-[#0b57d0] font-mono">
                               {avg}%
                             </td>
-                            <td className="px-5 py-3.5 text-right font-medium text-[#5f6368]">
+                            <td className="px-5 py-3.5 text-right font-medium text-[#444746]">
                               #{idx + 1}
                             </td>
                           </tr>
@@ -1183,7 +1183,7 @@ function ManageClassesContent() {
                 <button
                   type="button"
                   onClick={() => setShowNoticeModal(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0] transition-colors"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -1196,16 +1196,16 @@ function ManageClassesContent() {
                 {classNotices.map((n) => (
                   <div
                     key={n.id}
-                    className="bg-white border border-[#dadce0] rounded-2xl p-5 shadow-none space-y-2"
+                    className="bg-white border border-[#e2e7ee] rounded-2xl p-5 shadow-none space-y-2"
                   >
                     <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-medium text-[#202124]">{n.title}</h4>
-                      <span className="text-[11px] text-[#5f6368]">{n.date}</span>
+                      <h4 className="text-sm font-medium text-[#1f1f1f]">{n.title}</h4>
+                      <span className="text-[11px] text-[#444746]">{n.date}</span>
                     </div>
-                    <p className="text-xs text-[#5f6368] leading-relaxed">{n.content}</p>
-                    <div className="pt-2 flex items-center justify-between text-[11px] text-[#5f6368]">
+                    <p className="text-xs text-[#444746] leading-relaxed">{n.content}</p>
+                    <div className="pt-2 flex items-center justify-between text-[11px] text-[#444746]">
                       <span>Author: {n.author}</span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#e8f0fe] text-[#1a73e8] font-medium">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#d3e3fd] text-[#041e49] font-medium">
                         <span>Delivered to {n.deliveredCount} parent accounts</span>
                       </span>
                     </div>
@@ -1221,17 +1221,17 @@ function ManageClassesContent() {
           {activeClassTab === 'students' && (
             <div className="space-y-4">
               {/* Search Bar for Enrolled Students */}
-              <div className="bg-white p-4 rounded-2xl border border-[#dadce0] flex flex-col md:flex-row items-center justify-between gap-4 shadow-none">
+              <div className="bg-white p-4 rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] flex flex-col md:flex-row items-center justify-between gap-4 shadow-none">
                 <div className="relative w-full md:max-w-xl flex-1">
                   <input
                     type="text"
                     value={rosterSearch}
                     onChange={(e) => setRosterSearch(e.target.value)}
                     placeholder="Search enrolled students by name, roll # or admission no..."
-                    className="w-full pl-9 pr-4 py-2 text-xs bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 transition-all"
+                    className="w-full pl-9 pr-4 py-2 text-xs bg-[#f0f4f9] border border-transparent rounded-full text-[#1f1f1f] placeholder-[#747775] focus:bg-white focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20 transition-all"
                   />
                   <svg
-                    className="w-3.5 h-3.5 text-[#5f6368] absolute left-3 top-3"
+                    className="w-3.5 h-3.5 text-[#444746] absolute left-3 top-3"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -1240,15 +1240,15 @@ function ManageClassesContent() {
                   </svg>
                 </div>
 
-                <div className="text-xs text-[#5f6368] font-medium hidden sm:block flex-shrink-0">
+                <div className="text-xs text-[#444746] font-medium hidden sm:block flex-shrink-0">
                   {filteredRosterStudents.length} {filteredRosterStudents.length === 1 ? 'Student' : 'Students'}
                 </div>
               </div>
 
-              <div className="bg-white border border-[#dadce0] rounded-2xl overflow-hidden shadow-none">
+              <div className="bg-white border border-[#e2e7ee] rounded-2xl overflow-hidden shadow-none">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#f8f9fa] border-b border-[#dadce0] text-[#5f6368] font-medium">
+                    <thead className="bg-[#f8fafd] border-b border-[#e2e7ee] text-[#444746] font-medium">
                       <tr>
                         <th className="px-5 py-3">Roll #</th>
                         <th className="px-4 py-3">Admission No</th>
@@ -1260,33 +1260,33 @@ function ManageClassesContent() {
                         <th className="px-5 py-3 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#dadce0]">
+                    <tbody className="divide-y divide-[#eff3f8]">
                       {filteredRosterStudents.length === 0 ? (
                         <tr>
-                          <td colSpan={8} className="px-5 py-8 text-center text-xs text-[#5f6368]">
+                          <td colSpan={8} className="px-5 py-8 text-center text-xs text-[#444746]">
                             No enrolled students found matching &quot;{rosterSearch}&quot;
                           </td>
                         </tr>
                       ) : (
                         filteredRosterStudents.map((stu) => (
-                          <tr key={stu.id} className="hover:bg-[#f8f9fa]/80 transition-colors">
-                            <td className="px-5 py-3.5 font-mono text-[#5f6368]">
+                          <tr key={stu.id} className="hover:bg-[#f0f4f9]/80 transition-colors">
+                            <td className="px-5 py-3.5 font-mono text-[#444746]">
                               #{String(stu.rollNo).padStart(2, '0')}
                             </td>
-                            <td className="px-4 py-3.5 font-mono text-[#5f6368]">
+                            <td className="px-4 py-3.5 font-mono text-[#444746]">
                               {stu.admissionNo}
                             </td>
-                            <td className="px-4 py-3.5 font-medium text-[#202124]">{stu.name}</td>
-                            <td className="px-4 py-3.5 text-[#5f6368]">{stu.gender}</td>
-                            <td className="px-4 py-3.5 text-[#202124]">{stu.guardianName}</td>
-                            <td className="px-4 py-3.5 font-mono text-[#5f6368]">{stu.guardianPhone}</td>
+                            <td className="px-4 py-3.5 font-medium text-[#1f1f1f]">{stu.name}</td>
+                            <td className="px-4 py-3.5 text-[#444746]">{stu.gender}</td>
+                            <td className="px-4 py-3.5 text-[#1f1f1f]">{stu.guardianName}</td>
+                            <td className="px-4 py-3.5 font-mono text-[#444746]">{stu.guardianPhone}</td>
                             <td className="px-4 py-3.5 text-center font-mono font-medium text-[#137333]">
                               {stu.attendanceRate}%
                             </td>
                             <td className="px-5 py-3.5 text-right">
                               <Link
                                 href={`/academics/students/${stu.admissionNo}`}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-[#1a73e8] bg-[#e8f0fe] hover:bg-[#d2e3fc] hover:text-[#1557b0] rounded-full transition-colors cursor-pointer select-none"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-[#0b57d0] bg-[#d3e3fd] hover:bg-[#c2d7fa] hover:text-[#1557b0] rounded-full transition-colors cursor-pointer select-none"
                               >
                                 <span>View</span>
                                 <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1308,10 +1308,10 @@ function ManageClassesContent() {
           {/* TAB 5: CLASS SETTINGS                                                 */}
           {/* ===================================================================== */}
           {activeClassTab === 'settings' && (
-              <div className="bg-white border border-[#dadce0] rounded-2xl p-6 md:p-8 shadow-none w-full space-y-6">
+              <div className="bg-white border border-[#e2e7ee] rounded-2xl p-6 md:p-8 shadow-none w-full space-y-6">
                 <div>
-                  <h3 className="text-base font-semibold text-[#202124]">Classroom Configuration</h3>
-                  <p className="text-xs text-[#5f6368] mt-0.5">
+                  <h3 className="text-base font-semibold text-[#1f1f1f]">Classroom Configuration</h3>
+                  <p className="text-xs text-[#444746] mt-0.5">
                     Manage assigned teacher, classroom capacity, and section properties.
                   </p>
                 </div>
@@ -1319,25 +1319,25 @@ function ManageClassesContent() {
                   <form onSubmit={handleSaveClassSettings} className="space-y-5">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-xs font-medium text-[#5f6368] mb-1.5">
+                        <label className="block text-xs font-medium text-[#444746] mb-1.5">
                           Class Section Name
                         </label>
                         <input
                           type="text"
                           value={activeClassData.name}
                           disabled
-                          className="w-full px-4 py-2.5 text-xs bg-[#f1f3f4] border border-[#dadce0] rounded-xl text-[#5f6368] cursor-not-allowed font-medium"
+                          className="w-full px-4 py-2.5 text-xs bg-[#f0f4f9] border border-[#e2e7ee] rounded-xl text-[#444746] cursor-not-allowed font-medium"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-[#5f6368] mb-1.5">
+                        <label className="block text-xs font-medium text-[#444746] mb-1.5">
                           Assigned Class Teacher
                         </label>
                         <select
                           value={settingsTeacher}
                           onChange={(e) => setSettingsTeacher(e.target.value)}
-                          className="w-full px-4 py-2.5 text-xs bg-white border border-[#dadce0] rounded-xl text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                          className="w-full px-4 py-2.5 text-xs bg-white border border-[#e2e7ee] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20"
                         >
                           <option value="Mrs. Sujatha Perera">Mrs. Sujatha Perera (Primary Section Head)</option>
                           <option value="Mr. Bandara Dissanayake">Mr. Bandara Dissanayake (Middle School Coordinator)</option>
@@ -1349,19 +1349,19 @@ function ManageClassesContent() {
                       </div>
 
                         <div>
-                            <label className="block text-xs font-medium text-[#5f6368] mb-1.5">
+                            <label className="block text-xs font-medium text-[#444746] mb-1.5">
                               Assigned Room / Hall
                             </label>
                             <input
                               type="text"
                               value={settingsRoom}
                               onChange={(e) => setSettingsRoom(e.target.value)}
-                              className="w-full px-4 py-2.5 text-xs bg-white border border-[#dadce0] rounded-xl text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                              className="w-full px-4 py-2.5 text-xs bg-white border border-[#e2e7ee] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-xs font-medium text-[#5f6368] mb-1.5">
+                            <label className="block text-xs font-medium text-[#444746] mb-1.5">
                               Maximum Student Capacity
                             </label>
                             <input
@@ -1370,18 +1370,18 @@ function ManageClassesContent() {
                               max="60"
                               value={settingsCapacity}
                               onChange={(e) => setSettingsCapacity(parseInt(e.target.value, 10) || 0)}
-                              className="w-full px-4 py-2.5 text-xs bg-white border border-[#dadce0] rounded-xl text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                              className="w-full px-4 py-2.5 text-xs bg-white border border-[#e2e7ee] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20"
                             />
                         </div>
 
                         <div className="md:col-span-2">
-                          <label className="block text-xs font-medium text-[#5f6368] mb-1.5">
+                          <label className="block text-xs font-medium text-[#444746] mb-1.5">
                             Instruction Medium
                           </label>
                           <select
                             value={settingsMedium}
                             onChange={(e) => setSettingsMedium(e.target.value)}
-                            className="w-full px-4 py-2.5 text-xs bg-white border border-[#dadce0] rounded-xl text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                            className="w-full px-4 py-2.5 text-xs bg-white border border-[#e2e7ee] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20"
                           >
                             <option value="Sinhala Medium">Sinhala Medium</option>
                             <option value="English Medium">English Medium</option>
@@ -1390,10 +1390,10 @@ function ManageClassesContent() {
                         </div>
                       </div>
 
-                      <div className="pt-4 border-t border-[#f1f3f4] flex justify-end">
+                      <div className="pt-4 border-t border-[#eff3f8] flex justify-end">
                         <button
                           type="submit"
-                          className="px-6 py-2.5 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0] transition-colors cursor-pointer"
+                          className="px-6 py-2.5 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0] transition-colors cursor-pointer"
                         >
                           Save Class Settings
                         </button>
@@ -1415,13 +1415,13 @@ function ManageClassesContent() {
               <div
                 role="dialog"
                 aria-modal="true"
-                className="bg-white rounded-3xl max-w-md w-full p-6 shadow-google-modal border border-[#dadce0]"
+                className="bg-white rounded-3xl max-w-md w-full p-6 shadow-google-modal border border-[#e2e7ee]"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
-                  <h2 className="text-lg font-normal text-[#202124]">Post Notice to {activeClassData?.name}</h2>
+                <div className="flex items-center justify-between pb-3 border-b border-[#e2e7ee]">
+                  <h2 className="text-lg font-normal text-[#1f1f1f]">Post Notice to {activeClassData?.name}</h2>
                   <button
                     onClick={() => setShowNoticeModal(false)}
-                    className="p-1 rounded-full text-[#5f6368] hover:bg-[#f1f3f4]"
+                    className="p-1 rounded-full text-[#444746] hover:bg-[#e2e7ee]"
                   >
                     ✕
                   </button>
@@ -1429,40 +1429,40 @@ function ManageClassesContent() {
 
                 <form onSubmit={handleCreateNotice} className="space-y-4 mt-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#5f6368] mb-1">Notice Title *</label>
+                    <label className="block text-xs font-medium text-[#444746] mb-1">Notice Title *</label>
                     <input
                       type="text"
                       value={newNoticeTitle}
                       onChange={(e) => setNewNoticeTitle(e.target.value)}
                       placeholder="e.g., Science Book Submission Reminder"
-                      className="w-full px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-xl text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                      className="w-full px-3.5 py-2 text-xs bg-white border border-[#e2e7ee] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#5f6368] mb-1">Notice Content *</label>
+                    <label className="block text-xs font-medium text-[#444746] mb-1">Notice Content *</label>
                     <textarea
                       rows={4}
                       value={newNoticeContent}
                       onChange={(e) => setNewNoticeContent(e.target.value)}
                       placeholder="Type the message for parents and students..."
-                      className="w-full px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-xl text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 resize-none"
+                      className="w-full px-3.5 py-2 text-xs bg-white border border-[#e2e7ee] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20 resize-none"
                       required
                     />
                   </div>
 
-                  <div className="pt-4 border-t border-[#dadce0] flex items-center justify-end gap-2.5">
+                  <div className="pt-4 border-t border-[#e2e7ee] flex items-center justify-end gap-2.5">
                     <button
                       type="button"
                       onClick={() => setShowNoticeModal(false)}
-                      className="px-5 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
+                      className="px-5 py-2 border border-[#e2e7ee] text-[#1f1f1f] text-xs font-medium rounded-full hover:bg-[#e2e7ee]"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
+                      className="px-5 py-2 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0]"
                     >
                       Send Push Notification
                     </button>
@@ -1483,11 +1483,11 @@ function ManageClassesContent() {
               <div
                 role="dialog"
                 aria-modal="true"
-                className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-google-modal border border-[#dadce0]"
+                className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-google-modal border border-[#e2e7ee]"
               >
-                <h2 className="text-lg font-normal text-[#202124]">Adjust Attendance Status</h2>
-                <p className="text-xs text-[#5f6368] mt-1">
-                  Student: <strong className="text-[#202124]">{studentToAdjust.name}</strong> (#{studentToAdjust.rollNo})
+                <h2 className="text-lg font-normal text-[#1f1f1f]">Adjust Attendance Status</h2>
+                <p className="text-xs text-[#444746] mt-1">
+                  Student: <strong className="text-[#1f1f1f]">{studentToAdjust.name}</strong> (#{studentToAdjust.rollNo})
                 </p>
 
                 <div className="space-y-2 mt-4">
@@ -1497,8 +1497,8 @@ function ManageClassesContent() {
                       type="button"
                       onClick={() => setAdjustedStatus(st)}
                       className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl border text-xs font-medium transition-colors ${adjustedStatus === st
-                        ? 'border-[#1a73e8] bg-[#e8f0fe] text-[#1a73e8]'
-                        : 'border-[#dadce0] hover:bg-[#f8f9fa] text-[#202124]'
+                        ? 'border-[#0b57d0] bg-[#d3e3fd] text-[#041e49]'
+                        : 'border-[#e2e7ee] hover:bg-[#f0f4f9] text-[#1f1f1f]'
                         }`}
                     >
                       <span>
@@ -1509,18 +1509,18 @@ function ManageClassesContent() {
                   ))}
                 </div>
 
-                <div className="pt-5 mt-5 border-t border-[#f1f3f4] flex items-center justify-end gap-2.5">
+                <div className="pt-5 mt-5 border-t border-[#eff3f8] flex items-center justify-end gap-2.5">
                   <button
                     type="button"
                     onClick={() => setStudentToAdjust(null)}
-                    className="px-4 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
+                    className="px-4 py-2 border border-[#e2e7ee] text-[#1f1f1f] text-xs font-medium rounded-full hover:bg-[#e2e7ee]"
                   >
                     Cancel
                   </button>
                   <button
                     type="button"
                     onClick={handleSaveAttendanceAdjustment}
-                    className="px-4 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
+                    className="px-4 py-2 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0]"
                   >
                     Save & Notify Parent
                   </button>
@@ -1531,7 +1531,7 @@ function ManageClassesContent() {
 
           {/* Toast Notification */}
           {toastMessage && (
-            <div className="fixed bottom-6 right-6 z-50 p-3.5 px-4 bg-[#202124] text-white text-xs font-medium rounded-2xl shadow-lg flex items-center gap-3">
+            <div className="fixed bottom-6 right-6 z-50 p-3.5 px-4 bg-[#1f1f1f] text-white text-xs font-medium rounded-2xl shadow-lg flex items-center gap-3">
               <span>{toastMessage}</span>
               <button onClick={() => setToastMessage(null)} className="text-[#9aa0a6] hover:text-white ml-2">
                 ✕
@@ -1550,13 +1550,13 @@ function ManageClassesContent() {
               <div
                 role="dialog"
                 aria-modal="true"
-                className="bg-white rounded-3xl max-w-md w-full p-6 shadow-google-modal border border-[#dadce0]"
+                className="bg-white rounded-3xl max-w-md w-full p-6 shadow-google-modal border border-[#e2e7ee]"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
-                  <h2 className="text-lg font-normal text-[#202124]">Edit Classroom</h2>
+                <div className="flex items-center justify-between pb-3 border-b border-[#e2e7ee]">
+                  <h2 className="text-lg font-normal text-[#1f1f1f]">Edit Classroom</h2>
                   <button
                     onClick={() => setEditingClass(null)}
-                    className="p-1 rounded-full text-[#5f6368] hover:bg-[#f1f3f4]"
+                    className="p-1 rounded-full text-[#444746] hover:bg-[#e2e7ee]"
                   >
                     ✕
                   </button>
@@ -1564,51 +1564,51 @@ function ManageClassesContent() {
 
                 <form onSubmit={handleSaveEdit} className="space-y-4 mt-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#5f6368] mb-1">Class Section Name</label>
+                    <label className="block text-xs font-medium text-[#444746] mb-1">Class Section Name</label>
                     <input
                       type="text"
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
-                      className="w-full px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-xl text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                      className="w-full px-3.5 py-2 text-xs bg-white border border-[#e2e7ee] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#5f6368] mb-1">Class Teacher</label>
+                    <label className="block text-xs font-medium text-[#444746] mb-1">Class Teacher</label>
                     <input
                       type="text"
                       value={editTeacher}
                       onChange={(e) => setEditTeacher(e.target.value)}
-                      className="w-full px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-xl text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                      className="w-full px-3.5 py-2 text-xs bg-white border border-[#e2e7ee] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#5f6368] mb-1">Student Capacity</label>
+                    <label className="block text-xs font-medium text-[#444746] mb-1">Student Capacity</label>
                     <input
                       type="number"
                       min="1"
                       max="60"
                       value={editCapacity}
                       onChange={(e) => setEditCapacity(parseInt(e.target.value, 10) || 0)}
-                      className="w-full px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-xl text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                      className="w-full px-3.5 py-2 text-xs bg-white border border-[#e2e7ee] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20"
                       required
                     />
                   </div>
 
-                  <div className="pt-4 border-t border-[#dadce0] flex items-center justify-end gap-2.5">
+                  <div className="pt-4 border-t border-[#e2e7ee] flex items-center justify-end gap-2.5">
                     <button
                       type="button"
                       onClick={() => setEditingClass(null)}
-                      className="px-5 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
+                      className="px-5 py-2 border border-[#e2e7ee] text-[#1f1f1f] text-xs font-medium rounded-full hover:bg-[#e2e7ee]"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
+                      className="px-5 py-2 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0]"
                     >
                       Save Changes
                     </button>
@@ -1629,17 +1629,17 @@ function ManageClassesContent() {
               <div
                 role="dialog"
                 aria-modal="true"
-                className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-google-modal border border-[#dadce0]"
+                className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-google-modal border border-[#e2e7ee]"
               >
-                <h2 className="text-lg font-normal text-[#202124]">Delete Classroom Section?</h2>
-                <p className="text-xs text-[#5f6368] mt-2 leading-relaxed">
-                  Are you sure you want to delete classroom section <strong className="text-[#202124]">{classToDelete.name}</strong>? This will unassign enrolled students from this stream.
+                <h2 className="text-lg font-normal text-[#1f1f1f]">Delete Classroom Section?</h2>
+                <p className="text-xs text-[#444746] mt-2 leading-relaxed">
+                  Are you sure you want to delete classroom section <strong className="text-[#1f1f1f]">{classToDelete.name}</strong>? This will unassign enrolled students from this stream.
                 </p>
-                <div className="pt-5 mt-5 border-t border-[#f1f3f4] flex items-center justify-end gap-2.5">
+                <div className="pt-5 mt-5 border-t border-[#eff3f8] flex items-center justify-end gap-2.5">
                   <button
                     type="button"
                     onClick={() => setClassToDelete(null)}
-                    className="px-4 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
+                    className="px-4 py-2 border border-[#e2e7ee] text-[#1f1f1f] text-xs font-medium rounded-full hover:bg-[#e2e7ee]"
                   >
                     Cancel
                   </button>
@@ -1660,7 +1660,7 @@ function ManageClassesContent() {
 
       export default function ManageClassesPage() {
   return (
-      <Suspense fallback={<div className="p-8 text-center text-xs text-[#5f6368]">Loading classes...</div>}>
+      <Suspense fallback={<div className="p-8 text-center text-xs text-[#444746]">Loading classes...</div>}>
         <ManageClassesContent />
       </Suspense>
       );

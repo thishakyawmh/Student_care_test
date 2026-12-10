@@ -58,7 +58,7 @@ export const AlertBanner: React.FC<AlertBannerProps> = ({
 
   return (
     <div
-      className={`rounded-2xl border p-4 md:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 font-sans ${current.bg} ${current.border} ${className}`}
+      className={`rounded-3xl border p-4 md:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 font-sans ${current.bg} ${current.border} ${className}`}
     >
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex-shrink-0">

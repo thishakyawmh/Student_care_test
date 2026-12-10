@@ -57,20 +57,20 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
       }}
     >
       <div
-        className="w-full max-w-[460px] bg-white border border-[#dadce0] rounded-3xl shadow-google-modal p-6 flex flex-col gap-4 font-sans"
+        className="w-full max-w-[460px] bg-white border border-[#e2e7ee] rounded-[28px] shadow-google-modal p-6 flex flex-col gap-4 font-sans"
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirmation-modal-title"
       >
-        <div className="flex items-center justify-between pb-3 border-b border-[#f1f3f4]">
-          <h3 id="confirmation-modal-title" className="text-lg font-medium text-[#202124]">
+        <div className="flex items-center justify-between">
+          <h3 id="confirmation-modal-title" className="text-lg font-medium text-[#1f1f1f]">
             {title}
           </h3>
           <button
             type="button"
             onClick={handleClose}
             aria-label="Close modal"
-            className="text-[#5f6368] hover:text-[#202124] hover:bg-[#f1f3f4] p-1.5 rounded-full transition-colors"
+            className="text-[#444746] hover:text-[#1f1f1f] hover:bg-[#f0f4f9] p-1.5 rounded-full transition-colors"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -78,9 +78,9 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           </button>
         </div>
 
-        {content && <p className="text-sm text-[#5f6368] leading-relaxed">{content}</p>}
+        {content && <p className="text-sm text-[#444746] leading-relaxed">{content}</p>}
 
-        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#f1f3f4]">
+        <div className="flex items-center justify-end gap-2.5 pt-2">
           <Button variant="outline" size="sm" onClick={handleClose}>
             {cancelLabel}
           </Button>

@@ -46,8 +46,8 @@ function AccountActivationContent() {
 
   if (isActivated) {
     return (
-      <div className="min-h-screen bg-[#f8f9fa] flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white rounded-3xl border border-[#dadce0] p-8 shadow-sm text-center space-y-6">
+      <div className="min-h-screen bg-[#f8fafd] flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white rounded-[28px] border border-[#e2e7ee] p-8 shadow-sm text-center space-y-6">
           <div className="w-16 h-16 bg-[#e6f4ea] text-[#137333] rounded-full flex items-center justify-center mx-auto border border-[#ceead6]">
             <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -55,17 +55,17 @@ function AccountActivationContent() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-xl font-bold text-[#202124]">Account Activated!</h1>
-            <p className="text-xs text-[#5f6368]">
+            <h1 className="text-xl font-bold text-[#1f1f1f]">Account Activated!</h1>
+            <p className="text-xs text-[#444746]">
               Your administrator credentials have been initialized for{' '}
-              <span className="font-semibold text-[#202124]">{inviteeDetails.schoolName}</span>.
+              <span className="font-semibold text-[#1f1f1f]">{inviteeDetails.schoolName}</span>.
             </p>
           </div>
 
           <div className="pt-2">
             <Link
               href="/"
-              className="w-full py-2.5 bg-[#1a73e8] hover:bg-[#1557b0] text-white text-sm font-semibold rounded-full flex items-center justify-center transition-colors shadow-sm"
+              className="w-full py-2.5 bg-[#0b57d0] hover:bg-[#0842a0] text-white text-sm font-semibold rounded-full flex items-center justify-center transition-colors shadow-sm"
             >
               Proceed to Platform Admin Dashboard
             </Link>
@@ -76,32 +76,32 @@ function AccountActivationContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-white rounded-3xl border border-[#dadce0] p-8 shadow-sm space-y-6">
+    <div className="min-h-screen bg-[#f8fafd] flex flex-col justify-center items-center p-4">
+      <div className="w-full max-w-md bg-white rounded-[28px] border border-[#e2e7ee] p-8 shadow-sm space-y-6">
         {/* Brand header */}
         <div className="flex flex-col items-center text-center space-y-2">
-          <div className="w-12 h-12 rounded-xl bg-[#1a73e8] flex items-center justify-center text-white font-bold text-lg shadow-sm">
+          <div className="w-12 h-12 rounded-xl bg-[#0b57d0] flex items-center justify-center text-white font-bold text-lg shadow-sm">
             SC
           </div>
-          <h1 className="text-xl font-bold text-[#202124]">Activate Your Administrator Account</h1>
-          <p className="text-xs text-[#5f6368]">
+          <h1 className="text-xl font-bold text-[#1f1f1f]">Activate Your Administrator Account</h1>
+          <p className="text-xs text-[#444746]">
             Complete invitation activation for the Student Care National Portal.
           </p>
         </div>
 
         {/* Invited details box */}
-        <div className="bg-[#f8f9fa] p-4 rounded-2xl border border-[#dadce0] space-y-1.5 text-xs">
+        <div className="bg-[#f8fafd] p-4 rounded-2xl border border-[#e2e7ee] space-y-1.5 text-xs">
           <div className="flex justify-between">
-            <span className="text-[#5f6368]">Invitee:</span>
-            <span className="font-semibold text-[#202124]">{inviteeDetails.name}</span>
+            <span className="text-[#444746]">Invitee:</span>
+            <span className="font-semibold text-[#1f1f1f]">{inviteeDetails.name}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-[#5f6368]">Assigned Role:</span>
-            <span className="font-semibold text-[#1a73e8]">{inviteeDetails.role}</span>
+            <span className="text-[#444746]">Assigned Role:</span>
+            <span className="font-semibold text-[#0b57d0]">{inviteeDetails.role}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-[#5f6368]">Institution:</span>
-            <span className="font-semibold text-[#202124]">{inviteeDetails.schoolName}</span>
+            <span className="text-[#444746]">Institution:</span>
+            <span className="font-semibold text-[#1f1f1f]">{inviteeDetails.schoolName}</span>
           </div>
         </div>
 
@@ -129,12 +129,12 @@ function AccountActivationContent() {
             placeholder="Re-enter password"
           />
 
-          <label className="flex items-start gap-2.5 text-xs text-[#5f6368] cursor-pointer pt-1">
+          <label className="flex items-start gap-2.5 text-xs text-[#444746] cursor-pointer pt-1">
             <input
               type="checkbox"
               checked={acceptedTerms}
               onChange={(e) => setAcceptedTerms(e.target.checked)}
-              className="mt-0.5 rounded border-[#dadce0] text-[#1a73e8] focus:ring-[#1a73e8]"
+              className="mt-0.5 rounded border-[#e2e7ee] text-[#0b57d0] focus:ring-[#0b57d0]"
             />
             <span>
               I agree to abide by the Student Care platform data governance and student privacy regulations.
@@ -143,14 +143,14 @@ function AccountActivationContent() {
 
           <button
             type="submit"
-            className="w-full py-2.5 bg-[#1a73e8] hover:bg-[#1557b0] text-white text-sm font-semibold rounded-full transition-colors shadow-sm"
+            className="w-full py-2.5 bg-[#0b57d0] hover:bg-[#0842a0] text-white text-sm font-semibold rounded-full transition-colors shadow-sm"
           >
             Activate Account & Log In
           </button>
         </form>
       </div>
 
-      <p className="mt-6 text-xs text-[#5f6368] text-center">
+      <p className="mt-6 text-xs text-[#444746] text-center">
         Student Care • Sri Lanka
       </p>
     </div>

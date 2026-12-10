@@ -3,37 +3,37 @@
  * Adapted for Student Care Platform
  */
 export const colors = {
-  // Brand tokens (Google signature primary blue & accents)
+  // Brand tokens (Google Material Design 3 signature blue & accents)
   brand: {
-    royalBlue: '#1a73e8', // Google Blue (primary)
-    futurewaveEnd: '#8ab4f8', // Google Light Blue
-    midnightSurge: '#202124', // Google Dark Grey
-    azureBlue: '#4285f4', // Google Blue secondary
+    royalBlue: '#0b57d0', // Google M3 Primary
+    futurewaveEnd: '#a8c7fa', // Google M3 Primary Container tint
+    midnightSurge: '#1f1f1f', // M3 On-Surface
+    azureBlue: '#1a73e8', // Google Blue accent
     googleRed: '#ea4335',
     googleYellow: '#fbbc04',
     googleGreen: '#34a853',
   },
-  // Surfaces & backgrounds
+  // Surfaces & backgrounds (Material 3 tonal surface roles)
   surface: {
-    canvas: '#f8f9fa', // Google canvas neutral
-    default: '#ffffff',
-    sidebar: '#ffffff', // Clean Google white sidebar
+    canvas: '#f0f4f9', // M3 Surface Container
+    default: '#ffffff', // M3 Surface
+    sidebar: '#f0f4f9', // Seamless M3 Navigation Drawer surface
     raised: '#ffffff',
-    subtle: '#f1f3f4', // Google Grey 100
-    lavender: '#e8f0fe', // Google Blue 50 / pill container
+    subtle: '#f8fafd', // M3 Surface Container Low
+    lavender: '#d3e3fd', // M3 Primary Container / Active indicator pill
   },
   // Borders & outlines
   border: {
-    subtle: '#dadce0', // Google Grey 300
-    strong: '#bdc1c6', // Google Grey 400
-    divider: '#f1f3f4',
+    subtle: '#e2e7ee', // Soft M3 Outline Variant
+    strong: '#c4c7c5', // M3 Outline
+    divider: '#eff3f8',
   },
   // Typography
   text: {
-    primary: '#202124', // Google Grey 900
-    secondary: '#5f6368', // Google Grey 700
+    primary: '#1f1f1f', // M3 On-Surface
+    secondary: '#444746', // M3 On-Surface Variant
     onEmphasis: '#ffffff',
-    link: '#1a73e8', // Google Blue 600
+    link: '#0b57d0', // M3 Primary
   },
   // Status tokens (Google 4-color semantic states)
   status: {

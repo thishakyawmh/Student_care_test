@@ -27,12 +27,20 @@ export interface ClassStream {
   attendanceRate: number;
 }
 
+export type StaffRole =
+  | 'Section Head'
+  | 'Department Head'
+  | 'Class Teacher'
+  | 'Subject Teacher'
+  | 'Assistant Teacher';
+
 export interface TeacherRecord {
   id: string;
   name: string;
   email: string;
   phone: string;
   designation: string;
+  role: StaffRole;
   subjects: string[];
   assignedClasses: string[];
   status: 'ACTIVE' | 'ON_LEAVE';
@@ -295,6 +303,7 @@ export const mockTeachers: TeacherRecord[] = [
     email: 'sujatha.p@anandacollege.edu.lk',
     phone: '+94 77 222 3344',
     designation: 'Primary Section Head & Class Teacher 04B',
+    role: 'Section Head',
     subjects: ['Mathematics', 'Sinhala', 'Environmental Studies'],
     assignedClasses: ['Grade 04B', 'Grade 04A'],
     status: 'ACTIVE',
@@ -305,6 +314,7 @@ export const mockTeachers: TeacherRecord[] = [
     email: 'b.dissanayake@anandacollege.edu.lk',
     phone: '+94 71 333 4455',
     designation: 'Middle School Coordinator & Class Teacher 07A',
+    role: 'Class Teacher',
     subjects: ['Mathematics', 'Science'],
     assignedClasses: ['Grade 07A', 'Grade 08C'],
     status: 'ACTIVE',
@@ -315,6 +325,7 @@ export const mockTeachers: TeacherRecord[] = [
     email: 'a.senaratne@anandacollege.edu.lk',
     phone: '+94 76 444 7788',
     designation: 'A/L Science Section Head',
+    role: 'Section Head',
     subjects: ['Chemistry'],
     assignedClasses: ['Grade 12 Science A', 'Grade 13 Science B'],
     status: 'ACTIVE',
@@ -325,6 +336,7 @@ export const mockTeachers: TeacherRecord[] = [
     email: 'pushpa.r@anandacollege.edu.lk',
     phone: '+94 75 888 9900',
     designation: 'English Department Head',
+    role: 'Department Head',
     subjects: ['English Language', 'English Literature'],
     assignedClasses: ['Grade 04B', 'Grade 07A', 'Grade 10C'],
     status: 'ACTIVE',
@@ -335,6 +347,7 @@ export const mockTeachers: TeacherRecord[] = [
     email: 'medhananda@anandacollege.edu.lk',
     phone: '+94 70 111 0000',
     designation: 'Department of Buddhist Studies Head',
+    role: 'Department Head',
     subjects: ['Buddhism', 'Pali'],
     assignedClasses: ['Grade 04B', 'Grade 10C'],
     status: 'ACTIVE',

@@ -1,8 +1,22 @@
 'use client';
 
 import React, { useState } from 'react';
-import { DataTable, Column, StatusChip, InputField } from '@student-care/shared-ui';
-import { mockTeachers, TeacherRecord } from '@/lib/mock-data/school-data';
+import {
+  DataTable,
+  Column,
+  StatusChip,
+  InputField,
+  ConfirmationModal,
+} from '@student-care/shared-ui';
+import { mockTeachers, TeacherRecord, StaffRole } from '@/lib/mock-data/school-data';
+
+const STAFF_ROLES: StaffRole[] = [
+  'Section Head',
+  'Department Head',
+  'Class Teacher',
+  'Subject Teacher',
+  'Assistant Teacher',
+];
 
 export default function StaffDirectoryPage() {
   const [teachers, setTeachers] = useState<TeacherRecord[]>(mockTeachers);
@@ -10,19 +24,30 @@ export default function StaffDirectoryPage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  // Role editing & removal modal state
+  const [roleTarget, setRoleTarget] = useState<TeacherRecord | null>(null);
+  const [selectedRole, setSelectedRole] = useState<StaffRole>('Subject Teacher');
+  const [removeTarget, setRemoveTarget] = useState<TeacherRecord | null>(null);
+
   // New teacher form
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [designation, setDesignation] = useState('Senior Teacher');
-  const [subject, setSubject] = useState('Mathematics');
+  const [newRole, setNewRole] = useState<StaffRole>('Subject Teacher');
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
 
   const filteredTeachers = teachers.filter(
     (t) =>
       search === '' ||
       t.name.toLowerCase().includes(search.toLowerCase()) ||
       t.designation.toLowerCase().includes(search.toLowerCase()) ||
-      t.subjects.some((s) => s.toLowerCase().includes(search.toLowerCase()))
+      t.role.toLowerCase().includes(search.toLowerCase()) ||
+      t.email.toLowerCase().includes(search.toLowerCase())
   );
 
   const handleAddTeacher = (e: React.FormEvent) => {
@@ -35,7 +60,8 @@ export default function StaffDirectoryPage() {
       email: email.trim(),
       phone: phone.trim() || '+94 77 000 0000',
       designation: designation.trim(),
-      subjects: [subject],
+      role: newRole,
+      subjects: [],
       assignedClasses: ['Grade 4B'],
       status: 'ACTIVE',
     };
@@ -45,8 +71,32 @@ export default function StaffDirectoryPage() {
     setName('');
     setEmail('');
     setPhone('');
-    setToastMessage(`Teacher ${newT.name} added to staff roster.`);
-    setTimeout(() => setToastMessage(null), 3000);
+    setNewRole('Subject Teacher');
+    showToast(`Teacher ${newT.name} added to staff roster.`);
+  };
+
+  const handleOpenChangeRole = (teacher: TeacherRecord) => {
+    setRoleTarget(teacher);
+    setSelectedRole(teacher.role);
+  };
+
+  const handleSaveRole = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!roleTarget) return;
+
+    setTeachers((prev) =>
+      prev.map((t) => (t.id === roleTarget.id ? { ...t, role: selectedRole } : t))
+    );
+    showToast(`Updated role for ${roleTarget.name} to ${selectedRole}.`);
+    setRoleTarget(null);
+  };
+
+  const handleConfirmRemove = () => {
+    if (!removeTarget) return;
+    const removedName = removeTarget.name;
+    setTeachers((prev) => prev.filter((t) => t.id !== removeTarget.id));
+    setRemoveTarget(null);
+    showToast(`Removed ${removedName} from the staff directory.`);
   };
 
   const columns: Column<TeacherRecord>[] = [
@@ -55,25 +105,18 @@ export default function StaffDirectoryPage() {
       header: 'Staff Member & Designation',
       render: (t) => (
         <div className="flex flex-col">
-          <span className="font-medium text-sm text-[#202124]">{t.name}</span>
-          <span className="text-xs text-[#1a73e8] font-medium">{t.designation}</span>
+          <span className="font-medium text-sm text-[#1f1f1f]">{t.name}</span>
+          <span className="text-xs text-[#0b57d0] font-medium">{t.designation}</span>
         </div>
       ),
     },
     {
-      key: 'subjects',
-      header: 'Subject Specializations',
+      key: 'role',
+      header: 'Role',
       render: (t) => (
-        <div className="flex flex-wrap gap-1">
-          {t.subjects.map((sub) => (
-            <span
-              key={sub}
-              className="text-[11px] bg-[#f1f3f4] text-[#5f6368] px-2.5 py-0.5 rounded-full border border-[#dadce0]"
-            >
-              {sub}
-            </span>
-          ))}
-        </div>
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49]">
+          {t.role}
+        </span>
       ),
     },
     {
@@ -81,8 +124,8 @@ export default function StaffDirectoryPage() {
       header: 'Contact Details',
       render: (t) => (
         <div className="flex flex-col text-xs">
-          <span className="text-[#202124] font-medium">{t.email}</span>
-          <span className="text-[#5f6368] font-mono">{t.phone}</span>
+          <span className="text-[#1f1f1f] font-medium">{t.email}</span>
+          <span className="text-[#444746] font-mono">{t.phone}</span>
         </div>
       ),
     },
@@ -94,19 +137,61 @@ export default function StaffDirectoryPage() {
         <StatusChip status={t.status === 'ACTIVE' ? 'Active' : 'Suspended'} />
       ),
     },
+    {
+      key: 'actions',
+      header: 'Actions',
+      align: 'right',
+      render: (t) => (
+        <div className="inline-flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => handleOpenChangeRole(t)}
+            title="Change Role"
+            aria-label={`Change role for ${t.name}`}
+            className="w-9 h-9 rounded-full inline-flex items-center justify-center bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa] transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => setRemoveTarget(t)}
+            title="Remove Staff"
+            aria-label={`Remove ${t.name}`}
+            className="w-9 h-9 rounded-full inline-flex items-center justify-center bg-[#fce8e6] text-[#c5221f] hover:bg-[#fad2cf] transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              />
+            </svg>
+          </button>
+        </div>
+      ),
+    },
   ];
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Teaching & Academic Staff</h1>
+          <h1 className="text-[26px] font-medium text-[#1f1f1f] tracking-tight">Teaching & Academic Staff</h1>
         </div>
 
         <button
+          type="button"
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0b57d0] text-white text-sm font-medium rounded-full hover:bg-[#0842a0] transition-colors shadow-[0_1px_2px_rgba(11,87,208,0.2)]"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -116,24 +201,31 @@ export default function StaffDirectoryPage() {
       </div>
 
       {toastMessage && (
-        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
+        <div className="p-3.5 bg-[#d3e3fd] text-[#041e49] text-xs font-medium rounded-2xl flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8]">✕</button>
+          <button
+            type="button"
+            aria-label="Dismiss notification"
+            onClick={() => setToastMessage(null)}
+            className="text-[#041e49] hover:opacity-75"
+          >
+            ✕
+          </button>
         </div>
       )}
 
       {/* Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-[#dadce0] shadow-none">
+      <div className="bg-white p-4 rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)]">
         <div className="relative max-w-md">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search teacher by name, subject, or designation..."
-            className="w-full pl-9 pr-4 py-2 text-sm bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 transition-all"
+            placeholder="Search teacher by name, designation, or role..."
+            className="w-full pl-10 pr-4 py-2 text-sm bg-[#f0f4f9] border border-transparent rounded-full text-[#1f1f1f] placeholder-[#747775] focus:bg-white focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/15 transition-all"
           />
           <svg
-            className="w-4 h-4 text-[#5f6368] absolute left-3 top-3"
+            className="w-4 h-4 text-[#444746] absolute left-3.5 top-2.5"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -162,13 +254,15 @@ export default function StaffDirectoryPage() {
           <div
             role="dialog"
             aria-modal="true"
-            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-md p-6 shadow-google-modal space-y-4"
+            className="bg-white rounded-[28px] border border-[#e2e7ee] w-full max-w-md p-6 shadow-google-modal space-y-4"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
-              <h2 className="text-base font-medium text-[#202124]">Add Academic Staff Member</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-medium text-[#1f1f1f]">Add Academic Staff Member</h2>
               <button
+                type="button"
+                aria-label="Close modal"
                 onClick={() => setShowAddModal(false)}
-                className="text-[#5f6368] hover:text-[#202124] p-1 rounded-full hover:bg-[#f1f3f4]"
+                className="text-[#444746] hover:text-[#1f1f1f] p-1.5 rounded-full hover:bg-[#f0f4f9]"
               >
                 ✕
               </button>
@@ -206,32 +300,31 @@ export default function StaffDirectoryPage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-[#5f6368]">Primary Subject</label>
+                <label className="text-xs font-medium text-[#1f1f1f]">Role</label>
                 <select
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                  className="px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                  value={newRole}
+                  onChange={(e) => setNewRole(e.target.value as StaffRole)}
+                  className="h-11 px-3.5 text-sm bg-white border border-[#c4c7c5] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/15"
                 >
-                  <option value="Mathematics">Mathematics</option>
-                  <option value="Science">Science</option>
-                  <option value="English">English</option>
-                  <option value="Sinhala">Sinhala</option>
-                  <option value="History">History</option>
-                  <option value="Buddhism">Buddhism</option>
+                  {STAFF_ROLES.map((role) => (
+                    <option key={role} value={role}>
+                      {role}
+                    </option>
+                  ))}
                 </select>
               </div>
 
-              <div className="pt-4 border-t border-[#dadce0] flex items-center justify-end gap-2.5">
+              <div className="pt-3 flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-5 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
+                  className="px-5 py-2 border border-[#c4c7c5] text-[#1f1f1f] text-xs font-medium rounded-full hover:bg-[#f0f4f9]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
+                  className="px-5 py-2 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0]"
                 >
                   Save Staff Member
                 </button>
@@ -240,6 +333,86 @@ export default function StaffDirectoryPage() {
           </div>
         </div>
       )}
+
+      {/* Change Role Modal */}
+      {roleTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setRoleTarget(null);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white rounded-[28px] border border-[#e2e7ee] w-full max-w-sm p-6 shadow-google-modal space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-medium text-[#1f1f1f]">Change Staff Role</h2>
+                <p className="text-xs text-[#444746] mt-0.5">{roleTarget.name}</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close modal"
+                onClick={() => setRoleTarget(null)}
+                className="text-[#444746] hover:text-[#1f1f1f] p-1.5 rounded-full hover:bg-[#f0f4f9]"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveRole} className="space-y-4">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-medium text-[#1f1f1f]">Assigned Role</label>
+                <select
+                  value={selectedRole}
+                  onChange={(e) => setSelectedRole(e.target.value as StaffRole)}
+                  className="h-11 px-3.5 text-sm bg-white border border-[#c4c7c5] rounded-xl text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/15"
+                >
+                  {STAFF_ROLES.map((role) => (
+                    <option key={role} value={role}>
+                      {role}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setRoleTarget(null)}
+                  className="px-5 py-2 border border-[#c4c7c5] text-[#1f1f1f] text-xs font-medium rounded-full hover:bg-[#f0f4f9]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0]"
+                >
+                  Update Role
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Remove Staff Confirmation Modal */}
+      <ConfirmationModal
+        isOpen={!!removeTarget}
+        title="Remove Staff Member"
+        description={
+          removeTarget
+            ? `Are you sure you want to remove ${removeTarget.name} from the teaching & academic staff directory?`
+            : ''
+        }
+        confirmLabel="Remove"
+        cancelLabel="Cancel"
+        variant="danger"
+        onConfirm={handleConfirmRemove}
+        onClose={() => setRemoveTarget(null)}
+      />
     </div>
   );
 }

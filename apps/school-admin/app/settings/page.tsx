@@ -22,21 +22,21 @@ export default function SchoolSettingsPage() {
   return (
     <div className="max-w-3xl space-y-6">
       {/* Header */}
-      <div className="pb-4 border-b border-[#dadce0]">
-        <h1 className="text-2xl font-bold text-[#202124] tracking-tight">School Configuration & Timetable</h1>
+      <div className="space-y-1">
+        <h1 className="text-[26px] font-medium text-[#1f1f1f] tracking-tight">School Configuration & Timetable</h1>
       </div>
 
       {toastMessage && (
-        <div className="p-3 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
+        <div className="p-3 bg-[#d3e3fd] text-[#041e49] text-xs font-medium rounded-2xl border border-[#c2d7fa] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8] hover:opacity-75">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#0b57d0] hover:opacity-75">✕</button>
         </div>
       )}
 
       {/* Form */}
-      <form onSubmit={handleSave} className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-6">
+      <form onSubmit={handleSave} className="bg-white rounded-2xl border border-[#e2e7ee] p-6 shadow-none space-y-6">
         <div className="space-y-4">
-          <h2 className="text-base font-medium text-[#202124] pb-3 border-b border-[#dadce0]">
+          <h2 className="text-base font-medium text-[#1f1f1f] pb-3 border-b border-[#e2e7ee]">
             Institution Profile
           </h2>
 
@@ -70,8 +70,8 @@ export default function SchoolSettingsPage() {
           </div>
         </div>
 
-        <div className="space-y-4 pt-4 border-t border-[#dadce0]">
-          <h2 className="text-base font-medium text-[#202124] pb-3 border-b border-[#dadce0]">
+        <div className="space-y-4 pt-4 border-t border-[#e2e7ee]">
+          <h2 className="text-base font-medium text-[#1f1f1f] pb-3 border-b border-[#e2e7ee]">
             Roll Call & Notification Rules
           </h2>
 
@@ -90,21 +90,21 @@ export default function SchoolSettingsPage() {
               type="checkbox"
               checked={autoPushEnabled}
               onChange={(e) => setAutoPushEnabled(e.target.checked)}
-              className="mt-0.5 rounded border-[#dadce0] text-[#1a73e8] focus:ring-[#1a73e8]"
+              className="mt-0.5 rounded border-[#e2e7ee] text-[#0b57d0] focus:ring-[#0b57d0]"
             />
             <div className="text-xs">
-              <span className="font-medium text-[#202124] block">Automated Unexcused Absence Push Alert</span>
-              <span className="text-[#5f6368]">
+              <span className="font-medium text-[#1f1f1f] block">Automated Unexcused Absence Push Alert</span>
+              <span className="text-[#444746]">
                 Immediately dispatch push notification to connected parental accounts when a student is recorded absent during morning roll call.
               </span>
             </div>
           </label>
         </div>
 
-        <div className="pt-4 border-t border-[#dadce0] flex justify-end">
+        <div className="pt-4 border-t border-[#e2e7ee] flex justify-end">
           <button
             type="submit"
-            className="px-6 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
+            className="px-6 py-2.5 bg-[#0b57d0] text-white text-sm font-medium rounded-full hover:bg-[#0842a0] transition-colors shadow-none"
           >
             Save Settings
           </button>

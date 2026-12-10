@@ -67,13 +67,13 @@ export default function PlatformUsersPage() {
       case 'SUPER_ADMIN':
         return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#fce8e6] text-[#c5221f] border border-[#fce8e6]">Super Admin</span>;
       case 'PLATFORM_ADMIN':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#e8f0fe] text-[#1a73e8] border border-[#d2e3fc]">Platform Admin</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#d3e3fd] text-[#041e49] border border-[#c2d7fa]">Platform Admin</span>;
       case 'AUDITOR':
         return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#fef7e0] text-[#b06000] border border-[#fef7e0]">Auditor</span>;
       case 'SUPPORT_AGENT':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f1f3f4] text-[#5f6368] border border-[#dadce0]">Support Specialist</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f0f4f9] text-[#444746] border border-[#e2e7ee]">Support Specialist</span>;
       default:
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f1f3f4] text-[#5f6368]">{role}</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f0f4f9] text-[#444746]">{role}</span>;
     }
   };
 
@@ -83,8 +83,8 @@ export default function PlatformUsersPage() {
       header: 'Administrator & Email',
       render: (u) => (
         <div className="flex flex-col">
-          <span className="font-medium text-sm text-[#202124]">{u.name}</span>
-          <span className="text-xs text-[#5f6368]">{u.email}</span>
+          <span className="font-medium text-sm text-[#1f1f1f]">{u.name}</span>
+          <span className="text-xs text-[#444746]">{u.email}</span>
         </div>
       ),
     },
@@ -96,7 +96,7 @@ export default function PlatformUsersPage() {
     {
       key: 'department',
       header: 'Department / Authority',
-      render: (u) => <span className="text-xs text-[#5f6368]">{u.department}</span>,
+      render: (u) => <span className="text-xs text-[#444746]">{u.department}</span>,
     },
     {
       key: 'status',
@@ -112,7 +112,7 @@ export default function PlatformUsersPage() {
       key: 'lastActive',
       header: 'Last Active',
       align: 'right',
-      render: (u) => <span className="text-xs text-[#5f6368]">{u.lastActive}</span>,
+      render: (u) => <span className="text-xs text-[#444746]">{u.lastActive}</span>,
     },
     {
       key: 'actions',
@@ -126,7 +126,7 @@ export default function PlatformUsersPage() {
             setManageRole(u.role);
             setManageStatus(u.status);
           }}
-          className="px-3 py-1 text-xs font-medium text-[#1a73e8] bg-[#e8f0fe] hover:bg-[#d2e3fc] rounded-full transition-colors"
+          className="px-3 py-1 text-xs font-medium text-[#0b57d0] bg-[#d3e3fd] hover:bg-[#c2d7fa] rounded-full transition-colors"
         >
           Manage
         </button>
@@ -137,16 +137,16 @@ export default function PlatformUsersPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-normal text-[#202124]">Platform Users & Permissions</h1>
-          <p className="text-sm text-[#5f6368]">
+          <h1 className="text-[26px] font-medium text-[#1f1f1f] tracking-tight">Platform Users & Permissions</h1>
+          <p className="text-sm text-[#444746]">
             Manage platform-level staff, system auditors, and assign role-based access controls.
           </p>
         </div>
         <button
           onClick={() => setShowInviteModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0b57d0] text-white text-sm font-medium rounded-full hover:bg-[#0842a0] transition-colors shadow-none"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
@@ -156,52 +156,52 @@ export default function PlatformUsersPage() {
       </div>
 
       {toastMessage && (
-        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
+        <div className="p-3.5 bg-[#d3e3fd] text-[#041e49] text-xs font-medium rounded-2xl border border-[#c2d7fa] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8]">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#0b57d0]">✕</button>
         </div>
       )}
 
       {/* Role explanation cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="p-4 bg-white border border-[#dadce0] rounded-2xl text-xs space-y-1 shadow-none">
+        <div className="p-4 bg-white border border-[#e2e7ee] rounded-2xl text-xs space-y-1 shadow-none">
           <span className="font-medium text-[#c5221f]">Super Administrator</span>
-          <p className="text-[#5f6368] text-[11px]">
+          <p className="text-[#444746] text-[11px]">
             Unrestricted governance, security policies, and access to all platform audit logs.
           </p>
         </div>
-        <div className="p-4 bg-white border border-[#dadce0] rounded-2xl text-xs space-y-1 shadow-none">
-          <span className="font-medium text-[#1a73e8]">Platform Administrator</span>
-          <p className="text-[#5f6368] text-[11px]">
+        <div className="p-4 bg-white border border-[#e2e7ee] rounded-2xl text-xs space-y-1 shadow-none">
+          <span className="font-medium text-[#0b57d0]">Platform Administrator</span>
+          <p className="text-[#444746] text-[11px]">
             School provisioning, approval of registrations, and operational oversight.
           </p>
         </div>
-        <div className="p-4 bg-white border border-[#dadce0] rounded-2xl text-xs space-y-1 shadow-none">
-          <span className="font-medium text-[#202124]">Quality Auditor</span>
-          <p className="text-[#5f6368] text-[11px]">
+        <div className="p-4 bg-white border border-[#e2e7ee] rounded-2xl text-xs space-y-1 shadow-none">
+          <span className="font-medium text-[#1f1f1f]">Quality Auditor</span>
+          <p className="text-[#444746] text-[11px]">
             Read-only access across national attendance records and exam publications.
           </p>
         </div>
-        <div className="p-4 bg-white border border-[#dadce0] rounded-2xl text-xs space-y-1 shadow-none">
-          <span className="font-medium text-[#5f6368]">Support Specialist</span>
-          <p className="text-[#5f6368] text-[11px]">
+        <div className="p-4 bg-white border border-[#e2e7ee] rounded-2xl text-xs space-y-1 shadow-none">
+          <span className="font-medium text-[#444746]">Support Specialist</span>
+          <p className="text-[#444746] text-[11px]">
             School administrator invitation troubleshooting and parent link verification.
           </p>
         </div>
       </div>
 
       {/* Search and Filter */}
-      <div className="bg-white p-4 rounded-2xl border border-[#dadce0] flex flex-col md:flex-row items-center justify-between gap-3 shadow-none">
+      <div className="bg-white p-4 rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] flex flex-col md:flex-row items-center justify-between gap-3 shadow-none">
         <div className="relative w-full md:w-80">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search administrator name, email, department..."
-            className="w-full pl-9 pr-4 py-2 text-sm bg-[#f1f3f4] border border-transparent rounded-full text-[#202124] placeholder-[#5f6368] focus:bg-white focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20 transition-all"
+            className="w-full pl-9 pr-4 py-2 text-sm bg-[#f0f4f9] border border-transparent rounded-full text-[#1f1f1f] placeholder-[#747775] focus:bg-white focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20 transition-all"
           />
           <svg
-            className="w-4 h-4 text-[#5f6368] absolute left-3 top-3"
+            className="w-4 h-4 text-[#444746] absolute left-3 top-3"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -211,15 +211,15 @@ export default function PlatformUsersPage() {
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto">
-          <span className="text-xs font-medium text-[#5f6368]">Role:</span>
+          <span className="text-xs font-medium text-[#444746]">Role:</span>
           {['ALL', 'SUPER_ADMIN', 'PLATFORM_ADMIN', 'AUDITOR', 'SUPPORT_AGENT'].map((role) => (
             <button
               key={role}
               onClick={() => setSelectedRole(role)}
               className={`px-3 py-1 text-xs font-medium rounded-full transition-colors ${
                 selectedRole === role
-                  ? 'bg-[#1a73e8] text-white shadow-none'
-                  : 'bg-[#f1f3f4] text-[#5f6368] hover:bg-[#e8f0fe] hover:text-[#1a73e8]'
+                  ? 'bg-[#0b57d0] text-white shadow-none'
+                  : 'bg-[#f0f4f9] text-[#444746] hover:bg-[#d3e3fd] hover:text-[#0b57d0]'
               }`}
             >
               {role === 'ALL' ? 'All Roles' : role.replace('_', ' ')}
@@ -248,17 +248,17 @@ export default function PlatformUsersPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="invite-admin-title"
-            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-lg p-6 shadow-google-modal space-y-4"
+            className="bg-white rounded-[28px] border border-[#e2e7ee] w-full max-w-lg p-6 shadow-google-modal space-y-4"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
-              <h2 id="invite-admin-title" className="text-base font-medium text-[#202124]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#e2e7ee]">
+              <h2 id="invite-admin-title" className="text-base font-medium text-[#1f1f1f]">
                 Invite Platform Administrator
               </h2>
               <button
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setShowInviteModal(false)}
-                className="text-[#5f6368] hover:text-[#202124] p-1 rounded-full hover:bg-[#f1f3f4]"
+                className="text-[#444746] hover:text-[#1f1f1f] p-1 rounded-full hover:bg-[#e2e7ee]"
               >
                 ✕
               </button>
@@ -288,11 +288,11 @@ export default function PlatformUsersPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-[#5f6368]">Assigned Role</label>
+                  <label className="text-xs font-medium text-[#444746]">Assigned Role</label>
                   <select
                     value={inviteRole}
                     onChange={(e) => setInviteRole(e.target.value as PlatformUserItem['role'])}
-                    className="px-3.5 py-2 text-xs bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+                    className="px-3.5 py-2 text-xs bg-white border border-[#e2e7ee] rounded-lg text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0] focus:ring-2 focus:ring-[#0b57d0]/20"
                   >
                     <option value="PLATFORM_ADMIN">Platform Administrator</option>
                     <option value="AUDITOR">System Auditor</option>
@@ -316,17 +316,17 @@ export default function PlatformUsersPage() {
                 placeholder="e.g., Platform Operations & ICT Unit"
               />
 
-              <div className="pt-4 border-t border-[#dadce0] flex items-center justify-end gap-2.5">
+              <div className="pt-4 border-t border-[#e2e7ee] flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setShowInviteModal(false)}
-                  className="px-5 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
+                  className="px-5 py-2 border border-[#e2e7ee] text-[#1f1f1f] text-xs font-medium rounded-full hover:bg-[#e2e7ee]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
+                  className="px-5 py-2 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0]"
                 >
                   Send Invitation
                 </button>
@@ -348,31 +348,31 @@ export default function PlatformUsersPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="manage-user-title"
-            className="bg-white rounded-3xl border border-[#dadce0] w-full max-w-md p-6 shadow-google-modal space-y-4"
+            className="bg-white rounded-[28px] border border-[#e2e7ee] w-full max-w-md p-6 shadow-google-modal space-y-4"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#dadce0]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#e2e7ee]">
               <div>
-                <h2 id="manage-user-title" className="text-base font-medium text-[#202124]">
+                <h2 id="manage-user-title" className="text-base font-medium text-[#1f1f1f]">
                   Manage User Permissions
                 </h2>
-                <p className="text-xs text-[#5f6368] mt-0.5">{managingUser.name} ({managingUser.email})</p>
+                <p className="text-xs text-[#444746] mt-0.5">{managingUser.name} ({managingUser.email})</p>
               </div>
               <button
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setManagingUser(null)}
-                className="text-[#5f6368] hover:text-[#202124] p-1 rounded-full hover:bg-[#f1f3f4]"
+                className="text-[#444746] hover:text-[#1f1f1f] p-1 rounded-full hover:bg-[#e2e7ee]"
               >
                 ✕
               </button>
             </div>
             <div className="space-y-3 text-xs">
               <div className="flex flex-col gap-1.5">
-                <label className="font-medium text-[#5f6368]">Assigned Role</label>
+                <label className="font-medium text-[#444746]">Assigned Role</label>
                 <select
                   value={manageRole}
                   onChange={(e) => setManageRole(e.target.value as PlatformUserItem['role'])}
-                  className="px-3.5 py-2 bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1a73e8]"
+                  className="px-3.5 py-2 bg-white border border-[#e2e7ee] rounded-lg text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0]"
                 >
                   <option value="PLATFORM_ADMIN">Platform Administrator</option>
                   <option value="AUDITOR">Quality Auditor</option>
@@ -381,11 +381,11 @@ export default function PlatformUsersPage() {
                 </select>
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="font-medium text-[#5f6368]">Account Status</label>
+                <label className="font-medium text-[#444746]">Account Status</label>
                 <select
                   value={manageStatus}
                   onChange={(e) => setManageStatus(e.target.value as PlatformUserItem['status'])}
-                  className="px-3.5 py-2 bg-white border border-[#dadce0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1a73e8]"
+                  className="px-3.5 py-2 bg-white border border-[#e2e7ee] rounded-lg text-[#1f1f1f] focus:outline-none focus:border-[#0b57d0]"
                 >
                   <option value="ACTIVE">Active</option>
                   <option value="INVITED">Invited</option>
@@ -393,11 +393,11 @@ export default function PlatformUsersPage() {
                 </select>
               </div>
             </div>
-            <div className="pt-4 border-t border-[#dadce0] flex justify-end gap-2">
+            <div className="pt-4 border-t border-[#e2e7ee] flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setManagingUser(null)}
-                className="px-4 py-2 border border-[#dadce0] text-[#202124] text-xs font-medium rounded-full hover:bg-[#f1f3f4]"
+                className="px-4 py-2 border border-[#e2e7ee] text-[#1f1f1f] text-xs font-medium rounded-full hover:bg-[#e2e7ee]"
               >
                 Cancel
               </button>
@@ -413,7 +413,7 @@ export default function PlatformUsersPage() {
                   setManagingUser(null);
                   setTimeout(() => setToastMessage(null), 4000);
                 }}
-                className="px-5 py-2 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0]"
+                className="px-5 py-2 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0]"
               >
                 Save Changes
               </button>

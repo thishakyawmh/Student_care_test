@@ -575,13 +575,13 @@ export function SriLankaMapDistribution() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-[#dadce0] shadow-none overflow-hidden">
+    <div className="bg-white rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] overflow-hidden">
       {/* Header bar */}
-      <div className="p-6 border-b border-[#dadce0] flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white">
+      <div className="p-6 border-b border-[#e2e7ee] flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium tracking-wide">
-              <svg className="w-3.5 h-3.5 text-[#1a73e8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d3e3fd] text-[#041e49] text-xs font-medium tracking-wide">
+              <svg className="w-3.5 h-3.5 text-[#0b57d0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
               </svg>
               Authentic Sri Lanka Geographic Map
@@ -597,13 +597,13 @@ export function SriLankaMapDistribution() {
         </div>
 
         {/* View toggle button */}
-        <div className="inline-flex p-1 bg-[#f1f3f4] rounded-full border border-[#dadce0] self-start md:self-auto flex-shrink-0">
+        <div className="inline-flex p-1 bg-[#f0f4f9] rounded-full border border-[#e2e7ee] self-start md:self-auto flex-shrink-0">
           <button
             onClick={() => setViewMode('province')}
             className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all flex items-center gap-1.5 ${
               viewMode === 'province'
-                ? 'bg-white text-[#1a73e8] shadow-sm'
-                : 'text-[#5f6368] hover:text-[#202124]'
+                ? 'bg-white text-[#0b57d0] shadow-sm'
+                : 'text-[#444746] hover:text-[#1f1f1f]'
             }`}
           >
             <span>Province-wise (9)</span>
@@ -612,8 +612,8 @@ export function SriLankaMapDistribution() {
             onClick={() => setViewMode('district')}
             className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all flex items-center gap-1.5 ${
               viewMode === 'district'
-                ? 'bg-white text-[#1a73e8] shadow-sm'
-                : 'text-[#5f6368] hover:text-[#202124]'
+                ? 'bg-white text-[#0b57d0] shadow-sm'
+                : 'text-[#444746] hover:text-[#1f1f1f]'
             }`}
           >
             <span>District-wise (25)</span>
@@ -719,7 +719,7 @@ export function SriLankaMapDistribution() {
                             fill={isSelected ? '#1a73e8' : '#ffffff'}
                             fontSize="11"
                             fontWeight="500"
-                            fontFamily="var(--font-sans), 'Plus Jakarta Sans', 'Google Sans', Roboto, sans-serif"
+                            fontFamily="'Google Sans', 'Google Sans Text', var(--font-sans), 'Plus Jakarta Sans', Roboto, sans-serif"
                           >
                             {prov.schoolCount}
                           </text>
@@ -729,7 +729,7 @@ export function SriLankaMapDistribution() {
                             fill={isSelected ? '#174ea6' : '#202124'}
                             fontSize="12"
                             fontWeight="500"
-                            fontFamily="var(--font-sans), 'Plus Jakarta Sans', 'Google Sans', Roboto, sans-serif"
+                            fontFamily="'Google Sans', 'Google Sans Text', var(--font-sans), 'Plus Jakarta Sans', Roboto, sans-serif"
                             className="drop-shadow-sm"
                           >
                             {prov.province}
@@ -788,7 +788,7 @@ export function SriLankaMapDistribution() {
                           fill="#ffffff"
                           fontSize="10"
                           fontWeight="500"
-                          fontFamily="var(--font-sans), 'Plus Jakarta Sans', 'Google Sans', Roboto, sans-serif"
+                          fontFamily="'Google Sans', 'Google Sans Text', var(--font-sans), 'Plus Jakarta Sans', Roboto, sans-serif"
                           className="pointer-events-none select-none"
                         >
                           {dist.schoolCount}
@@ -801,7 +801,7 @@ export function SriLankaMapDistribution() {
                           fill={isSelected ? '#1a73e8' : '#202124'}
                           fontSize="11"
                           fontWeight={isSelected ? 'bold' : '500'}
-                          fontFamily="var(--font-sans), 'Plus Jakarta Sans', 'Google Sans', Roboto, sans-serif"
+                          fontFamily="'Google Sans', 'Google Sans Text', var(--font-sans), 'Plus Jakarta Sans', Roboto, sans-serif"
                           className="pointer-events-none select-none drop-shadow-sm"
                         >
                           {dist.district}

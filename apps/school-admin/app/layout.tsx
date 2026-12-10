@@ -22,7 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={plusJakartaSans.variable}>
-      <body className="min-h-screen bg-[#f8f9fa] text-[#202124] font-sans antialiased">
+      <body className="min-h-screen bg-[#f0f4f9] text-[#1f1f1f] font-sans antialiased">
         <SchoolAdminShell>{children}</SchoolAdminShell>
       </body>
     </html>

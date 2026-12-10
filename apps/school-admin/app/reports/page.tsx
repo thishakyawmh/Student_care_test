@@ -31,15 +31,15 @@ export default function SchoolReportsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#dadce0]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#202124] tracking-tight">Reports and Analytics</h1>
+          <h1 className="text-[26px] font-medium text-[#1f1f1f] tracking-tight">Reports and Analytics</h1>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             onClick={() => handleExport('Term 1 National Attendance Report')}
-            className="px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
+            className="px-5 py-2.5 bg-[#0b57d0] text-white text-sm font-medium rounded-full hover:bg-[#0842a0] transition-colors shadow-none"
           >
             Export National Report (CSV)
           </button>
@@ -47,9 +47,9 @@ export default function SchoolReportsPage() {
       </div>
 
       {toastMessage && (
-        <div className="p-3 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
+        <div className="p-3 bg-[#d3e3fd] text-[#041e49] text-xs font-medium rounded-2xl border border-[#c2d7fa] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8] hover:opacity-75">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#0b57d0] hover:opacity-75">✕</button>
         </div>
       )}
 
@@ -76,12 +76,12 @@ export default function SchoolReportsPage() {
       </div>
 
       {/* Reports Available for Download */}
-      <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
-        <h2 className="text-base font-medium text-[#202124] pb-3 border-b border-[#dadce0]">
+      <div className="bg-white rounded-2xl border border-[#e2e7ee] p-6 shadow-none space-y-4">
+        <h2 className="text-base font-medium text-[#1f1f1f] pb-3 border-b border-[#e2e7ee]">
           Standard Institutional Export Reports
         </h2>
 
-        <div className="divide-y divide-[#f1f3f4] text-xs">
+        <div className="divide-y divide-[#eff3f8] text-xs">
           {[
             {
               title: 'Monthly Roll Call Register (February 2026)',
@@ -106,15 +106,15 @@ export default function SchoolReportsPage() {
           ].map((rep) => (
             <div key={rep.title} className="py-3.5 flex items-center justify-between gap-4">
               <div className="space-y-1">
-                <span className="font-medium text-sm text-[#202124] block">{rep.title}</span>
-                <p className="text-[#5f6368]">{rep.desc}</p>
-                <span className="text-[11px] font-mono text-[#5f6368] bg-[#f1f3f4] px-2.5 py-0.5 rounded-full inline-block mt-1">
+                <span className="font-medium text-sm text-[#1f1f1f] block">{rep.title}</span>
+                <p className="text-[#444746]">{rep.desc}</p>
+                <span className="text-[11px] font-mono text-[#444746] bg-[#f0f4f9] px-2.5 py-0.5 rounded-full inline-block mt-1">
                   {rep.type}
                 </span>
               </div>
               <button
                 onClick={() => handleExport(rep.title)}
-                className="px-4 py-1.5 bg-[#e8f0fe] text-[#1a73e8] hover:bg-[#d2e3fc] text-xs font-medium rounded-full transition-colors flex-shrink-0"
+                className="px-4 py-1.5 bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa] text-xs font-medium rounded-full transition-colors flex-shrink-0"
               >
                 Download ↓
               </button>

@@ -32,7 +32,7 @@ export default function TeacherRollCallPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Teacher Header Card */}
-      <div className="bg-[#1a73e8] text-white p-6 rounded-2xl shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#0b57d0] text-white p-6 rounded-2xl shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-medium uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">
@@ -55,7 +55,7 @@ export default function TeacherRollCallPage() {
           </Link>
           <button
             onClick={() => setShowSubmitModal(true)}
-            className="px-5 py-2 text-xs font-medium rounded-full bg-white text-[#1a73e8] hover:bg-[#e8f0fe] transition-colors shadow-none"
+            className="px-5 py-2 text-xs font-medium rounded-full bg-white text-[#0b57d0] hover:bg-[#d3e3fd] transition-colors shadow-none"
           >
             Submit Roll Call
           </button>
@@ -63,29 +63,29 @@ export default function TeacherRollCallPage() {
       </div>
 
       {toastMessage && (
-        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
+        <div className="p-3.5 bg-[#d3e3fd] text-[#041e49] text-xs font-medium rounded-2xl border border-[#c2d7fa] flex items-center justify-between">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-[#1a73e8]">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-[#0b57d0]">✕</button>
         </div>
       )}
 
       {/* Quick Summary Pill Bar */}
       <div className="grid grid-cols-4 gap-3 text-center text-xs">
-        <div className="p-3.5 bg-white rounded-2xl border border-[#dadce0] shadow-none">
+        <div className="p-3.5 bg-white rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)]">
           <span className="text-[#137333] font-normal block text-xl">{presentCount}</span>
-          <span className="text-[#5f6368]">Present</span>
+          <span className="text-[#444746]">Present</span>
         </div>
-        <div className="p-3.5 bg-white rounded-2xl border border-[#dadce0] shadow-none">
+        <div className="p-3.5 bg-white rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)]">
           <span className="text-[#c5221f] font-normal block text-xl">{absentCount}</span>
-          <span className="text-[#5f6368]">Absent</span>
+          <span className="text-[#444746]">Absent</span>
         </div>
-        <div className="p-3.5 bg-white rounded-2xl border border-[#dadce0] shadow-none">
+        <div className="p-3.5 bg-white rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)]">
           <span className="text-[#b06000] font-normal block text-xl">{lateCount}</span>
-          <span className="text-[#5f6368]">Late</span>
+          <span className="text-[#444746]">Late</span>
         </div>
-        <div className="p-3.5 bg-white rounded-2xl border border-[#dadce0] shadow-none">
-          <span className="text-[#1a73e8] font-normal block text-xl">{excusedCount}</span>
-          <span className="text-[#5f6368]">Excused</span>
+        <div className="p-3.5 bg-white rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)]">
+          <span className="text-[#0b57d0] font-normal block text-xl">{excusedCount}</span>
+          <span className="text-[#444746]">Excused</span>
         </div>
       </div>
 
@@ -94,17 +94,17 @@ export default function TeacherRollCallPage() {
         {students.map((stu) => (
           <div
             key={stu.id}
-            className="bg-white p-4 rounded-2xl border border-[#dadce0] shadow-none flex items-center justify-between gap-3"
+            className="bg-white p-4 rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-3 truncate">
-              <span className="w-9 h-9 rounded-full bg-[#e8f0fe] text-[#1a73e8] font-medium text-xs flex items-center justify-center flex-shrink-0">
+              <span className="w-9 h-9 rounded-full bg-[#d3e3fd] text-[#041e49] font-medium text-xs flex items-center justify-center flex-shrink-0">
                 {stu.rollNo}
               </span>
               <div className="truncate">
-                <span className="font-medium text-sm text-[#202124] block truncate">
+                <span className="font-medium text-sm text-[#1f1f1f] block truncate">
                   {stu.name}
                 </span>
-                <span className="text-[11px] text-[#5f6368] font-mono">
+                <span className="text-[11px] text-[#444746] font-mono">
                   {stu.admissionNo}
                 </span>
               </div>
@@ -116,7 +116,7 @@ export default function TeacherRollCallPage() {
                   { k: 'PRESENT', label: 'P', active: 'bg-[#137333] text-white', idle: 'bg-[#e6f4ea] text-[#137333]' },
                   { k: 'ABSENT', label: 'A', active: 'bg-[#c5221f] text-white', idle: 'bg-[#fce8e6] text-[#c5221f]' },
                   { k: 'LATE', label: 'L', active: 'bg-[#b06000] text-white', idle: 'bg-[#fef7e0] text-[#b06000]' },
-                  { k: 'EXCUSED', label: 'E', active: 'bg-[#1a73e8] text-white', idle: 'bg-[#e8f0fe] text-[#1a73e8]' },
+                  { k: 'EXCUSED', label: 'E', active: 'bg-[#0b57d0] text-white', idle: 'bg-[#d3e3fd] text-[#041e49]' },
                 ] as const
               ).map((btn) => {
                 const isSelected = stu.todayStatus === btn.k;
@@ -127,7 +127,7 @@ export default function TeacherRollCallPage() {
                     onClick={() => updateStatus(stu.id, btn.k)}
                     className={`w-8 h-8 rounded-full font-medium text-xs transition-all ${
                       isSelected
-                        ? btn.active + ' ring-2 ring-offset-1 ring-[#dadce0] shadow-sm'
+                        ? btn.active + ' ring-2 ring-offset-1 ring-[#e2e7ee] shadow-sm'
                         : btn.idle + ' opacity-70 hover:opacity-100'
                     }`}
                   >

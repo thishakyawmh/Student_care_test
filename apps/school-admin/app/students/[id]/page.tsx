@@ -55,14 +55,14 @@ export default function StudentProfilePage() {
 
   if (!student) {
     return (
-      <div className="bg-white rounded-2xl border border-[#dadce0] p-8 text-center space-y-4 max-w-lg mx-auto my-12">
-        <h1 className="text-xl font-medium text-[#202124]">Student Not Found</h1>
-        <p className="text-sm text-[#5f6368]">
-          No student record matches <span className="font-mono text-[#202124]">{decodedId}</span>.
+      <div className="bg-white rounded-2xl border border-[#e2e7ee] p-8 text-center space-y-4 max-w-lg mx-auto my-12">
+        <h1 className="text-xl font-medium text-[#1f1f1f]">Student Not Found</h1>
+        <p className="text-sm text-[#444746]">
+          No student record matches <span className="font-mono text-[#1f1f1f]">{decodedId}</span>.
         </p>
         <Link
           href="/students"
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a73e8] text-white text-sm font-medium rounded-full hover:bg-[#1557b0] transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0b57d0] text-white text-sm font-medium rounded-full hover:bg-[#0842a0] transition-colors"
         >
           Back to Student Directory
         </Link>
@@ -204,10 +204,10 @@ export default function StudentProfilePage() {
               router.push('/academics');
             }
           }}
-          className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#dadce0] text-xs font-medium text-[#5f6368] hover:text-[#1a73e8] hover:bg-[#e8f0fe] hover:border-[#d2e3fc] transition-all shadow-none cursor-pointer select-none"
+          className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#e2e7ee] text-xs font-medium text-[#444746] hover:text-[#0b57d0] hover:bg-[#d3e3fd] hover:border-[#c2d7fa] transition-all shadow-none cursor-pointer select-none"
         >
           <svg
-            className="w-3.5 h-3.5 text-[#5f6368] group-hover:text-[#1a73e8] group-hover:-translate-x-0.5 transition-all"
+            className="w-3.5 h-3.5 text-[#444746] group-hover:text-[#0b57d0] group-hover:-translate-x-0.5 transition-all"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -218,27 +218,27 @@ export default function StudentProfilePage() {
         </button>
 
         {/* Path placed right next to Back button styled as a matching pill container */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#dadce0] text-xs font-medium text-[#5f6368] shadow-none">
-          <Link href="/academics" className="hover:text-[#1a73e8] transition-colors">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#e2e7ee] text-xs font-medium text-[#444746] shadow-none">
+          <Link href="/academics" className="hover:text-[#0b57d0] transition-colors">
             Manage Classes
           </Link>
-          <span className="text-[#dadce0]">/</span>
-          <span className="text-[#5f6368] font-medium">Classroom {student.section}</span>
-          <span className="text-[#dadce0]">/</span>
-          <span className="text-[#202124] font-medium font-mono">{student.admissionNo}</span>
+          <span className="text-[#c4c7c5]">/</span>
+          <span className="text-[#444746] font-medium">Classroom {student.section}</span>
+          <span className="text-[#c4c7c5]">/</span>
+          <span className="text-[#1f1f1f] font-medium font-mono">{student.admissionNo}</span>
         </div>
       </div>
 
       {/* Student Banner */}
-      <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white rounded-2xl border border-[#e2e7ee] p-6 shadow-none flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-start gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-[#e8f0fe] text-[#1a73e8] flex items-center justify-center font-medium text-2xl border border-[#d2e3fc] flex-shrink-0">
+          <div className="w-16 h-16 rounded-2xl bg-[#d3e3fd] text-[#041e49] flex items-center justify-center font-medium text-2xl border border-[#c2d7fa] flex-shrink-0">
             {student.name.substring(0, 2).toUpperCase()}
           </div>
           <div className="space-y-1">
-            <h1 className="text-2xl font-bold text-[#202124] tracking-tight">{student.name}</h1>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#5f6368]">
-              <span className="font-mono bg-[#f1f3f4] px-2.5 py-0.5 rounded-full border border-[#dadce0]">
+            <h1 className="text-[26px] font-medium text-[#1f1f1f] tracking-tight">{student.name}</h1>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#444746]">
+              <span className="font-mono bg-[#f0f4f9] px-2.5 py-0.5 rounded-full border border-[#e2e7ee]">
                 {student.admissionNo}
               </span>
               <span>•</span>
@@ -254,7 +254,7 @@ export default function StudentProfilePage() {
               setToastMessage(`Report card summary prepared for ${student.name}.`);
               setTimeout(() => setToastMessage(null), 3500);
             }}
-            className="px-5 py-2.5 bg-[#1a73e8] text-white text-xs font-medium rounded-full hover:bg-[#1557b0] transition-colors shadow-none"
+            className="px-5 py-2.5 bg-[#0b57d0] text-white text-xs font-medium rounded-full hover:bg-[#0842a0] transition-colors shadow-none"
           >
             Download Report
           </button>
@@ -262,13 +262,13 @@ export default function StudentProfilePage() {
       </div>
 
       {toastMessage && (
-        <div className="p-3.5 bg-[#e8f0fe] text-[#1a73e8] text-xs font-medium rounded-2xl border border-[#d2e3fc] flex items-center justify-between">
+        <div className="p-3.5 bg-[#d3e3fd] text-[#041e49] text-xs font-medium rounded-2xl border border-[#c2d7fa] flex items-center justify-between">
           <span>{toastMessage}</span>
           <button
             type="button"
             aria-label="Dismiss notification"
             onClick={() => setToastMessage(null)}
-            className="text-[#1a73e8] hover:opacity-75"
+            className="text-[#0b57d0] hover:opacity-75"
           >
             ✕
           </button>
@@ -278,22 +278,22 @@ export default function StudentProfilePage() {
       {/* Metrics Row (Compact Stat Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         {/* Card 1: Attendance */}
-        <div className="bg-white border border-[#dadce0] rounded-2xl p-4 shadow-none flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#5f6368]">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-[#5f6368]">
+        <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 shadow-none flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#444746]">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-[#444746]">
               Overall Attendance
             </span>
-            <span className="w-7 h-7 rounded-xl bg-[#e8f0fe] text-[#1a73e8] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-xl bg-[#d3e3fd] text-[#041e49] flex items-center justify-center">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </span>
           </div>
-          <div className="text-2xl font-semibold text-[#202124] my-1 tracking-tight">
+          <div className="text-2xl font-semibold text-[#1f1f1f] my-1 tracking-tight">
             {student.attendanceRate}%
           </div>
-          <div className="flex items-center justify-between text-xs text-[#5f6368] mt-1 pt-2 border-t border-[#f1f3f4]">
-            <span className="text-[11px] text-[#5f6368]">96 / 100 school days</span>
+          <div className="flex items-center justify-between text-xs text-[#444746] mt-1 pt-2 border-t border-[#eff3f8]">
+            <span className="text-[11px] text-[#444746]">96 / 100 school days</span>
             <span className="text-[11px] font-medium text-[#137333] flex items-center gap-0.5">
               <span>↑</span>
               <span>Above avg (92.8%)</span>
@@ -302,33 +302,33 @@ export default function StudentProfilePage() {
         </div>
 
         {/* Card 2: Academic Average */}
-        <div className="bg-white border border-[#dadce0] rounded-2xl p-4 shadow-none flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#5f6368]">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-[#5f6368]">
+        <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 shadow-none flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#444746]">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-[#444746]">
               Term 1 Overall Average
             </span>
-            <span className="w-7 h-7 rounded-xl bg-[#e8f0fe] text-[#1a73e8] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-xl bg-[#d3e3fd] text-[#041e49] flex items-center justify-center">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
               </svg>
             </span>
           </div>
-          <div className="text-2xl font-semibold text-[#202124] my-1 tracking-tight">
+          <div className="text-2xl font-semibold text-[#1f1f1f] my-1 tracking-tight">
             89.8%
           </div>
-          <div className="flex items-center justify-between text-xs text-[#5f6368] mt-1 pt-2 border-t border-[#f1f3f4]">
-            <span className="text-[11px] text-[#5f6368]">Grade A Distinction</span>
-            <span className="text-[11px] font-medium text-[#1a73e8]">Rank: 3 of 42</span>
+          <div className="flex items-center justify-between text-xs text-[#444746] mt-1 pt-2 border-t border-[#eff3f8]">
+            <span className="text-[11px] text-[#444746]">Grade A Distinction</span>
+            <span className="text-[11px] font-medium text-[#0b57d0]">Rank: 3 of 42</span>
           </div>
         </div>
 
         {/* Card 3: Today's Roll Call */}
-        <div className="bg-white border border-[#dadce0] rounded-2xl p-4 shadow-none flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#5f6368]">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-[#5f6368]">
+        <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 shadow-none flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#444746]">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-[#444746]">
               Today&apos;s Roll Call
             </span>
-            <span className="w-7 h-7 rounded-xl bg-[#e8f0fe] text-[#1a73e8] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-xl bg-[#d3e3fd] text-[#041e49] flex items-center justify-center">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
@@ -338,8 +338,8 @@ export default function StudentProfilePage() {
             <span className="w-2 h-2 rounded-full bg-[#137333]" />
             <span>{student.todayStatus}</span>
           </div>
-          <div className="flex items-center justify-between text-xs text-[#5f6368] mt-1 pt-2 border-t border-[#f1f3f4]">
-            <span className="text-[11px] text-[#5f6368]">Registered at 08:02 AM</span>
+          <div className="flex items-center justify-between text-xs text-[#444746] mt-1 pt-2 border-t border-[#eff3f8]">
+            <span className="text-[11px] text-[#444746]">Registered at 08:02 AM</span>
             <span className="text-[11px] text-[#137333] font-medium">Verified Scan</span>
           </div>
         </div>
@@ -394,11 +394,11 @@ export default function StudentProfilePage() {
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
               className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full font-medium text-xs sm:text-sm transition-all cursor-pointer select-none border ${isActive
-                  ? 'bg-[#1a73e8] text-white border-[#1a73e8] shadow-sm'
-                  : 'bg-white text-[#5f6368] border-[#dadce0] hover:bg-[#f8f9fa] hover:text-[#202124] hover:border-[#c6c8cc]'
+                  ? 'bg-[#0b57d0] text-white border-[#0b57d0] shadow-sm'
+                  : 'bg-white text-[#444746] border-[#e2e7ee] hover:bg-[#f0f4f9] hover:text-[#1f1f1f] hover:border-[#c6c8cc]'
                 }`}
             >
-              <span className={`transition-colors ${isActive ? 'text-white' : 'text-[#5f6368] group-hover:text-[#202124]'}`}>
+              <span className={`transition-colors ${isActive ? 'text-white' : 'text-[#444746] group-hover:text-[#1f1f1f]'}`}>
                 {tab.icon}
               </span>
               <span>{tab.label}</span>
@@ -411,17 +411,17 @@ export default function StudentProfilePage() {
       {/* TAB 1: ATTENDANCE (Interactive Real Calendar View with Past Months)       */}
       {/* ========================================================================= */}
       {activeTab === 'attendance' && (
-        <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-5">
+        <div className="bg-white rounded-2xl border border-[#e2e7ee] p-6 shadow-none space-y-5">
           {/* Calendar Header with Month Selector and Legend */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#dadce0]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#e2e7ee]">
             <div className="flex items-center gap-3">
               {/* Month Navigation Buttons */}
-              <div className="flex items-center gap-1 bg-[#f1f3f4] rounded-lg p-0.5 border border-[#dadce0]">
+              <div className="flex items-center gap-1 bg-[#f0f4f9] rounded-lg p-0.5 border border-[#e2e7ee]">
                 <button
                   type="button"
                   onClick={handlePrevMonth}
                   title="Previous Month"
-                  className="p-1.5 rounded-md hover:bg-white hover:shadow-sm text-[#5f6368] hover:text-[#202124] transition-all cursor-pointer"
+                  className="p-1.5 rounded-md hover:bg-white hover:shadow-sm text-[#444746] hover:text-[#1f1f1f] transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -438,7 +438,7 @@ export default function StudentProfilePage() {
                   type="button"
                   onClick={handleNextMonth}
                   title="Next Month"
-                  className="p-1.5 rounded-md hover:bg-white hover:shadow-sm text-[#5f6368] hover:text-[#202124] transition-all cursor-pointer"
+                  className="p-1.5 rounded-md hover:bg-white hover:shadow-sm text-[#444746] hover:text-[#1f1f1f] transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -447,7 +447,7 @@ export default function StudentProfilePage() {
               </div>
 
               <div>
-                <h2 className="text-base font-bold text-[#202124]">
+                <h2 className="text-base font-bold text-[#1f1f1f]">
                   {monthNames[calendarMonth]} {calendarYear}
                 </h2>
               </div>
@@ -457,27 +457,27 @@ export default function StudentProfilePage() {
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#137333]" />
-                <span className="text-[#202124] font-medium">Present</span>
+                <span className="text-[#1f1f1f] font-medium">Present</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#b06000]" />
-                <span className="text-[#202124] font-medium">Late</span>
+                <span className="text-[#1f1f1f] font-medium">Late</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#c5221f]" />
-                <span className="text-[#202124] font-medium">Absent</span>
+                <span className="text-[#1f1f1f] font-medium">Absent</span>
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#dadce0]" />
-                <span className="text-[#5f6368]">Weekend</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#e2e7ee]" />
+                <span className="text-[#444746]">Weekend</span>
               </span>
             </div>
           </div>
 
           {/* Real Calendar Grid */}
-          <div className="border border-[#dadce0] rounded-xl overflow-hidden shadow-none">
+          <div className="border border-[#e2e7ee] rounded-xl overflow-hidden shadow-none">
             {/* Weekday Names Header */}
-            <div className="grid grid-cols-7 bg-[#f8f9fa] border-b border-[#dadce0] text-center text-xs font-semibold text-[#5f6368] py-2.5">
+            <div className="grid grid-cols-7 bg-[#f8fafd] border-b border-[#e2e7ee] text-center text-xs font-semibold text-[#444746] py-2.5">
               <div>Sun</div>
               <div>Mon</div>
               <div>Tue</div>
@@ -516,7 +516,7 @@ export default function StudentProfilePage() {
                             ? `${monthNames[calendarMonth]} ${d.day}: Late Arrival (${d.time})`
                             : `${monthNames[calendarMonth]} ${d.day}: Absent (Unexcused)`
                     }
-                    className={`min-h-[58px] sm:min-h-[68px] p-1.5 sm:p-2 flex flex-col items-center justify-center transition-colors select-none ${d.isWeekend ? 'bg-[#f8f9fa]/70' : 'bg-white hover:bg-[#f1f3f4]/60'
+                    className={`min-h-[58px] sm:min-h-[68px] p-1.5 sm:p-2 flex flex-col items-center justify-center transition-colors select-none ${d.isWeekend ? 'bg-[#f8fafd]/70' : 'bg-white hover:bg-[#e2e7ee]/60'
                       }`}
                   >
                     {d.isWeekend ? (
@@ -525,21 +525,21 @@ export default function StudentProfilePage() {
                       </span>
                     ) : d.status === 'PRESENT' ? (
                       <span
-                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#e6f4ea] text-[#137333] border border-[#ceead6] shadow-sm ${isToday ? 'ring-2 ring-[#1a73e8] ring-offset-1' : ''
+                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#e6f4ea] text-[#137333] border border-[#ceead6] shadow-sm ${isToday ? 'ring-2 ring-[#0b57d0] ring-offset-1' : ''
                           }`}
                       >
                         {d.day}
                       </span>
                     ) : d.status === 'LATE' ? (
                       <span
-                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#fef7e0] text-[#b06000] border border-[#feefc3] shadow-sm ${isToday ? 'ring-2 ring-[#1a73e8] ring-offset-1' : ''
+                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#fef7e0] text-[#b06000] border border-[#feefc3] shadow-sm ${isToday ? 'ring-2 ring-[#0b57d0] ring-offset-1' : ''
                           }`}
                       >
                         {d.day}
                       </span>
                     ) : (
                       <span
-                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#fce8e6] text-[#c5221f] border border-[#fad2cf] shadow-sm ${isToday ? 'ring-2 ring-[#1a73e8] ring-offset-1' : ''
+                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-[#fce8e6] text-[#c5221f] border border-[#fad2cf] shadow-sm ${isToday ? 'ring-2 ring-[#0b57d0] ring-offset-1' : ''
                           }`}
                       >
                         {d.day}
@@ -562,10 +562,10 @@ export default function StudentProfilePage() {
           </div>
 
           {/* Monthly Attendance Summary Bar (Computed dynamically for active month) */}
-          <div className="pt-3 border-t border-[#dadce0] flex flex-wrap items-center justify-between text-xs text-[#5f6368] gap-2">
+          <div className="pt-3 border-t border-[#e2e7ee] flex flex-wrap items-center justify-between text-xs text-[#444746] gap-2">
             <div className="flex items-center gap-4">
               <span>
-                Total School Days: <strong className="text-[#202124]">{totalSchoolDays}</strong>
+                Total School Days: <strong className="text-[#1f1f1f]">{totalSchoolDays}</strong>
               </span>
               <span>
                 Present: <strong className="text-[#137333]">{presentDaysCount}</strong>
@@ -601,10 +601,10 @@ export default function StudentProfilePage() {
       {activeTab === 'grades' && (
         <div className="space-y-4">
           {/* Term Switcher */}
-          <div className="bg-white p-4 rounded-2xl border border-[#dadce0] flex flex-col sm:flex-row items-center justify-between gap-3 shadow-none">
+          <div className="bg-white p-4 rounded-3xl border border-[#e2e7ee] shadow-[0_1px_2px_0_rgba(60,64,67,0.06)] flex flex-col sm:flex-row items-center justify-between gap-3 shadow-none">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-[#5f6368]">Select Academic Term:</span>
-              <div className="inline-flex p-1 bg-[#f1f3f4] rounded-full border border-[#dadce0]">
+              <span className="text-xs font-medium text-[#444746]">Select Academic Term:</span>
+              <div className="inline-flex p-1 bg-[#f0f4f9] rounded-full border border-[#e2e7ee]">
                 {(
                   [
                     { id: 'term1', label: 'Term 1' },
@@ -617,8 +617,8 @@ export default function StudentProfilePage() {
                     key={t.id}
                     onClick={() => setSelectedTerm(t.id)}
                     className={`px-3.5 py-1 text-xs font-medium rounded-full transition-all cursor-pointer select-none ${selectedTerm === t.id
-                      ? 'bg-[#1a73e8] text-white shadow-sm'
-                      : 'text-[#5f6368] hover:text-[#202124]'
+                      ? 'bg-[#0b57d0] text-white shadow-sm'
+                      : 'text-[#444746] hover:text-[#1f1f1f]'
                       }`}
                   >
                     {t.label}
@@ -628,13 +628,13 @@ export default function StudentProfilePage() {
             </div>
 
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-[#5f6368]">Status:</span>
+              <span className="text-[#444746]">Status:</span>
               <span
                 className={`px-2.5 py-0.5 rounded-full font-medium ${termMarksData[selectedTerm].status === 'Finalized'
                   ? 'bg-[#e6f4ea] text-[#137333] border border-[#ceead6]'
                   : termMarksData[selectedTerm].status === 'In Progress'
                     ? 'bg-[#fef7e0] text-[#b06000] border border-[#feefc3]'
-                    : 'bg-[#f1f3f4] text-[#5f6368] border border-[#dadce0]'
+                    : 'bg-[#f0f4f9] text-[#444746] border border-[#e2e7ee]'
                   }`}
               >
                 {termMarksData[selectedTerm].status}
@@ -644,51 +644,51 @@ export default function StudentProfilePage() {
 
           {/* Selected Term Summary Card */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div className="bg-white border border-[#dadce0] rounded-2xl p-4 shadow-none">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[#5f6368]">
+            <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 shadow-none">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-[#444746]">
                 Term Average
               </span>
-              <div className="text-2xl font-semibold text-[#1a73e8] mt-1">
+              <div className="text-2xl font-semibold text-[#0b57d0] mt-1">
                 {termMarksData[selectedTerm].average !== null ? `${termMarksData[selectedTerm].average}%` : 'Pending'}
               </div>
-              <span className="text-[11px] text-[#5f6368] mt-1 block">
+              <span className="text-[11px] text-[#444746] mt-1 block">
                 {termMarksData[selectedTerm].division}
               </span>
             </div>
 
-            <div className="bg-white border border-[#dadce0] rounded-2xl p-4 shadow-none">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[#5f6368]">
+            <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 shadow-none">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-[#444746]">
                 Class Position / Rank
               </span>
-              <div className="text-2xl font-semibold text-[#202124] mt-1">
+              <div className="text-2xl font-semibold text-[#1f1f1f] mt-1">
                 {termMarksData[selectedTerm].rank}
               </div>
-              <span className="text-[11px] text-[#5f6368] mt-1 block">
+              <span className="text-[11px] text-[#444746] mt-1 block">
                 Out of 42 students in {student.section}
               </span>
             </div>
 
-            <div className="bg-white border border-[#dadce0] rounded-2xl p-4 shadow-none">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[#5f6368]">
+            <div className="bg-white border border-[#e2e7ee] rounded-2xl p-4 shadow-none">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-[#444746]">
                 Total Evaluated Subjects
               </span>
-              <div className="text-2xl font-semibold text-[#202124] mt-1">
+              <div className="text-2xl font-semibold text-[#1f1f1f] mt-1">
                 6 Subjects
               </div>
-              <span className="text-[11px] text-[#5f6368] mt-1 block">
+              <span className="text-[11px] text-[#444746] mt-1 block">
                 Max Possible: 600 Marks
               </span>
             </div>
           </div>
 
           {/* Term Subjects Marks Table */}
-          <div className="bg-white rounded-2xl border border-[#dadce0] overflow-hidden shadow-none">
-            <div className="p-4 border-b border-[#dadce0] flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-[#e2e7ee] overflow-hidden shadow-none">
+            <div className="p-4 border-b border-[#e2e7ee] flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold text-[#202124]">
+                <h3 className="text-sm font-semibold text-[#1f1f1f]">
                   {termMarksData[selectedTerm].termName} — Subject Breakdown
                 </h3>
-                <p className="text-xs text-[#5f6368] mt-0.5">
+                <p className="text-xs text-[#444746] mt-0.5">
                   Official subject examination scores recorded under the national curriculum.
                 </p>
               </div>
@@ -696,7 +696,7 @@ export default function StudentProfilePage() {
 
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-[#f8f9fa] text-[#5f6368] font-medium border-b border-[#dadce0]">
+                <tr className="bg-[#f8fafd] text-[#444746] font-medium border-b border-[#e2e7ee]">
                   <th className="p-3.5">Subject</th>
                   <th className="p-3.5 font-mono">Code</th>
                   <th className="p-3.5 text-center">Max Marks</th>
@@ -706,15 +706,15 @@ export default function StudentProfilePage() {
                   <th className="p-3.5">Teacher Remarks</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#dadce0] text-[#202124]">
+              <tbody className="divide-y divide-[#eff3f8] text-[#1f1f1f]">
                 {termMarksData[selectedTerm].subjects.map((m) => (
-                  <tr key={m.code} className="hover:bg-[#f8f9fa] transition-colors">
+                  <tr key={m.code} className="hover:bg-[#f0f4f9] transition-colors">
                     <td className="p-3.5 font-medium">{m.subject}</td>
-                    <td className="p-3.5 font-mono text-[#5f6368]">{m.code}</td>
-                    <td className="p-3.5 text-center text-[#5f6368]">{m.maxMarks}</td>
+                    <td className="p-3.5 font-mono text-[#444746]">{m.code}</td>
+                    <td className="p-3.5 text-center text-[#444746]">{m.maxMarks}</td>
                     <td className="p-3.5 text-center font-medium font-mono text-sm">
                       {m.marks !== null ? (
-                        <span className={m.marks >= 75 ? 'text-[#137333]' : m.marks >= 50 ? 'text-[#1a73e8]' : 'text-[#c5221f]'}>
+                        <span className={m.marks >= 75 ? 'text-[#137333]' : m.marks >= 50 ? 'text-[#0b57d0]' : 'text-[#c5221f]'}>
                           {m.marks}
                         </span>
                       ) : (
@@ -723,16 +723,16 @@ export default function StudentProfilePage() {
                     </td>
                     <td className="p-3.5 text-center">
                       <span className={`px-2.5 py-0.5 rounded-full font-medium ${m.grade === 'A' ? 'bg-[#e6f4ea] text-[#137333] border border-[#ceead6]' :
-                        m.grade === 'B' ? 'bg-[#e8f0fe] text-[#1a73e8] border border-[#d2e3fc]' :
-                          'bg-[#f1f3f4] text-[#5f6368]'
+                        m.grade === 'B' ? 'bg-[#d3e3fd] text-[#041e49] border border-[#c2d7fa]' :
+                          'bg-[#f0f4f9] text-[#444746]'
                         }`}>
                         {m.grade}
                       </span>
                     </td>
-                    <td className="p-3.5 text-center font-mono text-[#5f6368]">
+                    <td className="p-3.5 text-center font-mono text-[#444746]">
                       {m.classAvg !== null ? m.classAvg : '--'}
                     </td>
-                    <td className="p-3.5 text-[#5f6368]">{m.remarks}</td>
+                    <td className="p-3.5 text-[#444746]">{m.remarks}</td>
                   </tr>
                 ))}
               </tbody>
@@ -747,125 +747,125 @@ export default function StudentProfilePage() {
       {activeTab === 'student-details' && (
         <div className="space-y-6">
           {/* 1. Basic Information Section */}
-          <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-6">
-            <div className="pb-3 border-b border-[#dadce0] flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-[#e2e7ee] p-6 shadow-none space-y-6">
+            <div className="pb-3 border-b border-[#e2e7ee] flex items-center justify-between">
               <div>
-                <h2 className="text-base font-semibold text-[#202124]">Basic Information</h2>
-                <p className="text-xs text-[#5f6368] mt-0.5">
+                <h2 className="text-base font-semibold text-[#1f1f1f]">Basic Information</h2>
+                <p className="text-xs text-[#444746] mt-0.5">
                   Official institutional registration and student personal demographic records.
                 </p>
               </div>
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#f1f3f4] text-[#5f6368] border border-[#dadce0]">
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#f0f4f9] text-[#444746] border border-[#e2e7ee]">
                 {student.admissionNo}
               </span>
             </div>
 
             {/* Admission & Academic Identity */}
             <div>
-              <h3 className="text-xs font-semibold text-[#1a73e8] uppercase tracking-wider mb-3">
+              <h3 className="text-xs font-semibold text-[#0b57d0] uppercase tracking-wider mb-3">
                 Admission & Institutional Registration
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Admission Number</span>
-                  <span className="font-semibold text-sm font-mono text-[#202124] mt-0.5 block">{student.admissionNo}</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Admission Number</span>
+                  <span className="font-semibold text-sm font-mono text-[#1f1f1f] mt-0.5 block">{student.admissionNo}</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Admission Date</span>
-                  <span className="font-medium text-sm text-[#202124] mt-0.5 block">{admissionDate}</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Admission Date</span>
+                  <span className="font-medium text-sm text-[#1f1f1f] mt-0.5 block">{admissionDate}</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Enrolled Stream / Class</span>
-                  <span className="font-medium text-sm text-[#202124] mt-0.5 block">{student.grade} ({student.section})</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Enrolled Stream / Class</span>
+                  <span className="font-medium text-sm text-[#1f1f1f] mt-0.5 block">{student.grade} ({student.section})</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Medium of Instruction</span>
-                  <span className="font-medium text-sm text-[#202124] mt-0.5 block">{medium}</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Medium of Instruction</span>
+                  <span className="font-medium text-sm text-[#1f1f1f] mt-0.5 block">{medium}</span>
                 </div>
               </div>
             </div>
 
             {/* Personal Details */}
             <div>
-              <h3 className="text-xs font-semibold text-[#1a73e8] uppercase tracking-wider mb-3">
+              <h3 className="text-xs font-semibold text-[#0b57d0] uppercase tracking-wider mb-3">
                 Student Personal Information
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Student Full Name</span>
-                  <span className="font-semibold text-sm text-[#202124] mt-0.5 block">{student.name}</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Student Full Name</span>
+                  <span className="font-semibold text-sm text-[#1f1f1f] mt-0.5 block">{student.name}</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Calling Name</span>
-                  <span className="font-medium text-sm text-[#202124] mt-0.5 block">{callingName}</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Calling Name</span>
+                  <span className="font-medium text-sm text-[#1f1f1f] mt-0.5 block">{callingName}</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Date of Birth</span>
-                  <span className="font-medium text-sm text-[#202124] mt-0.5 block">
-                    {new Date(student.dob).toLocaleDateString('en-GB')} <span className="text-[11px] text-[#5f6368]">(Age: 9)</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Date of Birth</span>
+                  <span className="font-medium text-sm text-[#1f1f1f] mt-0.5 block">
+                    {new Date(student.dob).toLocaleDateString('en-GB')} <span className="text-[11px] text-[#444746]">(Age: 9)</span>
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Gender</span>
-                  <span className="font-medium text-sm text-[#202124] mt-0.5 block">
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Gender</span>
+                  <span className="font-medium text-sm text-[#1f1f1f] mt-0.5 block">
                     {student.gender === 'MALE' ? 'Male' : 'Female'}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Birth Certificate Reg No</span>
-                  <span className="font-mono font-medium text-sm text-[#202124] mt-0.5 block">{birthCertNo}</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Birth Certificate Reg No</span>
+                  <span className="font-mono font-medium text-sm text-[#1f1f1f] mt-0.5 block">{birthCertNo}</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Nationality</span>
-                  <span className="font-medium text-sm text-[#202124] mt-0.5 block">{nationality}</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Nationality</span>
+                  <span className="font-medium text-sm text-[#1f1f1f] mt-0.5 block">{nationality}</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Religion</span>
-                  <span className="font-medium text-sm text-[#202124] mt-0.5 block">{religion}</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Religion</span>
+                  <span className="font-medium text-sm text-[#1f1f1f] mt-0.5 block">{religion}</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Class Roll Number</span>
-                  <span className="font-medium text-sm text-[#202124] mt-0.5 block">#{student.rollNo}</span>
+                <div className="p-3 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Class Roll Number</span>
+                  <span className="font-medium text-sm text-[#1f1f1f] mt-0.5 block">#{student.rollNo}</span>
                 </div>
               </div>
             </div>
 
             {/* Residential Addresses & Location */}
             <div>
-              <h3 className="text-xs font-semibold text-[#1a73e8] uppercase tracking-wider mb-3">
+              <h3 className="text-xs font-semibold text-[#0b57d0] uppercase tracking-wider mb-3">
                 Residential & Geographical Information
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                <div className="p-3.5 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Administrative District</span>
-                  <span className="font-semibold text-sm text-[#202124] mt-0.5 block">{district}</span>
-                  <span className="text-[11px] text-[#5f6368] mt-1 block">Western Province • Colombo Divisional Secretariat</span>
+                <div className="p-3.5 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Administrative District</span>
+                  <span className="font-semibold text-sm text-[#1f1f1f] mt-0.5 block">{district}</span>
+                  <span className="text-[11px] text-[#444746] mt-1 block">Western Province • Colombo Divisional Secretariat</span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Permanent Address</span>
-                  <span className="font-medium text-xs text-[#202124] mt-0.5 block leading-relaxed">{permanentAddress}</span>
+                <div className="p-3.5 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Permanent Address</span>
+                  <span className="font-medium text-xs text-[#1f1f1f] mt-0.5 block leading-relaxed">{permanentAddress}</span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                  <span className="text-[#5f6368] block">Temporary / Current Address</span>
-                  <span className="font-medium text-xs text-[#202124] mt-0.5 block leading-relaxed">{temporaryAddress}</span>
+                <div className="p-3.5 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                  <span className="text-[#444746] block">Temporary / Current Address</span>
+                  <span className="font-medium text-xs text-[#1f1f1f] mt-0.5 block leading-relaxed">{temporaryAddress}</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* 2. Health Profile Section */}
-          <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-5">
-            <div className="pb-3 border-b border-[#dadce0]">
-              <h2 className="text-base font-semibold text-[#202124]">Health Profile</h2>
-              <p className="text-xs text-[#5f6368] mt-0.5">
+          <div className="bg-white rounded-2xl border border-[#e2e7ee] p-6 shadow-none space-y-5">
+            <div className="space-y-1">
+              <h2 className="text-base font-semibold text-[#1f1f1f]">Health Profile</h2>
+              <p className="text-xs text-[#444746] mt-0.5">
                 Confidential medical record, allergies, blood group and emergency physical instructions.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               {/* Blood Group */}
-              <div className="p-4 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                <span className="text-[#5f6368] text-xs block font-medium">Blood Group</span>
+              <div className="p-4 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                <span className="text-[#444746] text-xs block font-medium">Blood Group</span>
                 <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 bg-[#fce8e6] text-[#c5221f] rounded-full border border-[#fad2cf] font-bold text-sm">
                   <span>🩸</span>
                   <span>{bloodGroup}</span>
@@ -873,8 +873,8 @@ export default function StudentProfilePage() {
               </div>
 
               {/* Allergies */}
-              <div className="p-4 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                <span className="text-[#5f6368] text-xs block font-medium">Known Allergies</span>
+              <div className="p-4 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                <span className="text-[#444746] text-xs block font-medium">Known Allergies</span>
                 <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 bg-[#fef7e0] text-[#b06000] rounded-full border border-[#feefc3] font-medium text-xs">
                   <span>⚠️</span>
                   <span>{allergies}</span>
@@ -882,8 +882,8 @@ export default function StudentProfilePage() {
               </div>
 
               {/* Chronic Diseases */}
-              <div className="p-4 rounded-xl bg-[#f8f9fa] border border-[#dadce0]">
-                <span className="text-[#5f6368] text-xs block font-medium">Chronic Diseases & Medical Conditions</span>
+              <div className="p-4 rounded-xl bg-[#f8fafd] border border-[#e2e7ee]">
+                <span className="text-[#444746] text-xs block font-medium">Chronic Diseases & Medical Conditions</span>
                 <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 bg-[#e6f4ea] text-[#137333] rounded-full border border-[#ceead6] font-medium text-xs">
                   <span>✓</span>
                   <span>{diseases}</span>
@@ -901,38 +901,38 @@ export default function StudentProfilePage() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Primary Guardian Card */}
-            <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
-              <div className="pb-2 border-b border-[#dadce0] flex items-center justify-between">
-                <h2 className="text-base font-semibold text-[#202124]">Primary Guardian</h2>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#e8f0fe] text-[#1a73e8]">
+            <div className="bg-white rounded-2xl border border-[#e2e7ee] p-6 shadow-none space-y-4">
+              <div className="pb-2 border-b border-[#e2e7ee] flex items-center justify-between">
+                <h2 className="text-base font-semibold text-[#1f1f1f]">Primary Guardian</h2>
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49]">
                   Verified Account Linked
                 </span>
               </div>
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <span className="text-[#5f6368] block">Full Name</span>
-                  <span className="font-semibold text-sm text-[#202124]">{student.guardianName}</span>
+                  <span className="text-[#444746] block">Full Name</span>
+                  <span className="font-semibold text-sm text-[#1f1f1f]">{student.guardianName}</span>
                 </div>
                 <div>
-                  <span className="text-[#5f6368] block">Relationship</span>
-                  <span className="font-medium text-sm text-[#202124]">{student.guardianRelation || 'Father'}</span>
+                  <span className="text-[#444746] block">Relationship</span>
+                  <span className="font-medium text-sm text-[#1f1f1f]">{student.guardianRelation || 'Father'}</span>
                 </div>
                 <div>
-                  <span className="text-[#5f6368] block">National Identity Card (NIC)</span>
-                  <span className="font-medium text-sm font-mono text-[#202124]">198214502390</span>
+                  <span className="text-[#444746] block">National Identity Card (NIC)</span>
+                  <span className="font-medium text-sm font-mono text-[#1f1f1f]">198214502390</span>
                 </div>
                 <div>
-                  <span className="text-[#5f6368] block">Primary Mobile Phone</span>
-                  <span className="font-medium text-sm text-[#1a73e8] font-mono">{student.guardianPhone}</span>
+                  <span className="text-[#444746] block">Primary Mobile Phone</span>
+                  <span className="font-medium text-sm text-[#0b57d0] font-mono">{student.guardianPhone}</span>
                 </div>
                 <div>
-                  <span className="text-[#5f6368] block">Email Address</span>
-                  <span className="font-medium text-sm text-[#202124]">sunil.silva@telecom.lk</span>
+                  <span className="text-[#444746] block">Email Address</span>
+                  <span className="font-medium text-sm text-[#1f1f1f]">sunil.silva@telecom.lk</span>
                 </div>
                 <div>
-                  <span className="text-[#5f6368] block">Occupation & Employer</span>
-                  <span className="font-medium text-sm text-[#202124]">Senior Telecom Engineer • Sri Lanka Telecom PLC</span>
+                  <span className="text-[#444746] block">Occupation & Employer</span>
+                  <span className="font-medium text-sm text-[#1f1f1f]">Senior Telecom Engineer • Sri Lanka Telecom PLC</span>
                 </div>
               </div>
             </div>
@@ -940,50 +940,50 @@ export default function StudentProfilePage() {
             {/* Secondary Guardian & Transport Details */}
             <div className="space-y-6">
               {/* Secondary Guardian */}
-              <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
-                <div className="pb-2 border-b border-[#dadce0]">
-                  <h2 className="text-base font-semibold text-[#202124]">Secondary / Alternate Guardian</h2>
+              <div className="bg-white rounded-2xl border border-[#e2e7ee] p-6 shadow-none space-y-4">
+                <div className="pb-2 border-b border-[#e2e7ee]">
+                  <h2 className="text-base font-semibold text-[#1f1f1f]">Secondary / Alternate Guardian</h2>
                 </div>
                 <div className="space-y-3 text-xs">
                   <div>
-                    <span className="text-[#5f6368] block">Full Name</span>
-                    <span className="font-semibold text-sm text-[#202124]">Chithra Menike Silva</span>
+                    <span className="text-[#444746] block">Full Name</span>
+                    <span className="font-semibold text-sm text-[#1f1f1f]">Chithra Menike Silva</span>
                   </div>
                   <div>
-                    <span className="text-[#5f6368] block">Relationship</span>
-                    <span className="font-medium text-sm text-[#202124]">Mother</span>
+                    <span className="text-[#444746] block">Relationship</span>
+                    <span className="font-medium text-sm text-[#1f1f1f]">Mother</span>
                   </div>
                   <div>
-                    <span className="text-[#5f6368] block">Contact Phone</span>
-                    <span className="font-medium text-sm text-[#202124] font-mono">+94 71 888 4321</span>
+                    <span className="text-[#444746] block">Contact Phone</span>
+                    <span className="font-medium text-sm text-[#1f1f1f] font-mono">+94 71 888 4321</span>
                   </div>
                   <div>
-                    <span className="text-[#5f6368] block">Occupation</span>
-                    <span className="font-medium text-sm text-[#202124]">Bank Executive, Commercial Bank PLC</span>
+                    <span className="text-[#444746] block">Occupation</span>
+                    <span className="font-medium text-sm text-[#1f1f1f]">Bank Executive, Commercial Bank PLC</span>
                   </div>
                 </div>
               </div>
 
               {/* School Van / Transport */}
-              <div className="bg-white rounded-2xl border border-[#dadce0] p-6 shadow-none space-y-4">
-                <div className="pb-2 border-b border-[#dadce0] flex items-center justify-between">
-                  <h2 className="text-base font-semibold text-[#202124]">Emergency Van / Transport Driver</h2>
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#f1f3f4] text-[#5f6368]">
+              <div className="bg-white rounded-2xl border border-[#e2e7ee] p-6 shadow-none space-y-4">
+                <div className="pb-2 border-b border-[#e2e7ee] flex items-center justify-between">
+                  <h2 className="text-base font-semibold text-[#1f1f1f]">Emergency Van / Transport Driver</h2>
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#f0f4f9] text-[#444746]">
                     School Route 4
                   </span>
                 </div>
                 <div className="space-y-3 text-xs">
                   <div>
-                    <span className="text-[#5f6368] block">Driver Full Name</span>
-                    <span className="font-semibold text-sm text-[#202124]">Mr. W. Somapala</span>
+                    <span className="text-[#444746] block">Driver Full Name</span>
+                    <span className="font-semibold text-sm text-[#1f1f1f]">Mr. W. Somapala</span>
                   </div>
                   <div>
-                    <span className="text-[#5f6368] block">Driver Contact Number</span>
-                    <span className="font-medium text-sm text-[#202124] font-mono">+94 77 444 8899</span>
+                    <span className="text-[#444746] block">Driver Contact Number</span>
+                    <span className="font-medium text-sm text-[#1f1f1f] font-mono">+94 77 444 8899</span>
                   </div>
                   <div>
-                    <span className="text-[#5f6368] block">Vehicle Registration Number</span>
-                    <span className="font-medium text-sm font-mono text-[#202124]">WP NA-4521 (Toyota HiAce White)</span>
+                    <span className="text-[#444746] block">Vehicle Registration Number</span>
+                    <span className="font-medium text-sm font-mono text-[#1f1f1f]">WP NA-4521 (Toyota HiAce White)</span>
                   </div>
                 </div>
               </div>

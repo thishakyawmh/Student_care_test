@@ -285,11 +285,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <Text style={styles.kpiValue}>{child.classRank}</Text>
             <Text style={styles.kpiLabel}>Class Rank</Text>
           </View>
-          <View style={styles.kpiDivider} />
-          <View style={styles.kpiItem}>
-            <Text style={[styles.kpiValue, { color: colors.success }]}>A Grade</Text>
-            <Text style={styles.kpiLabel}>Distinction</Text>
-          </View>
         </View>
       </View>
 
